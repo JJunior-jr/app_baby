@@ -29,10 +29,12 @@ import {
 } from '../services/whiteNoiseAudio';
 import { WhiteNoisePlaylistModal } from './modals/WhiteNoisePlaylistModal';
 import { FloatingGaugeSelector, GaugeMode } from './FloatingGaugeSelector';
+import { PulsingDot } from './PulsingDot';
 
 interface SleepGaugeViewProps {
   currentUser: UserProfile | null;
   isSleeping: boolean;
+  isNursingActive?: boolean;
   sleepSeconds: number;
   onToggleSleep: () => void;
   onOpenSleepModal: () => void;
@@ -61,6 +63,7 @@ const STARS = Array.from({ length: 42 }).map((_, i) => ({
 export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
   currentUser,
   isSleeping,
+  isNursingActive = false,
   sleepSeconds,
   onToggleSleep,
   onOpenSleepModal,
@@ -413,16 +416,26 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
                 <Moon className="w-5 h-5 stroke-[2.2]" />
               )}
             </div>
+            {isSleeping && <PulsingDot color="teal" />}
           </button>
 
           {/* Action 2: Breastfeeding / Peito */}
           <button
             type="button"
             onClick={onSwitchToBreastfeedingGauge}
-            title="Ir para Medidor de Amamentação / Peito"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] text-pink-300 hover:text-white transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            title={
+              isNursingActive
+                ? 'Ir para Medidor de Amamentação (Mamada ativa)'
+                : 'Ir para Medidor de Amamentação / Peito'
+            }
+            className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
+              isNursingActive
+                ? 'bg-pink-700/80 hover:bg-pink-600 border-pink-400 text-white'
+                : 'bg-[#1e293b] hover:bg-slate-700/60 border-[#334155] text-pink-300 hover:text-white'
+            }`}
           >
-            <Baby className="w-5 h-5 text-pink-300" />
+            <Baby className={`w-5 h-5 ${isNursingActive ? 'text-white' : 'text-pink-300'}`} />
+            {isNursingActive && <PulsingDot color="pink" />}
           </button>
 
           {/* Action 3: Formula / Mamadeira */}
@@ -461,9 +474,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             }`}
           >
             <CloudRain className="w-5 h-5 stroke-[2]" />
-            {isPlayingSound && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping" />
-            )}
+            {isPlayingSound && <PulsingDot color="rose" />}
           </button>
         </div>
       </div>

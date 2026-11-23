@@ -25,6 +25,7 @@ import {
 import { UserProfile } from '../types';
 import { isDaytimeInBrazil } from '../services/brazilTime';
 import { FloatingGaugeSelector, GaugeMode } from './FloatingGaugeSelector';
+import { PulsingDot } from './PulsingDot';
 
 interface BreastfeedingGaugeViewProps {
   currentUser: UserProfile | null;
@@ -311,7 +312,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            Mls
+            Total ml
           </button>
         </div>
 
@@ -558,7 +559,11 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 className="group flex items-center justify-center space-x-2 py-1.5 px-4 rounded-full bg-[#1e293b]/95 hover:bg-slate-700/80 border border-[#334155] text-xs font-semibold text-slate-200 hover:text-white transition-all active:scale-95 cursor-pointer shadow-sm select-none"
                 title="Expandir controles de amamentação"
               >
-                <span className={`w-2 h-2 rounded-full ${activeSide ? 'bg-pink-400 animate-ping' : 'bg-pink-400'}`} />
+                {activeSide ? (
+                  <PulsingDot color="pink" className="relative shrink-0" size="sm" />
+                ) : (
+                  <span className="w-2 h-2 rounded-full bg-pink-400" />
+                )}
                 <Baby className="w-3.5 h-3.5 text-pink-300 group-hover:scale-110 transition-transform" />
                 <span>
                   {activeSide
@@ -589,7 +594,11 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 className="flex items-center justify-between w-full mb-1.5 px-1.5 py-1 rounded-lg hover:bg-slate-800/60 border border-transparent hover:border-slate-700/50 transition duration-150 active:scale-[0.99] cursor-pointer select-none group"
               >
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-1.5 h-1.5 rounded-full ${activeSide ? 'bg-pink-400 animate-ping' : 'bg-pink-400'}`} />
+                  {activeSide ? (
+                    <PulsingDot color="pink" className="relative shrink-0" size="sm" />
+                  ) : (
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+                  )}
                   <span className="text-[10px] font-bold text-slate-300 group-hover:text-white uppercase tracking-wider transition-colors">
                     Controles de Mamada
                   </span>
@@ -606,12 +615,15 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleSide('left')}
-                  className={`px-2 py-2 h-[74px] rounded-xl flex flex-col items-center justify-between text-center transition-all duration-150 active:scale-95 cursor-pointer border select-none overflow-hidden ${
+                  className={`relative px-2 py-2 h-[74px] rounded-xl flex flex-col items-center justify-between text-center transition-all duration-150 active:scale-95 cursor-pointer border select-none overflow-hidden ${
                     activeSide === 'left'
                       ? 'bg-pink-700 text-white border-pink-500 shadow-md ring-2 ring-pink-400/50'
                       : 'bg-[#1e293b] hover:bg-slate-700/60 border-[#334155] text-slate-200 shadow-sm'
                   }`}
                 >
+                  {activeSide === 'left' && (
+                    <PulsingDot color="emerald" className="absolute top-2 right-2" size="sm" />
+                  )}
                   <div className="flex flex-col items-center justify-center w-full text-center shrink-0">
                     {activeSide === 'left' ? (
                       <Check className="w-4 h-4 text-pink-200 stroke-[3]" />
@@ -636,7 +648,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                         : 'text-gray-400'
                     }`}
                   >
-                    {activeSide === 'left' ? 'Toque p/ Concluir ●' : 'Toque p/ Iniciar'}
+                    {activeSide === 'left' ? 'Toque p/ Concluir' : 'Toque p/ Iniciar'}
                   </span>
                 </button>
 
@@ -644,12 +656,15 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleSide('right')}
-                  className={`px-2 py-2 h-[74px] rounded-xl flex flex-col items-center justify-between text-center transition-all duration-150 active:scale-95 cursor-pointer border select-none overflow-hidden ${
+                  className={`relative px-2 py-2 h-[74px] rounded-xl flex flex-col items-center justify-between text-center transition-all duration-150 active:scale-95 cursor-pointer border select-none overflow-hidden ${
                     activeSide === 'right'
                       ? 'bg-purple-700 text-white border-purple-500 shadow-md ring-2 ring-purple-400/50'
                       : 'bg-[#1e293b] hover:bg-slate-700/60 border-[#334155] text-slate-200 shadow-sm'
                   }`}
                 >
+                  {activeSide === 'right' && (
+                    <PulsingDot color="emerald" className="absolute top-2 right-2" size="sm" />
+                  )}
                   <div className="flex flex-col items-center justify-center w-full text-center shrink-0">
                     {activeSide === 'right' ? (
                       <Check className="w-4 h-4 text-purple-200 stroke-[3]" />
@@ -674,7 +689,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                         : 'text-gray-400'
                     }`}
                   >
-                    {activeSide === 'right' ? 'Toque p/ Concluir ●' : 'Toque p/ Iniciar'}
+                    {activeSide === 'right' ? 'Toque p/ Concluir' : 'Toque p/ Iniciar'}
                   </span>
                 </button>
               </div>
@@ -715,9 +730,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 <Moon className="w-5 h-5 stroke-[2.2]" />
               )}
             </div>
-            {isSleeping && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-teal-400 animate-ping" />
-            )}
+            {isSleeping && <PulsingDot color="teal" />}
           </button>
 
           {/* Action 2: Diaper / Fralda */}

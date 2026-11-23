@@ -33,6 +33,7 @@ import { BreastfeedingGaugeView } from './BreastfeedingGaugeView';
 import { DiaperGaugeView } from './DiaperGaugeView';
 import { GaugeHeaderBar } from './GaugeHeaderBar';
 import { notificationService } from '../services/notificationService';
+import { PulsingDot } from './PulsingDot';
 
 interface HomeScreenProps {
   currentUser: UserProfile | null;
@@ -545,38 +546,79 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     showToast(`Mamadeira registrada: ${consumed}ml (${pct}%)! 🍼`);
   };
 
-  const activeSessionPopover = !activeSessionPromptDismissed && (activeBreastSide || isSleeping) ? (
-    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[420px] p-3.5 rounded-2xl bg-[#1e1b4b]/95 backdrop-blur-xl border-2 border-purple-500/80 shadow-2xl text-white flex flex-col space-y-2 animate-in fade-in slide-in-from-top-4">
+  const [showReopenPopover, setShowReopenPopover] = useState<boolean>(() => {
+    try {
+      const hasSleep = localStorage.getItem('babyjohn_active_sleep_start');
+      const hasNursing = localStorage.getItem('babyjohn_active_nursing_start');
+      const inSession = sessionStorage.getItem('babyjohn_session_started');
+      if ((hasSleep || hasNursing) && !inSession) {
+        return true;
+      }
+    } catch {}
+    return false;
+  });
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('babyjohn_session_started', 'true');
+    } catch {}
+
+    const handleReopenCheck = () => {
+      if (document.visibilityState === 'visible') {
+        const hasSleep = localStorage.getItem('babyjohn_active_sleep_start');
+        const hasNursing = localStorage.getItem('babyjohn_active_nursing_start');
+        if (hasSleep || hasNursing) {
+          setShowReopenPopover(true);
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleReopenCheck);
+    window.addEventListener('focus', handleReopenCheck);
+    return () => {
+      document.removeEventListener('visibilitychange', handleReopenCheck);
+      window.removeEventListener('focus', handleReopenCheck);
+    };
+  }, []);
+
+  const activeSessionPopover = showReopenPopover && !activeSessionPromptDismissed && (activeBreastSide || isSleeping) ? (
+    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] p-4 rounded-3xl bg-[#1e293b]/95 backdrop-blur-2xl border border-[#334155] shadow-2xl text-white flex flex-col space-y-3 animate-in fade-in slide-in-from-top-4">
+      {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-pink-400 animate-ping shrink-0" />
-          <span className="text-xs font-bold uppercase tracking-wider text-purple-200">
-            Sessão Ativa em Andamento
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
+          <span className="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10.5px] font-extrabold uppercase tracking-wider">
+            Sessão em Andamento
           </span>
         </div>
         <button
           type="button"
-          onClick={() => setActiveSessionPromptDismissed(true)}
-          className="text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded-lg hover:bg-white/10 cursor-pointer"
+          onClick={() => {
+            setShowReopenPopover(false);
+            setActiveSessionPromptDismissed(true);
+          }}
+          className="w-7 h-7 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer"
           title="Ocultar aviso"
         >
           ✕
         </button>
       </div>
 
-      <div className="text-xs text-slate-200 font-medium">
+      {/* Content text */}
+      <div className="text-xs text-slate-200 font-medium leading-relaxed">
         {activeBreastSide ? (
           <span>
-            Amamentação no <strong className="text-pink-300">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> iniciada há <strong className="font-mono text-amber-300">{formatNursingTime(nursingSeconds)}</strong> min.
+            Amamentação no <strong className="text-pink-300 font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-amber-300 font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
           </span>
         ) : (
           <span>
-            Registro de <strong className="text-indigo-300">sono</strong> ativo iniciado há <strong className="font-mono text-amber-300">{formatSleepTime(sleepSeconds)}</strong>.
+            Registro de <strong className="text-indigo-300 font-bold">sono</strong> ativo em andamento há <strong className="font-mono text-amber-300 font-bold">{formatSleepTime(sleepSeconds)}</strong>.
           </span>
         )}
       </div>
 
-      <div className="flex items-center space-x-2 pt-1">
+      {/* Action buttons */}
+      <div className="flex items-center space-x-2 pt-0.5">
         <button
           type="button"
           onClick={() => {
@@ -591,16 +633,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             } else if (isSleeping) {
               handleSleepClick();
             }
+            setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="flex-1 py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow-md active:scale-95 transition cursor-pointer"
+          className="flex-1 py-2.5 px-3 rounded-2xl bg-[#7158e2] hover:bg-[#5f43d6] text-white text-xs font-bold shadow-md active:scale-95 transition cursor-pointer flex items-center justify-center space-x-1.5"
         >
-          ✓ Desativar & Salvar Registro
+          <span>✓ Concluir & Salvar</span>
         </button>
         <button
           type="button"
-          onClick={() => setActiveSessionPromptDismissed(true)}
-          className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 active:scale-95 transition cursor-pointer"
+          onClick={() => {
+            setShowReopenPopover(false);
+            setActiveSessionPromptDismissed(true);
+          }}
+          className="py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 active:scale-95 transition cursor-pointer"
         >
           Manter Ativo
         </button>
@@ -678,6 +724,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onSwitchToSleepGauge={() => handleSetGaugeSubView('sono')}
               onSwitchToBreastfeedingGauge={() => handleSetGaugeSubView('amamentacao')}
               isSleeping={isSleeping}
+              isNursingActive={Boolean(activeBreastSide)}
               onToggleSleep={handleSleepClick}
               onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
             />
@@ -685,6 +732,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <SleepGaugeView
               currentUser={currentUser}
               isSleeping={isSleeping}
+              isNursingActive={Boolean(activeBreastSide)}
               sleepSeconds={sleepSeconds}
               onToggleSleep={handleSleepClick}
               onAdjustSleepSeconds={(deltaSeconds) => {
@@ -872,7 +920,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         <div className="text-xs font-medium text-slate-300 flex items-center gap-1.5 min-w-0">
                           {isSleeping ? (
                             <span className="inline-flex items-center gap-1.5 text-emerald-300 min-w-0 truncate whitespace-nowrap">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                              <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                               <span className="truncate">
                                 {isDaytime ? 'Soneca' : 'Sono'} em andamento · {formatSleepTime(sleepSeconds)}
                               </span>
@@ -886,8 +934,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                         <div className="shrink-0">
                           {isSleeping ? (
-                            <span className="px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold border border-slate-700 shadow-xs whitespace-nowrap">
-                              Acordou?
+                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold border border-emerald-500/40 shadow-xs whitespace-nowrap">
+                              <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
+                              <span>Acordou?</span>
                             </span>
                           ) : (
                             <span className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-xs whitespace-nowrap">
@@ -919,7 +968,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <div className="flex items-center gap-1.5">
                     <span className="text-sm font-bold tracking-tight truncate">Amamentação</span>
                     {activeBreastSide && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                      <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                     )}
                   </div>
                   <span className="text-xs text-slate-300 font-medium truncate flex items-center">
@@ -942,13 +991,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
+                  className={`relative px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
                     activeBreastSide === 'left'
                       ? 'bg-pink-600 text-white border-pink-400 shadow-sm'
                       : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                   }`}
                   title="Iniciar amamentação lado esquerdo"
                 >
+                  {activeBreastSide === 'left' && (
+                    <PulsingDot color="pink" className="absolute -top-1 -right-1" size="sm" />
+                  )}
                   <span>← Esq.</span>
                   {activeBreastSide === 'left' && (
                     <span className="font-mono font-bold text-white bg-pink-800 px-1 rounded text-[10px]">
@@ -974,13 +1026,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
+                  className={`relative px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
                     activeBreastSide === 'right'
                       ? 'bg-purple-600 text-white border-purple-400 shadow-sm'
                       : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                   }`}
                   title="Iniciar amamentação lado direito"
                 >
+                  {activeBreastSide === 'right' && (
+                    <PulsingDot color="purple" className="absolute -top-1 -right-1" size="sm" />
+                  )}
                   <span>→ Dir.</span>
                   {activeBreastSide === 'right' && (
                     <span className="font-mono font-bold text-white bg-purple-800 px-1 rounded text-[10px]">
