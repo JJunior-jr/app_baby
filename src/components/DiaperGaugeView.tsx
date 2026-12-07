@@ -455,9 +455,9 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             <defs>
               {/* Linear Gradient for Track */}
               <linearGradient id="diaperTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1e293b" />
-                <stop offset="50%" stopColor="#0f172a" />
-                <stop offset="100%" stopColor="#1e293b" />
+                <stop offset="0%" style={{ stopColor: 'var(--color-secondary)' }} />
+                <stop offset="50%" style={{ stopColor: 'var(--color-dominant)' }} />
+                <stop offset="100%" style={{ stopColor: 'var(--color-secondary)' }} />
               </linearGradient>
 
               {/* Dynamic Gradient for Diaper Progress Arc */}
