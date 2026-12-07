@@ -45,7 +45,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       title="Registrar Fralda"
       subtitle="Hoje · Agora"
       headerIcon={
-        <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-lg bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center">
           <Baby className="w-4 h-4 text-emerald-400" />
         </div>
       }
@@ -66,34 +66,34 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
     >
       {/* Activity Heading */}
       <section className="flex items-center gap-3.5 pt-1">
-        <div className="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+        <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
           <Sparkles className="w-6 h-6" />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-white leading-tight">Fralda</h3>
-          <p className="text-xs text-slate-400 font-medium">Como estava a fralda do bebê?</p>
+          <h3 className="text-xl font-bold tracking-tight text-[var(--color-text-primary)] leading-tight">Fralda</h3>
+          <p className="text-xs text-[var(--color-text-secondary)] font-medium">Como estava a fralda do bebê?</p>
         </div>
       </section>
 
       {/* Timestamp Card */}
-      <section className="bg-slate-800/80 rounded-xl p-4 flex items-center justify-between border border-slate-700">
+      <section className="bg-[var(--color-secondary)] rounded-xl p-4 flex items-center justify-between border border-[var(--color-border)]">
         <div className="flex items-center gap-3.5">
           <div className="text-emerald-400">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <span className="block text-[11px] text-slate-400 leading-tight">Quando aconteceu</span>
-            <span className="block text-sm font-semibold text-white mt-0.5">Hoje · Agora</span>
+            <span className="block text-[11px] text-[var(--color-card-text)]/70 leading-tight">Quando aconteceu</span>
+            <span className="block text-sm font-semibold text-[var(--color-card-text)] mt-0.5">Hoje · Agora</span>
           </div>
         </div>
-        <button type="button" aria-label="Editar data e hora" className="text-slate-400 hover:text-white p-1 cursor-pointer">
+        <button type="button" aria-label="Editar data e hora" className="text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] p-1 cursor-pointer">
           <Edit3 className="w-4 h-4" />
         </button>
       </section>
 
       {/* Diaper Type via AntD Selector */}
       <section>
-        <h4 className="text-sm font-bold text-white mb-2.5">Tipo de fralda</h4>
+        <h4 className="text-sm font-bold text-[var(--color-text-primary)] mb-2.5">Tipo de fralda</h4>
         <Selector
           options={[
             { label: '💧 Xixi', value: 'xixi' },
@@ -106,6 +106,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
           }}
           style={{
             '--color': 'var(--color-secondary)',
+            '--text-color': 'var(--color-card-text)',
             '--checked-color': 'var(--color-success)',
             '--checked-text-color': '#ffffff',
             '--border-radius': 'var(--app-button-radius)',
@@ -118,7 +119,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       {/* Stool Color (if Cocô or Ambos) */}
       {diaperType !== 'xixi' && (
         <section className="space-y-2">
-          <h4 className="text-sm font-bold text-white">Cor das fezes (opcional)</h4>
+          <h4 className="text-sm font-bold text-[var(--color-text-primary)]">Cor das fezes (opcional)</h4>
           <div className="flex items-center space-x-3.5 overflow-x-auto py-1 no-scrollbar">
             {STOOL_COLORS.map((col) => (
               <button
@@ -127,7 +128,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
                 onClick={() => setStoolColor(col.id)}
                 aria-label={col.name}
                 className={`w-11 h-11 rounded-full flex items-center justify-center transition-transform active:scale-95 cursor-pointer relative ${
-                  stoolColor === col.id ? 'ring-3 ring-white/80 ring-offset-2 ring-offset-slate-900' : ''
+                  stoolColor === col.id ? 'ring-3 ring-[var(--color-accent)] ring-offset-2 ring-offset-[var(--color-dominant)]' : ''
                 }`}
                 style={{ backgroundColor: col.id }}
               >
@@ -142,10 +143,10 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
 
       {/* Observations & Consistency via AntD Selector and TextArea */}
       <section className="space-y-2.5">
-        <label htmlFor="fralda-obs" className="block text-sm font-bold text-white">
+        <label htmlFor="fralda-obs" className="block text-sm font-bold text-[var(--color-text-primary)]">
           Observações (opcional)
         </label>
-        <div className="bg-slate-800/80 rounded-xl p-3 border border-slate-700">
+        <div className="bg-[var(--color-secondary)] rounded-xl p-3 border border-[var(--color-border)]">
           <TextArea
             id="fralda-obs"
             value={notes}
@@ -154,8 +155,8 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             rows={2}
             autoSize={{ minRows: 2, maxRows: 4 }}
             style={{
-              '--color': 'var(--color-text-primary)',
-              '--placeholder-color': 'var(--color-text-muted)',
+              '--color': 'var(--color-card-text)',
+              '--placeholder-color': 'var(--color-text-secondary)',
               '--font-size': '14px',
               backgroundColor: 'transparent',
             }}
@@ -165,7 +166,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         {/* Consistency Options via AntD Selector */}
         {diaperType !== 'xixi' && (
           <section className="pt-1">
-            <h4 className="text-xs font-semibold text-slate-300 mb-1.5">Consistência</h4>
+            <h4 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5">Consistência</h4>
             <Selector
               options={[
                 { label: 'Normal', value: 'Normal' },
@@ -179,6 +180,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
               }}
               style={{
                 '--color': 'var(--color-secondary)',
+                '--text-color': 'var(--color-card-text)',
                 '--checked-color': 'var(--color-success)',
                 '--checked-text-color': '#ffffff',
                 '--border-radius': 'var(--app-button-radius)',

@@ -71,23 +71,23 @@ export const FilterModal: React.FC<FilterModalProps> = ({
       <section
         aria-modal="true"
         role="dialog"
-        className="relative w-full max-w-[430px] landscape:max-w-lg bg-[#181b30] rounded-t-[32px] pt-3 pb-8 px-5 shadow-[0_-10px_35px_rgba(0,0,0,0.85)] border-t border-slate-800/60 z-10 max-h-[85vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-5 duration-200"
+        className="relative w-full max-w-[430px] landscape:max-w-lg bg-[var(--color-dominant)] text-[var(--color-text-primary)] rounded-t-[32px] pt-3 pb-8 px-5 shadow-[0_-10px_35px_rgba(0,0,0,0.45)] border-t border-[var(--color-border)] z-10 max-h-[85vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-5 duration-200"
       >
         {/* Drag Handle Indicator */}
         <div className="flex justify-center mb-3">
-          <span className="w-10 h-1 bg-slate-600/60 rounded-full block" />
+          <span className="w-10 h-1 bg-[var(--color-border)] rounded-full block" />
         </div>
 
         {/* Sheet Header */}
         <div className="flex items-center justify-between mb-4 px-1">
-          <h2 className="text-white text-[21px] font-bold tracking-tight">
+          <h2 className="text-[var(--color-text-primary)] text-[21px] font-bold tracking-tight">
             Filtrar por Atividade
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="p-1 text-gray-400 hover:text-white"
+            className="p-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -107,8 +107,8 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   }}
                   className={`w-full flex items-center justify-between p-2.5 rounded-2xl transition-all active:scale-[0.99] text-left ${
                     isSelected
-                      ? 'bg-[#28264e]/90 border border-[#5b549e]/90'
-                      : 'hover:bg-slate-800/40'
+                      ? 'bg-[var(--color-secondary)] text-[var(--color-card-text)] border border-[var(--color-accent)]'
+                      : 'hover:bg-[var(--color-secondary)]/50 text-[var(--color-text-primary)]'
                   }`}
                 >
                   <div className="flex items-center space-x-3.5">
@@ -120,7 +120,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                     </div>
                     <span
                       className={`text-[15px] ${
-                        isSelected ? 'font-semibold text-[#c7befe]' : 'font-medium text-slate-100'
+                        isSelected ? 'font-semibold text-[var(--color-card-text)]' : 'font-medium text-[var(--color-text-primary)]'
                       }`}
                     >
                       {item.name}
@@ -128,12 +128,12 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   </div>
 
                   {isSelected && (
-                    <div className="w-6 h-6 rounded-full bg-[#9f8dfa] flex items-center justify-center mr-1 shadow-sm">
-                      <Check className="w-3.5 h-3.5 text-[#181b30] stroke-[3]" />
+                    <div className="w-6 h-6 rounded-full bg-[var(--color-accent)] flex items-center justify-center mr-1 shadow-sm">
+                      <Check className="w-3.5 h-3.5 text-[var(--color-accent-text)] stroke-[3]" />
                     </div>
                   )}
                 </button>
-                {idx === 0 && <div className="h-[1px] bg-slate-800/70 mx-1 my-1" />}
+                {idx === 0 && <div className="h-[1px] bg-[var(--color-border)] mx-1 my-1" />}
               </React.Fragment>
             );
           })}
@@ -141,7 +141,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
 
         {/* Mobile bottom indicator */}
         <div className="w-full flex justify-center pt-5 pb-1">
-          <div className="w-28 h-1 bg-slate-500/40 rounded-full" />
+          <div className="w-28 h-1 bg-[var(--color-border)] rounded-full" />
         </div>
       </section>
     </div>

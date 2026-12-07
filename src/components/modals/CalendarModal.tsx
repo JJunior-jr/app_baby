@@ -145,19 +145,19 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
       <section
         aria-modal="true"
         role="dialog"
-        className="relative z-10 w-full max-w-[420px] landscape:max-w-lg bg-[#121424] rounded-3xl p-5 shadow-2xl border border-purple-500/20 max-h-[90vh] overflow-y-auto no-scrollbar animate-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-[420px] landscape:max-w-lg bg-[var(--color-dominant)] text-[var(--color-text-primary)] rounded-3xl p-5 shadow-2xl border border-[var(--color-border)] max-h-[90vh] overflow-y-auto no-scrollbar animate-in zoom-in-95 duration-200"
       >
         {/* Header with Title and Close */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/10">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300">
+            <div className="w-8 h-8 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
               <CalendarIcon className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight leading-tight">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                 Selecionar Data
               </h2>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[11px] text-[var(--color-text-secondary)]">
                 Navegue pelos dias para ver o histórico
               </p>
             </div>
@@ -166,7 +166,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar calendário"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] flex items-center justify-center text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -179,8 +179,8 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
             onClick={() => handleSelectPreset('2026-08-19')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
               selectedDate === '2026-08-19'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-[#1a1d33] text-gray-300 hover:bg-[#222744]'
+                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-sm'
+                : 'bg-[var(--color-secondary)] text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
             }`}
           >
             Hoje (19 Ago)
@@ -190,8 +190,8 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
             onClick={() => handleSelectPreset('2026-08-18')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
               selectedDate === '2026-08-18'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-[#1a1d33] text-gray-300 hover:bg-[#222744]'
+                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-sm'
+                : 'bg-[var(--color-secondary)] text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
             }`}
           >
             Ontem (18 Ago)
@@ -201,8 +201,8 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
             onClick={() => handleSelectPreset('2026-08-17')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
               selectedDate === '2026-08-17'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-[#1a1d33] text-gray-300 hover:bg-[#222744]'
+                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-sm'
+                : 'bg-[var(--color-secondary)] text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
             }`}
           >
             Segunda (17 Ago)
@@ -210,23 +210,23 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         </div>
 
         {/* Month Navigator */}
-        <div className="flex items-center justify-between bg-[#191c33] rounded-2xl px-3 py-2 border border-white/5 mb-3">
+        <div className="flex items-center justify-between bg-[var(--color-secondary)] rounded-2xl px-3 py-2 border border-[var(--color-border)] mb-3 text-[var(--color-card-text)]">
           <button
             type="button"
             onClick={handlePrevMonth}
             aria-label="Mês anterior"
-            className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition active:scale-95"
+            className="w-8 h-8 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 flex items-center justify-center text-[var(--color-card-text)] transition active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-sm font-extrabold text-white tracking-wide">
+          <span className="text-sm font-extrabold text-[var(--color-card-text)] tracking-wide">
             {MONTH_NAMES[currentMonth]} {currentYear}
           </span>
           <button
             type="button"
             onClick={handleNextMonth}
             aria-label="Próximo mês"
-            className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition active:scale-95"
+            className="w-8 h-8 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 flex items-center justify-center text-[var(--color-card-text)] transition active:scale-95"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -235,7 +235,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         {/* Day of Week Headers */}
         <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
           {WEEK_DAY_LABELS.map((w) => (
-            <span key={w} className="text-[10px] font-bold text-gray-400 py-1 uppercase">
+            <span key={w} className="text-[10px] font-bold text-[var(--color-text-secondary)] py-1 uppercase">
               {w}
             </span>
           ))}
@@ -254,11 +254,11 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                 onClick={() => handleSelect(item.dateStr)}
                 className={`relative h-11 rounded-xl flex flex-col items-center justify-center transition-all ${
                   isSelected
-                    ? 'bg-[#9a7ffc] text-[#110e24] font-extrabold scale-105 shadow-md ring-2 ring-purple-300'
+                    ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] font-extrabold scale-105 shadow-md ring-2 ring-[var(--color-accent)]/50'
                     : item.isCurrentMonth
-                    ? 'text-gray-200 hover:bg-[#1f2342] hover:text-white active:scale-95'
-                    : 'text-gray-600 hover:text-gray-400 hover:bg-[#181b30]'
-                } ${isToday && !isSelected ? 'border border-purple-500/50 font-bold text-purple-200' : ''}`}
+                    ? 'text-[var(--color-text-primary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-card-text)] active:scale-95'
+                    : 'text-[var(--color-text-secondary)]/50 hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-secondary)]/40'
+                } ${isToday && !isSelected ? 'border border-[var(--color-accent)] font-bold text-[var(--color-accent)]' : ''}`}
               >
                 <span className="text-xs leading-none">{item.dayNum}</span>
 
@@ -268,10 +268,10 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         isSelected
-                          ? 'bg-[#110e24]'
+                          ? 'bg-current'
                           : item.activityCount > 3
                           ? 'bg-amber-400 shadow-xs'
-                          : 'bg-purple-400'
+                          : 'bg-[var(--color-accent)]'
                       }`}
                     />
                   </div>
@@ -282,33 +282,33 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         </div>
 
         {/* Legend */}
-        <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-400">
+        <div className="mt-4 pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-[11px] text-[var(--color-text-secondary)]">
           <div className="flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]"></span>
             <span>Dias com registros</span>
           </div>
           <div className="flex items-center space-x-1.5">
-            <span className="w-2 h-2 rounded-full border border-purple-400"></span>
+            <span className="w-2 h-2 rounded-full border border-[var(--color-accent)]"></span>
             <span>Hoje</span>
           </div>
         </div>
 
         {/* Integration Button */}
         {onOpenCalendarSync && (
-          <div className="mt-3 pt-3 border-t border-white/10">
+          <div className="mt-3 pt-3 border-t border-[var(--color-border)]">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onOpenCalendarSync();
               }}
-              className="w-full py-2.5 px-3 rounded-2xl bg-[#1e223c] hover:bg-[#282d4f] border border-purple-500/30 text-purple-200 text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm active:scale-[0.99]"
+              className="w-full py-2.5 px-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm active:scale-[0.99]"
             >
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span className="text-left">Sincronizar com Agenda do Celular</span>
               </div>
-              <span className="text-[10px] text-purple-300 font-semibold">
+              <span className="text-[10px] text-[var(--color-accent)] font-semibold">
                 Google • Outlook • Android
               </span>
             </button>

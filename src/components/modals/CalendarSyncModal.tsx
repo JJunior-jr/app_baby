@@ -183,7 +183,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
       >
         {/* Navigation Header */}
         <header
-          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/5 shrink-0"
+          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <div className="flex items-center space-x-2.5">
@@ -197,13 +197,13 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
               <CalendarIcon className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight leading-tight flex items-center gap-1.5">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Integração de Calendário</span>
                 <span className="text-emerald-400 text-[9px] font-black uppercase tracking-wider">
                   Celular
                 </span>
               </h2>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[10px] text-[var(--color-text-secondary)]">
                 Google Agenda, Microsoft Outlook & Calendário do Celular
               </p>
             </div>
@@ -212,7 +212,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] flex items-center justify-center text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] transition cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-4 h-4" />
@@ -286,19 +286,19 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
         </div>
 
         {/* Geolocation & Timezone Sync Banner */}
-        <div className="mx-5 mt-2.5 p-2.5 rounded-2xl bg-[#0f172a] border border-[#334155] flex items-center justify-between text-xs text-gray-200 shadow-sm shrink-0">
+        <div className="mx-5 mt-2.5 p-2.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-card-text)] shadow-sm shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <Clock className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <div>
-              <div className="font-bold text-[11px] text-white flex items-center gap-1.5 leading-tight">
+              <div className="font-bold text-[11px] text-[var(--color-card-text)] flex items-center gap-1.5 leading-tight">
                 <span>Relógio & Calendário Sincronizados</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-mono font-bold">
+                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 font-mono font-bold">
                   {getBrazilTimeString()}
                 </span>
               </div>
-              <span className="text-[10px] text-gray-400 block font-mono">
+              <span className="text-[10px] text-[var(--color-card-text)]/70 block font-mono">
                 Fuso: {activeTz} · {getBrazilDateString()}
               </span>
             </div>
@@ -307,7 +307,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             type="button"
             onClick={handleSyncGeoTimezone}
             disabled={isGeoSyncing}
-            className="px-2.5 py-1 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-[10px] font-bold text-emerald-200 transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
+            className="px-2.5 py-1 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
           >
             <RefreshCw className={`w-3 h-3 ${isGeoSyncing ? 'animate-spin' : ''}`} />
             <span>{isGeoSyncing ? 'Buscando...' : 'GPS Sync'}</span>
@@ -316,8 +316,8 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
         {/* Toast Feedback */}
         {toastMessage && (
-          <div className="mx-5 mt-2.5 p-2 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs font-semibold flex items-center gap-1.5 animate-in fade-in">
-            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <div className="mx-5 mt-2.5 p-2.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
@@ -404,24 +404,24 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                 className={`p-3.5 rounded-2xl border transition-all ${
                   settings.microsoftConnected
                     ? 'border-cyan-500/60 bg-cyan-950/20'
-                    : 'border-white/10 bg-white/5'
+                    : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center space-x-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#0078d4] flex items-center justify-center shadow-sm">
+                    <div className="w-8 h-8 rounded-xl bg-sky-600 flex items-center justify-center shadow-sm">
                       <span className="text-xs font-black text-white">O</span>
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <h3 className="text-xs font-bold text-white">Microsoft Outlook</h3>
+                        <h3 className="text-xs font-bold text-[var(--color-card-text)]">Microsoft Outlook</h3>
                         {settings.microsoftConnected && (
                           <span className="text-cyan-400 text-[10px] font-semibold">
                             ● Conectado
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-gray-400">Outlook, Hotmail & Office 365</p>
+                      <p className="text-[10px] text-[var(--color-card-text)]/70">Outlook, Hotmail & Office 365</p>
                     </div>
                   </div>
 
@@ -430,16 +430,16 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                     onClick={() => handleToggleProvider('microsoft')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       settings.microsoftConnected
-                        ? 'bg-red-500/20 text-red-300 hover:bg-red-500/30'
-                        : 'bg-[#0078d4] hover:bg-[#006cc1] text-white shadow'
+                        ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
+                        : 'bg-sky-600 hover:bg-sky-700 text-white shadow'
                     }`}
                   >
                     {settings.microsoftConnected ? 'Desconectar' : 'Conectar'}
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-white/5 text-gray-300">
-                  <span className="text-[10px] text-gray-400">
+                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--color-border)] text-[var(--color-card-text)]/75">
+                  <span className="text-[10px] text-[var(--color-card-text)]/70">
                     Deeplink com suporte a Outlook Desktop e Web
                   </span>
                   <button

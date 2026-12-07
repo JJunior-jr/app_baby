@@ -170,3 +170,93 @@ export interface SyncStatusState {
     timestamp: number;
   };
 }
+
+// ============================================================
+// PACOTES, ÁLBUNS DE FOTOS & COMPARTILHAMENTO POR TOKEN
+// ============================================================
+
+export type SubscriptionPlanId = 'gratuito' | 'memorias' | 'familia';
+
+export type ShareScopeId =
+  | 'album_specific'
+  | 'albums_all'
+  | 'daily_summary'
+  | 'screen_diary'
+  | 'screen_routines'
+  | 'screen_insights'
+  | 'screen_health';
+
+export type ShareScopeCategory = 'albuns' | 'resumo' | 'telas';
+
+export interface ShareScopeDefinition {
+  id: ShareScopeId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  category: ShareScopeCategory;
+  minPlan: SubscriptionPlanId;
+  requiresAlbumSelection?: boolean;
+}
+
+export interface SubscriptionPlanConfig {
+  id: SubscriptionPlanId;
+  name: string;
+  tagline: string;
+  priceLabel: string;
+  maxAlbums: number | null; // null = ilimitado
+  maxActiveTokens: number | null; // null = ilimitado
+  allowedScopes: ShareScopeId[];
+  allowNoExpiration: boolean;
+  features: string[];
+}
+
+export interface AlbumPhoto {
+  id: string;
+  albumId: string;
+  imageUrl: string;
+  caption: string;
+  takenAt: string; // YYYY-MM-DD
+  createdBy: string;
+}
+
+export interface PhotoAlbum {
+  id: string;
+  title: string;
+  description: string;
+  coverUrl?: string;
+  createdAt: string;
+  photos: AlbumPhoto[];
+}
+
+export type TokenRecipientRole = 'avo' | 'baba' | 'familiar' | 'pediatra' | 'outro';
+
+export type ShareTokenStatus = 'active' | 'paused' | 'revoked';
+
+export interface ShareToken {
+  id: string;
+  code: string;
+  label: string;
+  recipientRole: TokenRecipientRole;
+  scopes: ShareScopeId[];
+  allowedAlbumIds: string[];
+  status: ShareTokenStatus;
+  expiresAt: string | null; // ISO string or null for perpetual
+  createdAt: string;
+  accessCount: number;
+  lastAccessedAt: string | null;
+  createdByUserId: string;
+}
+
+export interface GuestAccessSession {
+  tokenId: string;
+  tokenCode: string;
+  tokenLabel: string;
+  recipientRole: TokenRecipientRole;
+  ownerName: string;
+  babyName: string;
+  grantedScopes: ShareScopeId[];
+  grantedAlbumIds: string[];
+  expiresAt: string | null;
+  enteredAt: string;
+}
+

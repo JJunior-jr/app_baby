@@ -98,7 +98,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
       >
         {/* Header */}
         <header
-          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/5 shrink-0"
+          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <div className="flex items-center space-x-2.5">
@@ -112,13 +112,13 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
               <MessageSquareHeart className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight leading-tight flex items-center gap-1.5">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Avaliar Experiência</span>
-                <span className="text-purple-400 text-[10px] font-bold">
+                <span className="text-[var(--color-accent)] text-[10px] font-bold">
                   · Melhorias Contínuas
                 </span>
               </h2>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[10px] text-[var(--color-text-secondary)]">
                 Sua opinião orienta os próximos passos do Baby John
               </p>
             </div>
@@ -127,7 +127,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
           <button
             type="button"
             onClick={handleSnooze}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] flex items-center justify-center text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] transition cursor-pointer"
             aria-label="Dispensar"
           >
             <X className="w-4 h-4" />
@@ -140,8 +140,8 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
             <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center animate-bounce">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-base font-extrabold text-white">Obrigado pelo seu feedback!</h3>
-            <p className="text-xs text-gray-300 max-w-xs leading-relaxed">
+            <h3 className="text-base font-extrabold text-[var(--color-text-primary)]">Obrigado pelo seu feedback!</h3>
+            <p className="text-xs text-[var(--color-text-secondary)] max-w-xs leading-relaxed">
               Registramos sua contribuição com sucesso. Nossa equipe usa esses dados para priorizar as
               melhorias no app.
             </p>
@@ -151,14 +151,14 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
             {/* Dynamic context trigger banner */}
             {triggerContext?.headline && (
               <div
-                className="p-3.5 rounded-2xl border text-xs space-y-1 bg-[#1a1830]"
+                className="p-3.5 rounded-2xl border text-xs space-y-1 bg-[var(--color-secondary)]"
                 style={{ borderColor: 'var(--color-border)' }}
               >
-                <div className="flex items-center space-x-1.5 text-purple-300 font-bold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <div className="flex items-center space-x-1.5 text-[var(--color-card-text)] font-bold">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   <span>{triggerContext.headline}</span>
                 </div>
-                <p className="text-[11px] text-gray-300 leading-snug">
+                <p className="text-[11px] text-[var(--color-card-text)]/75 leading-snug">
                   {triggerContext.subheadline}
                 </p>
               </div>
@@ -166,7 +166,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
 
             {/* Rating Stars */}
             <div className="space-y-1.5 text-center py-1">
-              <label className="text-xs font-bold text-gray-200 block">
+              <label className="text-xs font-bold text-[var(--color-text-primary)] block">
                 Como você avalia o app até aqui?
               </label>
               <div className="flex items-center justify-center space-x-2">
@@ -186,14 +186,14 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                         className={`w-7 h-7 transition-colors ${
                           isFilled
                             ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]'
-                            : 'text-gray-600'
+                            : 'text-[var(--color-text-secondary)]/40'
                         }`}
                       />
                     </button>
                   );
                 })}
               </div>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[10px] text-[var(--color-text-secondary)]">
                 {rating === 5 && 'Adorando! Prático e intuitivo ❤️'}
                 {rating === 4 && 'Muito bom, com pequenos ajustes 👍'}
                 {rating === 3 && 'Razoável, precisa de melhorias ⚖️'}
@@ -204,12 +204,12 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
 
             {/* Feedback Category */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-200 block">Tipo de Opinião</label>
+              <label className="text-xs font-bold text-[var(--color-text-primary)] block">Tipo de Opinião</label>
               <div className="grid grid-cols-4 gap-1.5">
                 {[
                   { id: 'elogio', label: 'Elogio', icon: ThumbsUp, color: 'text-emerald-400' },
                   { id: 'melhoria', label: 'Melhoria', icon: Lightbulb, color: 'text-amber-400' },
-                  { id: 'sugestao', label: 'Sugestão', icon: Sparkles, color: 'text-purple-300' },
+                  { id: 'sugestao', label: 'Sugestão', icon: Sparkles, color: 'text-purple-400' },
                   { id: 'bug', label: 'Problema', icon: AlertCircle, color: 'text-rose-400' },
                 ].map((item) => {
                   const isSelected = category === item.id;
@@ -221,8 +221,8 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                       onClick={() => setCategory(item.id as any)}
                       className={`p-2 rounded-xl border text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
                         isSelected
-                          ? 'bg-purple-600/30 border-purple-500 text-white shadow-xs'
-                          : 'bg-[#151728] border-gray-800 text-gray-400 hover:text-gray-200'
+                          ? 'bg-[var(--color-accent)]/20 border-[var(--color-accent)] text-[var(--color-text-primary)] shadow-xs'
+                          : 'bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)]'
                       }`}
                     >
                       <Icon className={`w-4 h-4 ${item.color}`} />
@@ -235,11 +235,11 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
 
             {/* Target Feature Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-200 block">Funcionalidade Relacionada</label>
+              <label className="text-xs font-bold text-[var(--color-text-primary)] block">Funcionalidade Relacionada</label>
               <select
                 value={targetFeature}
                 onChange={(e) => setTargetFeature(e.target.value as FeedbackTargetFeature)}
-                className="w-full px-3 py-2 rounded-xl bg-[#151728] border border-gray-800 text-xs text-white focus:outline-none focus:border-purple-500 transition cursor-pointer"
+                className="w-full px-3 py-2 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)] transition cursor-pointer"
               >
                 {Object.entries(FEATURE_LABELS).map(([key, label]) => (
                   <option key={key} value={key}>
@@ -251,7 +251,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
 
             {/* Textarea comment */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-200 block">
+              <label className="text-xs font-bold text-[var(--color-text-primary)] block">
                 O que você gostaria de nos dizer?
               </label>
               <textarea
@@ -259,7 +259,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Conte com detalhes o que funcionou bem ou o que poderíamos aprimorar para facilitar seu dia a dia..."
                 rows={3}
-                className="w-full p-3 rounded-2xl bg-[#151728] border border-gray-800 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition resize-none"
+                className="w-full p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] placeholder-[var(--color-card-text)]/50 focus:outline-none focus:border-[var(--color-accent)] transition resize-none"
               />
             </div>
 
@@ -268,7 +268,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
               <button
                 type="button"
                 onClick={handleSnooze}
-                className="flex-1 py-3 rounded-2xl bg-[#17192d] hover:bg-[#20233f] text-gray-300 font-bold text-xs border border-white/5 transition cursor-pointer"
+                className="flex-1 py-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)] font-bold text-xs border border-[var(--color-border)] transition cursor-pointer"
               >
                 Lembrar Mais Tarde
               </button>

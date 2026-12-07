@@ -20,6 +20,7 @@ import {
   ClipboardList,
   Milk,
   Search,
+  Share2,
 } from 'lucide-react';
 import { ActivityItem, DailySummary } from '../types';
 import { CalendarModal } from './modals/CalendarModal';
@@ -38,6 +39,8 @@ interface DiaryScreenProps {
   onEditActivity: (activity: ActivityItem) => void;
   dailySummary: DailySummary;
   onOpenCalendarSync?: () => void;
+  readOnly?: boolean;
+  onOpenSharing?: () => void;
 }
 
 export const DiaryScreen: React.FC<DiaryScreenProps> = ({
@@ -53,6 +56,8 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
   onEditActivity,
   dailySummary,
   onOpenCalendarSync,
+  readOnly = false,
+  onOpenSharing,
 }) => {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState<boolean>(false);
@@ -154,7 +159,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
       case 'sono':
         return <Moon className="w-4 h-4 text-amber-400 fill-current" />;
       case 'amamentacao':
-        return <Baby className="w-4 h-4 text-[#9b87f5]" />;
+        return <Baby className="w-4 h-4 text-purple-400" />;
       case 'fralda':
         return <Shirt className="w-4 h-4 text-teal-300" />;
       case 'comeu':
@@ -193,10 +198,10 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
         <button
           type="button"
           onClick={onOpenFilterModal}
-          className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 ${
+          className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
             selectedFilter !== 'all'
-              ? 'text-white border border-white/30 shadow-sm'
-              : 'bg-[#1e293b] border border-[#334155] text-gray-200 hover:border-gray-400'
+              ? 'border border-white/30 shadow-sm'
+              : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-border-hover)]'
           }`}
           style={
             selectedFilter !== 'all'
@@ -212,11 +217,22 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
         <button
           type="button"
           onClick={() => setIsCalendarModalOpen(true)}
-          className="flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl bg-[#1e293b] border border-[#334155] text-xs font-semibold text-gray-200 shrink-0 hover:border-gray-400 transition cursor-pointer shadow-sm"
+          className="flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-border-hover)] transition cursor-pointer shadow-sm"
         >
-          <Calendar className="w-3.5 h-3.5 text-purple-300" />
+          <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
           <span>{formattedDateLabel}</span>
         </button>
+
+        {!readOnly && onOpenSharing && (
+          <button
+            type="button"
+            onClick={onOpenSharing}
+            className="flex items-center space-x-1.5 px-3 py-1.8 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-accent)] transition cursor-pointer shadow-sm ml-auto"
+          >
+            <Share2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+            <span>Compartilhar</span>
+          </button>
+        )}
       </section>
 
       {/* Week Day Strip Selector - Swipeable & Floating */}
@@ -233,15 +249,15 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           onClick={() => setIsCalendarModalOpen(true)}
           aria-label="Abrir calendário completo"
           title="Ver calendário do mês"
-          className="w-11 h-16 rounded-2xl border flex flex-col items-center justify-center text-purple-300 hover:text-white shrink-0 transition-all duration-300 hover:-translate-y-1 active:scale-92 group cursor-pointer"
+          className="w-11 h-16 rounded-2xl border flex flex-col items-center justify-center text-[var(--color-card-text)] shrink-0 transition-all duration-300 hover:-translate-y-1 active:scale-92 group cursor-pointer"
           style={{
             backgroundColor: 'var(--color-secondary)',
             borderColor: 'var(--color-border)',
             borderRadius: 'var(--app-card-radius)',
           }}
         >
-          <Calendar className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          <span className="text-[8.5px] font-extrabold text-purple-300 mt-1 uppercase tracking-tighter">
+          <Calendar className="w-5 h-5 group-hover:scale-110 transition-transform text-[var(--color-accent)]" />
+          <span className="text-[8.5px] font-extrabold text-[var(--color-card-text)] mt-1 uppercase tracking-tighter">
             Mês
           </span>
         </button>
@@ -265,11 +281,11 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                 className={`relative shrink-0 w-12 h-16 flex flex-col items-center justify-between py-2 px-1 transition-all duration-300 ease-out snap-center cursor-pointer select-none overflow-hidden ${
                   isSelected
                     ? 'font-black scale-105 -translate-y-1 shadow-lg ring-2 ring-purple-300/80'
-                    : 'text-gray-400 hover:text-white border hover:-translate-y-1 active:scale-92'
+                    : 'text-[var(--color-card-text)] border hover:-translate-y-1 active:scale-92'
                 }`}
                 style={{
                   backgroundColor: isSelected ? 'var(--color-accent)' : 'var(--color-secondary)',
-                  color: isSelected ? 'var(--color-accent-text)' : undefined,
+                  color: isSelected ? 'var(--color-accent-text)' : 'var(--color-card-text)',
                   borderColor: isSelected ? 'transparent' : 'var(--color-border)',
                   borderRadius: 'var(--app-card-radius)',
                 }}
@@ -277,7 +293,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                 {/* Day name */}
                 <span
                   className={`text-[9.5px] uppercase tracking-wider relative z-10 ${
-                    isSelected ? 'font-black text-[#0f0c22]' : 'font-semibold text-gray-400'
+                    isSelected ? 'font-black' : 'font-semibold opacity-75'
                   }`}
                 >
                   {d.day}
@@ -287,10 +303,10 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                 <span
                   className={`text-base tracking-tight relative z-10 leading-none ${
                     isSelected
-                      ? 'font-black text-[#0f0c22]'
+                      ? 'font-black'
                       : isToday
-                      ? 'font-extrabold text-purple-200'
-                      : 'font-extrabold text-gray-200'
+                      ? 'font-extrabold text-[var(--color-accent)]'
+                      : 'font-extrabold'
                   }`}
                 >
                   {d.num}
@@ -299,7 +315,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                 {/* Activity & Today Indicators */}
                 <div className="flex items-center gap-1 relative z-10 h-2">
                   {isSelected ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0f0c22]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
                   ) : hasActivities ? (
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_rgba(168,85,247,0.7)]" />
                   ) : isToday ? (
@@ -328,28 +344,30 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           <div className="flex flex-col items-center justify-center pt-10 px-4 text-center">
             {/* Badge container */}
             <div className="relative w-44 h-44 mb-6 flex items-center justify-center">
-              <div className="relative w-36 h-36 rounded-xl bg-[#1e293b] border border-[#334155] flex flex-col items-center justify-center p-4 shadow-sm">
-                <ClipboardList className="w-10 h-10 text-purple-400 mb-2" />
-                <span className="text-xs font-bold tracking-wider text-purple-200">BABY JOHN DIÁRIO</span>
+              <div className="relative w-36 h-36 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] flex flex-col items-center justify-center p-4 shadow-sm">
+                <ClipboardList className="w-10 h-10 text-[var(--color-accent)] mb-2" />
+                <span className="text-xs font-bold tracking-wider">BABY JOHN DIÁRIO</span>
               </div>
             </div>
 
-            <h2 className="text-xl font-extrabold text-white tracking-tight mb-1.5">
+            <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] tracking-tight mb-1.5">
               A história de John começa aqui
             </h2>
-            <p className="text-xs text-[#878ca5] max-w-xs leading-relaxed mb-6 font-normal">
+            <p className="text-xs text-[var(--color-text-secondary)] max-w-xs leading-relaxed mb-6 font-normal">
               Faça o primeiro registro e ele aparece aqui na hora.
             </p>
 
-            <button
-              type="button"
-              onClick={onOpenActivitySheet}
-              className="px-6 py-3.5 rounded-xl font-extrabold text-sm shadow-md active:scale-95 transition flex items-center space-x-2"
-              style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
-            >
-              <Plus className="w-4 h-4 stroke-[3]" />
-              <span>Registrar agora</span>
-            </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={onOpenActivitySheet}
+                className="px-6 py-3.5 rounded-xl font-extrabold text-sm shadow-md active:scale-95 transition flex items-center space-x-2"
+                style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
+              >
+                <Plus className="w-4 h-4 stroke-[3]" />
+                <span>Registrar agora</span>
+              </button>
+            )}
           </div>
         ) : (
           /* Timeline */
@@ -362,7 +380,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                 <section key={period} className="space-y-3">
                   {/* Period Header - Clean badge */}
                   <div className="flex items-center justify-between pt-1.5 pb-0.5">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 shadow-xs text-xs font-bold text-slate-200 tracking-wide uppercase">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-xs text-xs font-bold text-[var(--color-card-text)] tracking-wide uppercase">
                       {period === 'Noite' ? (
                         <Moon className="w-3.5 h-3.5 text-blue-400" />
                       ) : period === 'Tarde' ? (
@@ -372,7 +390,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                       )}
                       <span>{period}</span>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-400">
+                    <span className="text-[11px] font-semibold text-[var(--color-text-secondary)]">
                       {periodActivities.length} {periodActivities.length === 1 ? 'registro' : 'registros'}
                     </span>
                   </div>
@@ -382,7 +400,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                     {periodActivities.map((act) => (
                       <div key={act.id} className="relative">
                         <div
-                          className={`p-3.5 rounded-xl bg-[#1e293b] border border-[#334155] shadow-sm transition relative overflow-visible ${
+                          className={`p-3.5 rounded-xl bg-[var(--color-secondary)] text-[var(--color-card-text)] border border-[var(--color-border)] shadow-sm transition relative overflow-visible ${
                             act.type === 'fralda'
                               ? 'border-teal-500/40'
                               : act.isInProgress
@@ -393,12 +411,12 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                           <div className="flex items-center justify-between relative z-10">
                             {/* Title & Icon */}
                             <div className="flex items-center space-x-2.5">
-                              <div className="w-9 h-9 rounded-xl bg-white/15 border-t border-l border-white/35 border-b border-r border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] flex items-center justify-center">
+                              <div className="w-9 h-9 rounded-xl bg-black/15 border border-[var(--color-border)] flex items-center justify-center">
                                 {renderIcon(act.type)}
                               </div>
                               <div>
                                 <div className="flex items-center space-x-2">
-                                  <h3 className="text-sm font-bold text-white tracking-tight leading-tight">
+                                  <h3 className="text-sm font-bold tracking-tight leading-tight">
                                     {act.title}
                                   </h3>
                                   {act.isInProgress && (
@@ -408,74 +426,76 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                                     </span>
                                   )}
                                 </div>
-                                <div className="flex items-center space-x-2 text-[11px] text-slate-300 font-medium mt-0.5">
-                                  <span className="font-mono text-slate-200 font-semibold">{act.timeStr}</span>
+                                <div className="flex items-center space-x-2 text-[11px] opacity-85 font-medium mt-0.5">
+                                  <span className="font-mono font-semibold">{act.timeStr}</span>
                                   {act.subtitle && (
                                     <>
-                                      <span className="text-white/40">·</span>
-                                      <span className="text-purple-300 font-semibold">{act.subtitle}</span>
+                                      <span className="opacity-40">·</span>
+                                      <span className="font-semibold">{act.subtitle}</span>
                                     </>
                                   )}
                                   {act.assignee && (
                                     <>
-                                      <span className="text-white/40">·</span>
-                                      <span className="text-slate-400">{act.assignee}</span>
+                                      <span className="opacity-40">·</span>
+                                      <span className="opacity-80">{act.assignee}</span>
                                     </>
                                   )}
                                 </div>
                               </div>
                             </div>
 
-                            {/* 3-Dots Action Menu - fixed z-index and overflow to guarantee Excluir visibility */}
-                            <div className="relative z-30">
-                              <button
-                                type="button"
-                                onClick={() => setActiveMenuId(activeMenuId === act.id ? null : act.id)}
-                                aria-label="Mais opções"
-                                className="p-1.5 text-gray-400 hover:text-white rounded-lg transition hover:bg-white/10 active:scale-95 cursor-pointer"
-                              >
-                                <MoreVertical className="w-4 h-4" />
-                              </button>
+                            {/* 3-Dots Action Menu - hidden in readOnly guest mode */}
+                            {!readOnly && (
+                              <div className="relative z-30">
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveMenuId(activeMenuId === act.id ? null : act.id)}
+                                  aria-label="Mais opções"
+                                  className="p-1.5 opacity-75 hover:opacity-100 rounded-lg transition hover:bg-black/15 active:scale-95 cursor-pointer"
+                                >
+                                  <MoreVertical className="w-4 h-4" />
+                                </button>
 
-                              {activeMenuId === act.id && (
-                                <>
-                                  <div
-                                    className="fixed inset-0 z-40"
-                                    onClick={() => setActiveMenuId(null)}
-                                  />
-                                  <div className="absolute right-0 top-8 w-40 bg-[#16182c]/95 backdrop-blur-2xl rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.8)] border border-purple-400/40 py-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150">
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        onEditActivity(act);
-                                        setActiveMenuId(null);
-                                      }}
-                                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-gray-200 hover:text-white hover:bg-purple-600/30 flex items-center space-x-2 transition cursor-pointer"
-                                    >
-                                      <Edit3 className="w-3.5 h-3.5 text-purple-300" />
-                                      <span>Editar</span>
-                                    </button>
-                                    <div className="h-[1px] bg-white/10 my-1" />
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        onDeleteActivity(act.id);
-                                        setActiveMenuId(null);
-                                      }}
-                                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-950/50 flex items-center space-x-2 transition cursor-pointer"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5 text-rose-400" />
-                                      <span>Excluir</span>
-                                    </button>
-                                  </div>
-                                </>
-                              )}
-                            </div>
+                                {activeMenuId === act.id && (
+                                  <>
+                                    <div
+                                      className="fixed inset-0 z-40"
+                                      onClick={() => setActiveMenuId(null)}
+                                    />
+                                    <div className="absolute right-0 top-8 w-40 bg-[var(--color-secondary)] backdrop-blur-2xl rounded-2xl shadow-2xl border border-[var(--color-border)] py-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150 text-[var(--color-card-text)]">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          onEditActivity(act);
+                                          setActiveMenuId(null);
+                                        }}
+                                        className="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-black/15 flex items-center space-x-2 transition cursor-pointer"
+                                      >
+                                        <Edit3 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                                        <span>Editar</span>
+                                      </button>
+                                      <div className="h-[1px] bg-[var(--color-border)] my-1" />
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          onDeleteActivity(act.id);
+                                          setActiveMenuId(null);
+                                        }}
+                                        className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-950/50 flex items-center space-x-2 transition cursor-pointer"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                                        <span>Excluir</span>
+                                      </button>
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            )}
                           </div>
 
                           {/* Extra Details preview if present */}
                           {act.details && (
-                            <div className="mt-2 pt-2 border-t border-white/5 flex flex-wrap gap-2 text-[11px] text-gray-300">
+                            <div className="mt-2 pt-2 border-t border-[var(--color-border)] flex flex-wrap gap-2 text-[11px]">
                               {act.details.feeling && (
                                 <span className="px-2 py-0.5 rounded-md bg-purple-950/60 border border-purple-800/40 text-purple-200">
                                   {act.details.feeling}
@@ -494,7 +514,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                               ) : null}
 
                               {act.details.breastfeeding?.offeredMl != null && (
-                                <span className="px-2 py-0.5 rounded-md bg-[#191d34] border border-[#2b3052] text-gray-300 text-[10.5px]">
+                                <span className="px-2 py-0.5 rounded-md bg-black/15 border border-[var(--color-border)] text-[10.5px]">
                                   Ofertado: {act.details.breastfeeding.offeredMl}ml · Sobrou: {act.details.breastfeeding.leftoverMl ?? 0}ml
                                 </span>
                               )}
@@ -517,25 +537,25 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
       </div>
 
       {/* Docked Day Summary Pill Bar with Clickable Filter Icons */}
-      <section className="shrink-0 px-3 pt-1.5 pb-1 z-20 bg-[#0f172a]">
+      <section className="shrink-0 px-3 pt-1.5 pb-1 z-20 bg-[var(--color-dominant)]">
         {selectedFilter !== 'all' && (
-          <div className="mb-1.5 flex items-center justify-between px-3 py-1 bg-[#1e293b] border border-purple-500/40 rounded-xl text-xs shadow-md animate-in fade-in slide-in-from-bottom-2">
-            <span className="text-purple-200 flex items-center gap-1.5 font-medium text-[11px]">
-              <Search className="w-3.5 h-3.5 text-purple-300" />
+          <div className="mb-1.5 flex items-center justify-between px-3 py-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl text-xs text-[var(--color-card-text)] shadow-md animate-in fade-in slide-in-from-bottom-2">
+            <span className="flex items-center gap-1.5 font-medium text-[11px]">
+              <Search className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Filtrando:</span>
-              <strong className="text-white font-bold">{getFilterLabel()}</strong>
+              <strong className="font-bold">{getFilterLabel()}</strong>
             </span>
             <button
               type="button"
               onClick={() => handleToggleFilter(selectedFilter)}
-              className="text-[10.5px] font-bold text-purple-300 hover:text-white bg-purple-900/50 hover:bg-purple-800 px-2 py-0.5 rounded-lg transition cursor-pointer"
+              className="text-[10.5px] font-bold bg-black/20 hover:bg-black/30 px-2 py-0.5 rounded-lg transition cursor-pointer"
             >
               ✕ Limpar filtro
             </button>
           </div>
         )}
 
-        <div className="bg-[#1e293b] border border-[#334155] rounded-xl p-2 shadow-lg flex items-center justify-between gap-1.5">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-2 shadow-lg flex items-center justify-between gap-1.5">
           {/* 3 Clickable Filter Buttons for the Day Summary */}
           <div className="flex items-center gap-1.5 flex-1 min-w-0">
             {/* Sono Total (Clicável para filtrar) */}
@@ -543,18 +563,18 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('sono')}
               title={selectedFilter === 'sono' ? 'Remover filtro de sono' : 'Filtrar histórico por sono'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 ${
+              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'sono'
                   ? 'bg-amber-500/25 border-amber-400 text-amber-300 ring-2 ring-amber-400/40 shadow-md'
-                  : 'bg-[#1d213b]/80 border-[#2b304f] text-gray-300 hover:bg-[#252a4a]'
+                  : 'bg-black/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-black/25'
               }`}
             >
               <Moon className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'sono' ? 'fill-amber-300 text-amber-300' : 'text-amber-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter truncate">
+                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
                   Sono
                 </span>
-                <span className="text-[11px] font-extrabold text-white truncate">
+                <span className="text-[11px] font-extrabold truncate">
                   {Math.floor(dailySummary.totalSleepMinutes / 60)}h{dailySummary.totalSleepMinutes % 60}m
                 </span>
               </div>
@@ -565,18 +585,18 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('amamentacao')}
               title={selectedFilter === 'amamentacao' ? 'Remover filtro de amamentação' : 'Filtrar histórico por mamadas'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 ${
+              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'amamentacao'
                   ? 'bg-purple-500/25 border-purple-400 text-purple-200 ring-2 ring-purple-400/40 shadow-md'
-                  : 'bg-[#1d213b]/80 border-[#2b304f] text-gray-300 hover:bg-[#252a4a]'
+                  : 'bg-black/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-black/25'
               }`}
             >
-              <Baby className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'amamentacao' ? 'text-purple-300' : 'text-[#a38dfc]'}`} />
+              <Baby className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'amamentacao' ? 'text-purple-300' : 'text-purple-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter truncate">
+                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
                   Mamadas
                 </span>
-                <span className="text-[11px] font-extrabold text-white truncate">
+                <span className="text-[11px] font-extrabold truncate">
                   {dailySummary.breastfeedingSessions}x
                 </span>
               </div>
@@ -587,18 +607,18 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('fralda')}
               title={selectedFilter === 'fralda' ? 'Remover filtro de fraldas' : 'Filtrar histórico por fraldas'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 ${
+              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'fralda'
                   ? 'bg-teal-500/25 border-teal-400 text-teal-200 ring-2 ring-teal-400/40 shadow-md'
-                  : 'bg-[#1d213b]/80 border-[#2b304f] text-gray-300 hover:bg-[#252a4a]'
+                  : 'bg-black/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-black/25'
               }`}
             >
               <Shirt className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'fralda' ? 'text-teal-200' : 'text-teal-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter truncate">
+                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
                   Fraldas
                 </span>
-                <span className="text-[11px] font-extrabold text-white truncate">
+                <span className="text-[11px] font-extrabold truncate">
                   {dailySummary.diaperChanges}x
                 </span>
               </div>
@@ -606,15 +626,17 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           </div>
 
           {/* Plus action button */}
-          <button
-            type="button"
-            onClick={onOpenActivitySheet}
-            aria-label="Registrar nova atividade"
-            className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0 ml-0.5 cursor-pointer"
-            style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
-          >
-            <Plus className="w-5 h-5 stroke-[2.8]" />
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={onOpenActivitySheet}
+              aria-label="Registrar nova atividade"
+              className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0 ml-0.5 cursor-pointer"
+              style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
+            >
+              <Plus className="w-5 h-5 stroke-[2.8]" />
+            </button>
+          )}
         </div>
       </section>
 

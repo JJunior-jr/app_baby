@@ -177,7 +177,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
   const babyName = currentUser?.babyName || 'John';
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between select-none overflow-hidden bg-[#0c0d1c] text-white">
+    <div className="relative w-full h-full flex flex-col justify-between select-none overflow-hidden bg-[var(--color-dominant)] text-[var(--color-text-primary)]">
       {/* Background Deep Cosmic Gradient (60% Dominant token) */}
       <div
         className="absolute inset-0 pointer-events-none transition-colors duration-300"
@@ -228,8 +228,9 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute top-14 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-xl bg-[#1f2340] border border-purple-400/40 text-[11px] text-purple-200 font-bold shadow-xl flex items-center space-x-1.5"
+            className="absolute top-14 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md border border-[var(--color-border)] text-xs text-[var(--color-card-text)] font-semibold shadow-xl flex items-center gap-2 max-w-[92%]"
           >
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{soundFeedback}</span>
           </motion.div>
         )}
@@ -307,7 +308,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-[200px] cursor-pointer group"
           >
             {/* Top Label */}
-            <span className="text-xs font-semibold text-gray-300 tracking-wide mb-0.5 group-hover:text-purple-300 transition">
+            <span className="text-xs font-semibold text-[var(--color-text-secondary)] tracking-wide mb-0.5 group-hover:text-[var(--color-accent)] transition">
               {isSleeping
                 ? displayMode === 'clock'
                   ? isDaytime ? 'Soneca diurna' : 'Sono noturno'
@@ -317,10 +318,10 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
 
             {/* Big Main Digits */}
             <div className="flex flex-col items-center justify-center my-0.5">
-              <span className="text-[40px] sm:text-[44px] font-black tracking-tight text-white leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)] font-mono">
+              <span className="text-[40px] sm:text-[44px] font-black tracking-tight text-[var(--color-text-primary)] leading-none font-mono">
                 {displayMode === 'clock' ? currentTimeStr : formatTimer(sleepSeconds)}
               </span>
-              <span className="block text-[9.5px] text-purple-300 font-bold uppercase tracking-wider font-mono mt-1">
+              <span className="block text-[9.5px] text-[var(--color-accent)] font-bold uppercase tracking-wider font-mono mt-1">
                 {displayMode === 'clock' ? 'horário (BR)' : 'cronômetro'}
               </span>
             </div>
@@ -354,15 +355,15 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
         </div>
 
         {/* Subtitle Prompt: Positioned OUTSIDE below the SVG ring */}
-        <p className="text-xs text-gray-300/90 font-normal leading-relaxed text-center max-w-[280px] mt-2 z-20">
+        <p className="text-xs text-[var(--color-text-secondary)] font-normal leading-relaxed text-center max-w-[280px] mt-2 z-20">
           {isSleeping ? (
             <>
               {babyName} está {isDaytime ? 'em uma soneca' : 'dormindo'} tranquilamente há{' '}
-              <strong className="text-white">{formatTimer(sleepSeconds)}</strong>.
+              <strong className="text-[var(--color-text-primary)]">{formatTimer(sleepSeconds)}</strong>.
             </>
           ) : (
             <>
-              Adicione a hora que <strong className="text-white">{babyName}</strong> acordou
+              Adicione a hora que <strong className="text-[var(--color-text-primary)]">{babyName}</strong> acordou
               para começar o seu dia!
             </>
           )}
@@ -372,7 +373,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
         <button
           type="button"
           onClick={onOpenSleepModal}
-          className="mt-1.5 px-3.5 py-1.5 rounded-xl bg-[#1e293b] border border-[#334155] text-xs text-white flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer hover:border-slate-500"
+          className="mt-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer"
         >
           <Info className="w-3.5 h-3.5 text-pink-300" />
           <span>
@@ -401,11 +402,11 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
                   : 'Iniciar modo sono noturno'
             }
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
-              !isSleeping
-                ? isDaytime
-                  ? 'bg-amber-600 hover:bg-amber-500 border-amber-400 text-white'
-                  : 'bg-indigo-600 hover:bg-indigo-500 border-indigo-400 text-white'
-                : 'bg-teal-600 hover:bg-teal-500 border-teal-400 text-white'
+              isSleeping
+                ? 'bg-teal-600 hover:bg-teal-500 border-teal-400 text-white'
+                : isDaytime
+                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-amber-300'
+                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-indigo-300'
             }`}
           >
             {/* Sun or Moon icon */}
@@ -431,7 +432,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isNursingActive
                 ? 'bg-pink-700/80 hover:bg-pink-600 border-pink-400 text-white'
-                : 'bg-[#1e293b] hover:bg-slate-700/60 border-[#334155] text-pink-300 hover:text-white'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-pink-300'
             }`}
           >
             <Baby className={`w-5 h-5 ${isNursingActive ? 'text-white' : 'text-pink-300'}`} />
@@ -443,7 +444,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onOpenFormulaDrawer}
             title="Registrar Mamadeira"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] text-cyan-300 hover:text-white transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-cyan-300 transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Milk className="w-5 h-5 text-cyan-300" />
           </button>
@@ -453,7 +454,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onSwitchToDiaperGauge || onOpenDiaperModal}
             title="Ir para Medidor de Fralda"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] text-teal-300 hover:text-white transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-teal-300 transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Droplets className="w-5 h-5 text-teal-300" />
           </button>
@@ -470,7 +471,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isPlayingSound
                 ? 'bg-rose-700 text-white border-rose-500'
-                : 'bg-[#1e293b] hover:bg-slate-700/60 border-[#334155] text-pink-300 hover:text-white'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-pink-300'
             }`}
           >
             <CloudRain className="w-5 h-5 stroke-[2]" />

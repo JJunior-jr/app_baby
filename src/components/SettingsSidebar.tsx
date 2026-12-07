@@ -16,6 +16,8 @@ import {
   Clock,
   Cloud,
   WifiOff,
+  Images,
+  KeyRound,
 } from 'lucide-react';
 import { themeService } from '../services/theme';
 
@@ -31,7 +33,9 @@ export type SettingsSection =
   | 'feedback'
   | 'suggestions'
   | 'diagnostics'
-  | 'docker';
+  | 'docker'
+  | 'familySharing'
+  | 'guestTokenEntry';
 
 interface SettingsSidebarProps {
   isOpen: boolean;
@@ -76,24 +80,24 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Configurações e Ajustes"
-            className="relative w-[38vw] min-w-[210px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[#0f172a] border-r border-[#334155] rounded-r-2xl text-white flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
+            className="relative w-[38vw] min-w-[210px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[var(--color-dominant)] border-r border-[var(--color-border)] rounded-r-2xl text-[var(--color-text-primary)] flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
           >
             {/* Header Bar */}
-            <div className="p-3 sm:p-4 border-b border-[#334155] flex items-center justify-between bg-[#1e293b] relative z-10 shrink-0">
+            <div className="p-3 sm:p-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-secondary)] relative z-10 shrink-0">
               <div className="flex items-center space-x-2 min-w-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
                   <Sliders className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h2 className="text-xs sm:text-sm font-extrabold tracking-tight text-white drop-shadow-sm truncate">
+                    <h2 className="text-xs sm:text-sm font-extrabold tracking-tight text-[var(--color-card-text)] truncate">
                       Configurações
                     </h2>
                     {totalPending > 0 && (
-                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-ping shrink-0" />
                     )}
                   </div>
-                  <p className="text-[9px] sm:text-[10.5px] text-gray-200/80 truncate">Menu & Ajustes</p>
+                  <p className="text-[9px] sm:text-[10.5px] text-[var(--color-card-text)]/75 truncate">Menu & Ajustes</p>
                 </div>
               </div>
 
@@ -101,7 +105,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fechar menu"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-gray-200 hover:text-white transition cursor-pointer active:scale-95 shrink-0 ml-1.5 shadow-sm"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--color-dominant)]/60 hover:bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition cursor-pointer active:scale-95 shrink-0 ml-1.5 shadow-sm"
               >
                 <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
@@ -109,11 +113,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
             {/* Scrollable Components Menu */}
             <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-3 sm:space-y-3.5 no-scrollbar relative z-10">
-              {/* Quick Status Card - Frosted Glass Pill */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-white/[0.07] border border-white/20 backdrop-blur-xl space-y-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-purple-200">
+              {/* Quick Status Card */}
+              <div className="p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-1.5 shadow-sm">
+                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-[var(--color-card-text)]">
                   <span className="flex items-center gap-1 truncate">
-                    <Sparkles className="w-3 h-3 text-purple-300 shrink-0" />
+                    <Sparkles className="w-3 h-3 text-[var(--color-accent)] shrink-0" />
                     Tema: {currentPalette.name}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -123,28 +127,76 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       }`}
                       title={isOnline ? 'Online' : 'Offline'}
                     />
-                    <span className="text-[9px] text-gray-200 font-mono">
+                    <span className="text-[9px] text-[var(--color-card-text)]/80 font-mono">
                       {isOnline ? 'Online' : 'Offline'}
                     </span>
                   </div>
                 </div>
 
                 {/* 60/30/10 Miniature Bar */}
-                <div className="h-1.5 rounded-full overflow-hidden flex border border-white/20 shadow-inner">
+                <div className="h-1.5 rounded-full overflow-hidden flex border border-[var(--color-border)] shadow-inner">
                   <div className="w-[60%]" style={{ backgroundColor: currentPalette.dominant }} title="60% Fundo" />
                   <div className="w-[30%]" style={{ backgroundColor: currentPalette.secondary }} title="30% Cards" />
                   <div className="w-[10%]" style={{ backgroundColor: currentPalette.accent }} title="10% CTA" />
                 </div>
               </div>
 
+              {/* SEÇÃO 0: FAMÍLIA, ÁLBUNS & COMPARTILHAMENTO */}
+              <div className="space-y-1.5">
+                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
+                  Família &amp; Pacotes
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigateTo('familySharing');
+                  }}
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-blue-400/40 flex items-center justify-between transition cursor-pointer text-left group"
+                >
+                  <div className="flex items-center space-x-2 min-w-0">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/40">
+                      <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                        Álbuns &amp; Tokens
+                      </h3>
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                        Fotos, resumos e pacotes
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigateTo('guestTokenEntry');
+                  }}
+                  className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-cyan-400/30 flex items-center justify-between transition cursor-pointer text-left group"
+                >
+                  <div className="flex items-center space-x-2 min-w-0">
+                    <KeyRound className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">
+                      Entrar com Token
+                    </span>
+                  </div>
+                  <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
+                </button>
+              </div>
+
               {/* SEÇÃO 1: CENTRAL DE AÇÕES & PENDÊNCIAS */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-300/80 block">
+                  <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] block">
                     Central & Alertas
                   </span>
                   {totalPending > 0 && (
-                    <span className="text-[9px] text-purple-300 font-extrabold">
+                    <span className="text-[9px] text-[var(--color-accent)] font-extrabold">
                       {totalPending} pendente{totalPending > 1 ? 's' : ''}
                     </span>
                   )}
@@ -157,19 +209,19 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('notifications');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-purple-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-purple-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center shrink-0 border border-purple-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0 border border-purple-400/40">
                       <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center space-x-1.5">
-                        <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-purple-200 transition truncate">
+                        <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                           Notificações
                         </h3>
                       </div>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Alarmes e avisos
                       </p>
                     </div>
@@ -177,15 +229,15 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {pendingAlarmsCount > 0 ? (
-                      <span className="text-[9px] text-purple-300 font-bold">
+                      <span className="text-[9px] text-purple-400 font-bold">
                         {pendingAlarmsCount}
                       </span>
                     ) : (
-                      <span className="text-[8.5px] text-emerald-400/90 font-semibold hidden sm:inline">
+                      <span className="text-[8.5px] text-emerald-400 font-semibold hidden sm:inline">
                         Ativo
                       </span>
                     )}
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
                   </div>
                 </button>
 
@@ -196,23 +248,23 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('sync');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-teal-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-teal-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-500/30 text-teal-200 flex items-center justify-center shrink-0 border border-teal-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0 border border-teal-400/40">
                       {isSyncing ? (
-                        <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin text-teal-200" />
+                        <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin text-teal-400" />
                       ) : !isOnline ? (
-                        <WifiOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
+                        <WifiOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
                       ) : (
-                        <Cloud className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-200" />
+                        <Cloud className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-teal-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Sincronização
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Offline & Banco Nuvem
                       </p>
                     </div>
@@ -220,27 +272,27 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {isSyncing ? (
-                      <span className="text-[9px] text-blue-300 font-bold flex items-center gap-1">
+                      <span className="text-[9px] text-blue-400 font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                         Gravando
                       </span>
                     ) : syncPendingCount > 0 ? (
-                      <span className="text-[9px] text-amber-300 font-bold flex items-center gap-1">
+                      <span className="text-[9px] text-amber-400 font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                         {syncPendingCount} pendente{syncPendingCount > 1 ? 's' : ''}
                       </span>
                     ) : !isOnline ? (
-                      <span className="text-[9px] text-amber-300 font-bold flex items-center gap-1">
+                      <span className="text-[9px] text-amber-400 font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                         Offline
                       </span>
                     ) : (
-                      <span className="text-[9px] text-emerald-300 font-bold flex items-center gap-1">
+                      <span className="text-[9px] text-emerald-400 font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         Nuvem OK
                       </span>
                     )}
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
                   </div>
                 </button>
 
@@ -251,27 +303,27 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('feedback');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-pink-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-pink-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-pink-500/30 text-pink-200 flex items-center justify-center shrink-0 border border-pink-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0 border border-pink-400/40">
                       <MessageSquareHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-pink-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Sugestões
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Opiniões e ideias
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
-                    <span className="text-[9px] text-pink-300 font-bold">
+                    <span className="text-[9px] text-pink-400 font-bold">
                       Feedback
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
                   </div>
                 </button>
 
@@ -282,17 +334,17 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('reminders');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-amber-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-amber-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500/30 text-amber-200 flex items-center justify-center shrink-0 border border-amber-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 border border-amber-400/40">
                       <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Lembretes
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Rotina & intervalos
                       </p>
                     </div>
@@ -300,22 +352,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {activeRemindersCount > 0 ? (
-                      <span className="text-[9px] text-pink-300 font-bold">
+                      <span className="text-[9px] text-pink-400 font-bold">
                         {activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''}
                       </span>
                     ) : (
-                      <span className="text-[8.5px] text-gray-400 hidden sm:inline">
+                      <span className="text-[8.5px] text-[var(--color-card-text)]/60 hidden sm:inline">
                         0 ativos
                       </span>
                     )}
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
                   </div>
                 </button>
               </div>
 
               {/* SEÇÃO 2: APARÊNCIA & DESIGN */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-300/80 px-1 block">
+                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
                   Aparência
                 </span>
 
@@ -326,22 +378,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('colors');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-purple-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-purple-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center shrink-0 border border-purple-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0 border border-purple-400/40">
                       <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-purple-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Cores 60/30/10
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Paletas e regra de cor
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition shrink-0 ml-1" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
                 </button>
 
                 {/* Tipografia */}
@@ -351,22 +403,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('typography');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-blue-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-blue-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500/30 text-blue-200 flex items-center justify-center shrink-0 border border-blue-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/40">
                       <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-blue-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Tipografia
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Família de fontes
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition shrink-0 ml-1" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
                 </button>
 
                 {/* Formas & Brilho */}
@@ -376,28 +428,28 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('shapes');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-amber-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-amber-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500/30 text-amber-200 flex items-center justify-center shrink-0 border border-amber-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 border border-amber-400/40">
                       <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Formas & Brilho
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Cantos e efeito neon
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition shrink-0 ml-1" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
                 </button>
               </div>
 
               {/* SEÇÃO 3: SISTEMA & INTEGRAÇÕES */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-300/80 px-1 block">
+                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
                   Sistema
                 </span>
 
@@ -408,22 +460,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('calendar');
                   }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.15] border border-white/15 hover:border-emerald-400/40 flex items-center justify-between transition cursor-pointer text-left group gooey-card-hover backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-emerald-400/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/30 text-emerald-200 flex items-center justify-center shrink-0 border border-emerald-400/40 shadow-inner">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/40">
                       <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-white group-hover:text-emerald-200 transition truncate">
+                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Calendário
                       </h3>
-                      <p className="text-[9px] text-gray-300/80 truncate hidden sm:block">
+                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Google Agenda e ICS
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-white transition shrink-0 ml-1" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
                 </button>
 
                 {/* Permissões */}
@@ -433,17 +485,17 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('diagnostics');
                   }}
-                  className="w-full p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.12] border border-white/10 hover:border-indigo-400/30 flex items-center justify-between transition cursor-pointer text-left group backdrop-blur-sm shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
+                  className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-indigo-400/30 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
-                    <span className="text-[10.5px] sm:text-xs text-gray-200 group-hover:text-white truncate">Permissões</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">Permissões</span>
                   </div>
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-[9px] text-indigo-300 font-semibold">
+                    <span className="text-[9px] text-indigo-400 font-semibold">
                       Checar
                     </span>
-                    <ChevronRight className="w-3 h-3 text-gray-400" />
+                    <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
                   </div>
                 </button>
 
@@ -454,19 +506,19 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     onClose();
                     onNavigateTo('docker');
                   }}
-                  className="w-full p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.12] border border-white/10 hover:border-amber-400/30 flex items-center justify-between transition cursor-pointer text-left group backdrop-blur-sm shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
+                  className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-amber-400/30 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <HelpCircle className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span className="text-[10.5px] sm:text-xs text-gray-200 group-hover:text-white truncate">Guia VPS Docker</span>
+                    <HelpCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">Guia VPS Docker</span>
                   </div>
-                  <ChevronRight className="w-3 h-3 text-gray-400" />
+                  <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
                 </button>
               </div>
             </div>
 
-            {/* Subtle Liquid Glass Footer */}
-            <div className="p-2.5 border-t border-white/15 text-center text-[9px] sm:text-[10px] text-gray-300/80 bg-white/[0.03] backdrop-blur-md relative z-10 shrink-0">
+            {/* Footer */}
+            <div className="p-2.5 border-t border-[var(--color-border)] text-center text-[9px] sm:text-[10px] text-[var(--color-text-secondary)] bg-[var(--color-secondary)]/40 relative z-10 shrink-0">
               Baby John · Configurações
             </div>
           </aside>

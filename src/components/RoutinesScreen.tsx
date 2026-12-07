@@ -22,6 +22,7 @@ interface RoutinesScreenProps {
   onOpenDiagnostics?: () => void;
   onOpenFeedback?: () => void;
   onOpenOfflineSync?: () => void;
+  readOnly?: boolean;
 }
 
 interface RoutineSchedule {
@@ -123,6 +124,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
   onOpenDiagnostics,
   onOpenFeedback,
   onOpenOfflineSync,
+  readOnly = false,
 }) => {
   const [routines, setRoutines] = useState<RoutineSchedule[]>(INITIAL_ROUTINES);
   const [filterPeriod, setFilterPeriod] = useState<string>('todos');
@@ -132,12 +134,14 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
   const [newCategory, setNewCategory] = useState<'sleep' | 'feed' | 'diaper' | 'bath' | 'play'>('feed');
 
   const toggleComplete = (id: string) => {
+    if (readOnly) return;
     setRoutines((prev) =>
       prev.map((r) => (r.id === id ? { ...r, completed: !r.completed } : r))
     );
   };
 
   const toggleNotify = (id: string) => {
+    if (readOnly) return;
     setRoutines((prev) =>
       prev.map((r) => (r.id === id ? { ...r, notify: !r.notify } : r))
     );
@@ -194,66 +198,68 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
       {/* Screen Header */}
       <header className="flex items-center justify-between pt-1">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--color-text-primary)] leading-tight">
             Agendamentos Diários
           </h1>
-          <p className="text-xs text-[#8c91af] mt-0.5">
+          <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
             Rotina planejada para o desenvolvimento do John
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
-          <button
-            type="button"
-            onClick={() => setIsAdding(!isAdding)}
-            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-md transition active:scale-95 cursor-pointer"
-            style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Novo Agendamento</span>
-          </button>
-        </div>
+        {!readOnly && (
+          <div className="flex items-center space-x-2">
+            <button
+              type="button"
+              onClick={() => setIsAdding(!isAdding)}
+              className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold shadow-md transition active:scale-95 cursor-pointer"
+              style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
+            >
+              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <span>Novo Agendamento</span>
+            </button>
+          </div>
+        )}
       </header>
 
       {/* Daily Progress Banner */}
-      <section className="bg-[#1e293b] border border-[#334155] rounded-xl p-4 shadow-sm relative overflow-hidden space-y-2.5">
-        <div className="flex items-center justify-between text-xs font-bold text-gray-100 relative z-10">
-          <span className="flex items-center gap-1.5 text-purple-300">
-            <Clock className="w-4 h-4" />
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-xl p-4 shadow-sm relative overflow-hidden space-y-2.5">
+        <div className="flex items-center justify-between text-xs font-bold relative z-10">
+          <span className="flex items-center gap-1.5">
+            <Clock className="w-4 h-4 text-[var(--color-accent)]" />
             <span>Progresso da Rotina Diária</span>
           </span>
           <span className="text-emerald-400 font-extrabold font-mono tracking-tight">{progressPercent}% Concluído</span>
         </div>
 
         {/* Bar */}
-        <div className="w-full h-2.5 bg-[#0f172a] border border-[#334155] rounded-full overflow-hidden p-0.5 relative z-10">
+        <div className="w-full h-2.5 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-full overflow-hidden p-0.5 relative z-10">
           <div
             className="h-full transition-all duration-300 rounded-full"
             style={{ width: `${progressPercent}%`, backgroundColor: 'var(--color-accent)' }}
           />
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-gray-300 font-medium pt-0.5 relative z-10">
+        <div className="flex items-center justify-between text-[11px] opacity-85 font-medium pt-0.5 relative z-10">
           <span>{completedCount} de {routines.length} agendamentos finalizados</span>
-          <span className="text-gray-400">Hoje</span>
+          <span>Hoje</span>
         </div>
       </section>
 
       {/* Calendar Integration Promo Banner */}
-      {onOpenCalendarSync && (
-        <section className="bg-[#1e293b] border border-[#334155] hover:border-purple-500/40 rounded-xl p-3.5 shadow-sm transition-all flex items-center justify-between gap-3">
+      {!readOnly && onOpenCalendarSync && (
+        <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)] rounded-xl p-3.5 shadow-sm transition-all flex items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-black/15 border border-[var(--color-border)] flex items-center justify-center shrink-0">
               <Smartphone className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="text-xs font-bold text-white">Sincronizar com seu Celular</h3>
+                <h3 className="text-xs font-bold">Sincronizar com seu Celular</h3>
                 <span className="text-emerald-400 text-[9px] font-black uppercase tracking-wider">
                   Novo
                 </span>
               </div>
-              <p className="text-[10px] text-gray-300 mt-0.5 leading-snug">
+              <p className="text-[10px] opacity-80 mt-0.5 leading-snug">
                 Google Agenda • Microsoft Outlook • Calendário do Android
               </p>
             </div>
@@ -283,10 +289,10 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setFilterPeriod(tab.id)}
-            className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 ${
+            className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
               filterPeriod === tab.id
-                ? 'text-white border border-white/30 shadow-sm'
-                : 'bg-[#1e293b] border border-[#334155] text-gray-200 hover:border-gray-400'
+                ? 'border border-white/30 shadow-sm'
+                : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-border-hover)]'
             }`}
             style={
               filterPeriod === tab.id
@@ -302,44 +308,44 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
 
       {/* Form: Add new schedule */}
       {isAdding && (
-        <form onSubmit={handleAddRoutine} className="bg-[#1e293b] border border-[#334155] rounded-xl p-4 space-y-3 animate-in fade-in-50 shadow-sm relative overflow-hidden">
-          <h3 className="text-sm font-bold text-white relative z-10">Criar Novo Horário</h3>
+        <form onSubmit={handleAddRoutine} className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-xl p-4 space-y-3 animate-in fade-in-50 shadow-sm relative overflow-hidden">
+          <h3 className="text-sm font-bold relative z-10">Criar Novo Horário</h3>
           
           <div className="grid grid-cols-2 gap-2 relative z-10">
             <div>
-              <label className="text-[11px] text-gray-300 block mb-1">Horário</label>
+              <label className="text-[11px] opacity-80 block mb-1">Horário</label>
               <input
                 type="time"
                 value={newTime}
                 onChange={(e) => setNewTime(e.target.value)}
-                className="w-full bg-[#0f172a] border border-[#334155] rounded-xl p-2 text-xs text-white"
+                className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2 text-xs text-[var(--color-text-primary)]"
               />
             </div>
             <div>
-              <label className="text-[11px] text-gray-300 block mb-1">Categoria</label>
+              <label className="text-[11px] opacity-80 block mb-1">Categoria</label>
               <select
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value as any)}
-                className="w-full bg-[#0f172a] border border-[#334155] rounded-xl p-2 text-xs text-white"
+                className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2 text-xs text-[var(--color-text-primary)]"
               >
-                <option value="feed" className="bg-[#181a2d]">Alimentação</option>
-                <option value="sleep" className="bg-[#181a2d]">Sono</option>
-                <option value="diaper" className="bg-[#181a2d]">Fralda</option>
-                <option value="bath" className="bg-[#181a2d]">Banho</option>
-                <option value="play" className="bg-[#181a2d]">Brincadeira</option>
+                <option value="feed" className="bg-[var(--color-dominant)]">Alimentação</option>
+                <option value="sleep" className="bg-[var(--color-dominant)]">Sono</option>
+                <option value="diaper" className="bg-[var(--color-dominant)]">Fralda</option>
+                <option value="bath" className="bg-[var(--color-dominant)]">Banho</option>
+                <option value="play" className="bg-[var(--color-dominant)]">Brincadeira</option>
               </select>
             </div>
           </div>
 
           <div className="relative z-10">
-            <label className="text-[11px] text-gray-300 block mb-1">Título da Atividade</label>
+            <label className="text-[11px] opacity-80 block mb-1">Título da Atividade</label>
             <input
               type="text"
               required
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Ex: Passeio ao ar livre"
-              className="w-full bg-[#0f172a] border border-[#334155] rounded-xl p-2.5 text-xs text-white placeholder:text-gray-400"
+              className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2.5 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]"
             />
           </div>
 
@@ -354,7 +360,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             <button
               type="button"
               onClick={() => setIsAdding(false)}
-              className="px-4 py-2.5 rounded-xl bg-[#0f172a] border border-[#334155] text-xs text-gray-200 hover:bg-[#1e293b] transition"
+              className="px-4 py-2.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)] hover:opacity-90 transition cursor-pointer"
             >
               Cancelar
             </button>
@@ -369,8 +375,8 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             key={routine.id}
             className={`p-3.5 rounded-xl border transition-all flex items-center justify-between relative overflow-hidden shadow-sm ${
               routine.completed
-                ? 'bg-emerald-950/20 border-emerald-500/30 text-gray-300'
-                : 'bg-[#1e293b] border-[#334155] hover:border-gray-400 text-white'
+                ? 'bg-[var(--color-secondary)]/75 border-emerald-500/40 text-[var(--color-card-text)] opacity-85'
+                : 'bg-[var(--color-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-card-text)]'
             }`}
           >
             {/* Left: Checkbox + Time + Info */}
@@ -379,26 +385,26 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 type="button"
                 onClick={() => toggleComplete(routine.id)}
                 title={routine.completed ? 'Marcar como pendente' : 'Marcar como concluído'}
-                className="transition active:scale-90"
+                className="transition active:scale-90 cursor-pointer"
               >
                 {routine.completed ? (
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 fill-emerald-950/60" />
                 ) : (
-                  <div className="w-5 h-5 rounded-full border-2 border-gray-500 hover:border-[#9a7ffc]" />
+                  <div className="w-5 h-5 rounded-full border-2 border-[var(--color-text-muted)] hover:border-[var(--color-accent)]" />
                 )}
               </button>
 
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs font-black text-purple-300 font-mono tracking-tight">
+                  <span className="text-xs font-black text-[var(--color-accent)] font-mono tracking-tight">
                     {routine.time}
                   </span>
-                  <span className={`text-sm font-bold ${routine.completed ? 'text-slate-400 line-through' : 'text-white'}`}>
+                  <span className={`text-sm font-bold ${routine.completed ? 'opacity-65 line-through' : ''}`}>
                     {routine.title}
                   </span>
                 </div>
                 {routine.notes && (
-                  <p className="text-[11px] text-slate-300 font-medium mt-0.5 max-w-[240px] truncate">
+                  <p className="text-[11px] opacity-80 font-medium mt-0.5 max-w-[240px] truncate">
                     {routine.notes}
                   </p>
                 )}
@@ -407,12 +413,12 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
 
             {/* Right: Category badge + Calendar sync + Alarm toggle */}
             <div className="flex items-center space-x-1.5">
-              {onOpenCalendarSync && (
+              {!readOnly && onOpenCalendarSync && (
                 <button
                   type="button"
                   onClick={onOpenCalendarSync}
                   title="Sincronizar este horário com o calendário do celular (Google/Outlook/Android)"
-                  className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-purple-300 flex items-center justify-center transition cursor-pointer active:scale-95 shadow-xs"
+                  className="w-8 h-8 rounded-xl bg-black/15 hover:bg-black/25 border border-[var(--color-border)] text-[var(--color-accent)] flex items-center justify-center transition cursor-pointer active:scale-95 shadow-xs"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                 </button>

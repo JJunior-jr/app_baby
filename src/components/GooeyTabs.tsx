@@ -50,11 +50,9 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
       {/* Outer Tab Track Container */}
       <div
         className={`relative grid p-1 rounded-2xl border transition-colors duration-200 overflow-hidden ${
-          variant === 'light'
-            ? 'bg-[#f4ebd9]/90 border-[#e3d3bd] text-[#4a3b32]'
-            : variant === 'primary'
-            ? 'bg-[#131527] border-gray-800 text-gray-300'
-            : 'bg-[#0e101f] border-gray-800 text-gray-400'
+          variant === 'light' || variant === 'primary'
+            ? 'bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-card-text)]/80'
+            : 'bg-[var(--color-dominant)] border-[var(--color-border)] text-[var(--color-text-secondary)]'
         }`}
         style={{
           gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`,
@@ -83,7 +81,7 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
                 }}
                 className={`absolute inset-0 rounded-xl pointer-events-none shadow-md ${
                   variant === 'light'
-                    ? 'border-2 border-black/80 bg-[#c49272]'
+                    ? 'border border-[var(--color-border)]'
                     : ''
                 }`}
                 style={{
@@ -108,14 +106,17 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onChange(tab.id)}
+              style={
+                isActive
+                  ? { color: activeTextColor || 'var(--color-accent-text)' }
+                  : undefined
+              }
               className={`relative z-10 py-2 px-1.5 rounded-xl font-bold flex items-center justify-center space-x-1.5 transition-all duration-200 cursor-pointer text-xs active:scale-95 group focus:outline-hidden ${
                 isActive
-                  ? variant === 'light'
-                    ? 'text-white font-extrabold'
-                    : 'text-white font-extrabold'
-                  : variant === 'light'
-                  ? 'text-[#6c5a4d] hover:text-[#2d2219]'
-                  : 'text-gray-400 hover:text-gray-200'
+                  ? 'font-extrabold'
+                  : variant === 'light' || variant === 'primary'
+                  ? 'text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)]'
+                  : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
               }`}
             >
               {/* Subtle hover droplet feedback */}
@@ -124,7 +125,7 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
               {Icon && (
                 <Icon
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isActive ? 'scale-110 text-white' : 'group-hover:scale-105'
+                    isActive ? 'scale-110' : 'group-hover:scale-105'
                   }`}
                 />
               )}
@@ -135,8 +136,10 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
                 <span
                   className={`text-[10px] font-bold font-mono transition-colors ${
                     isActive
-                      ? 'text-white/90'
-                      : 'text-gray-400 group-hover:text-gray-200'
+                      ? 'opacity-90'
+                      : variant === 'light' || variant === 'primary'
+                      ? 'text-[var(--color-card-text)]/65 group-hover:text-[var(--color-card-text)]'
+                      : 'text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)]'
                   }`}
                 >
                   ({tab.badge})

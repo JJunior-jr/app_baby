@@ -62,22 +62,22 @@ export const BaseModal: React.FC<BaseModalProps> = ({
         }}
       >
         {/* Navigation / Padrão Header */}
-        <header className="relative px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/10 shrink-0">
+        <header className="relative px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="p-1.5 -ml-1 text-gray-300 hover:text-white transition rounded-xl hover:bg-white/10 active:scale-95 cursor-pointer"
+            className="p-1.5 -ml-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition rounded-xl hover:bg-[var(--color-secondary)] active:scale-95 cursor-pointer"
           >
             <X className="w-6 h-6 stroke-[2.2]" />
           </button>
 
           <div className="text-center px-2">
-            <h2 id="modal-title" className="text-base font-bold text-gray-100 flex items-center justify-center gap-1.5">
+            <h2 id="modal-title" className="text-base font-bold text-[var(--color-text-primary)] flex items-center justify-center gap-1.5">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-[#878ca5] mt-0.5 font-medium">{subtitle}</p>
+              <p className="text-xs text-[var(--color-text-secondary)] mt-0.5 font-medium">{subtitle}</p>
             )}
           </div>
 

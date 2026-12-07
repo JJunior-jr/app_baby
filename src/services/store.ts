@@ -6,6 +6,7 @@ import { feedbackService, FeedbackPromptTrigger } from './feedback';
 import { syncService } from './syncService';
 import { remindersService } from './reminders';
 import { notificationService } from './notificationService';
+import { sharingService } from './sharingService';
 import {
   getBrazilDateString,
   getBrazilTimeString,
@@ -15,10 +16,18 @@ import {
 import {
   ActivityItem,
   ActivityType,
+  AlbumPhoto,
   CustomActivityDefinition,
   DailySummary,
-  UserProfile,
+  GuestAccessSession,
+  PhotoAlbum,
+  ShareScopeId,
+  ShareToken,
+  ShareTokenStatus,
+  SubscriptionPlanId,
   SyncStatusState,
+  TokenRecipientRole,
+  UserProfile,
 } from '../types';
 import { TabType } from '../components/BottomNav';
 
@@ -42,6 +51,8 @@ export type ModalType =
   | 'settingsSidebar'
   | 'theme'
   | 'editActivity'
+  | 'familySharing'
+  | 'guestTokenEntry'
   | null;
 
 export interface AppState {
@@ -66,6 +77,12 @@ export interface AppState {
   themeModalSection: 'colors' | 'typography' | 'shapes' | null;
   editingActivity: ActivityItem | null;
 
+  // Sharing, Packages & Photo Albums State
+  currentPlanId: SubscriptionPlanId;
+  albums: PhotoAlbum[];
+  shareTokens: ShareToken[];
+  guestSession: GuestAccessSession | null;
+
   // Actions
   setActiveTab: (tab: TabType) => void;
   setSelectedDate: (date: string) => void;
@@ -78,6 +95,24 @@ export interface AppState {
   closeAllModals: () => void;
   openThemeModal: (section: 'colors' | 'typography' | 'shapes') => void;
   openEditActivityModal: (activity: ActivityItem) => void;
+
+  // Sharing & Album Handlers
+  setSubscriptionPlan: (planId: SubscriptionPlanId) => void;
+  createPhotoAlbum: (title: string, description: string) => { album?: PhotoAlbum; error?: string };
+  deletePhotoAlbum: (albumId: string) => void;
+  addPhotoToAlbum: (albumId: string, photo: Omit<AlbumPhoto, 'id' | 'albumId'>) => void;
+  deletePhotoFromAlbum: (albumId: string, photoId: string) => void;
+  createShareToken: (params: {
+    label: string;
+    recipientRole: TokenRecipientRole;
+    scopes: ShareScopeId[];
+    allowedAlbumIds: string[];
+    expirationDays: number | null;
+  }) => { token?: ShareToken; error?: string };
+  updateShareTokenStatus: (tokenId: string, status: ShareTokenStatus) => void;
+  deleteShareToken: (tokenId: string) => void;
+  redeemShareToken: (code: string) => { valid: boolean; error?: string; session?: GuestAccessSession };
+  exitGuestMode: () => void;
 
   // Data Handlers
   loadData: () => Promise<void>;
@@ -126,6 +161,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   feedbackTriggerContext: null,
   themeModalSection: null,
   editingActivity: null,
+
+  // Sharing & Albums Defaults
+  currentPlanId: sharingService.getCurrentPlanId(),
+  albums: sharingService.getAlbums(),
+  shareTokens: sharingService.getTokens(),
+  guestSession: sharingService.getGuestSession(),
 
   // Setters
   setActiveTab: (tab) => {
@@ -178,6 +219,109 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({
       editingActivity: activity,
       activeModal: 'editActivity',
+    });
+  },
+
+  // Sharing, Packages & Photo Albums Actions
+  setSubscriptionPlan: (planId) => {
+    sharingService.setCurrentPlanId(planId);
+    const activeGuest = sharingService.getGuestSession();
+    set({
+      currentPlanId: planId,
+      guestSession: activeGuest,
+    });
+  },
+
+  createPhotoAlbum: (title, description) => {
+    const res = sharingService.createAlbum(title, description);
+    if (res.album) {
+      set({ albums: sharingService.getAlbums() });
+    }
+    return res;
+  },
+
+  deletePhotoAlbum: (albumId) => {
+    const updated = sharingService.deleteAlbum(albumId);
+    set({
+      albums: updated,
+      shareTokens: sharingService.getTokens(),
+    });
+  },
+
+  addPhotoToAlbum: (albumId, photo) => {
+    const updated = sharingService.addPhotoToAlbum(albumId, photo);
+    set({ albums: updated });
+  },
+
+  deletePhotoFromAlbum: (albumId, photoId) => {
+    const updated = sharingService.deletePhoto(albumId, photoId);
+    set({ albums: updated });
+  },
+
+  createShareToken: (params) => {
+    const { currentUser } = get();
+    const res = sharingService.createToken({
+      ...params,
+      createdByUserId: currentUser?.id || 'usr-default',
+      babyName: currentUser?.babyName || 'John',
+    });
+    if (res.token) {
+      set({ shareTokens: sharingService.getTokens() });
+    }
+    return res;
+  },
+
+  updateShareTokenStatus: (tokenId, status) => {
+    const updated = sharingService.updateTokenStatus(tokenId, status);
+    const guestSession = sharingService.getGuestSession();
+    set({
+      shareTokens: updated,
+      guestSession,
+    });
+  },
+
+  deleteShareToken: (tokenId) => {
+    const updated = sharingService.deleteToken(tokenId);
+    const guestSession = sharingService.getGuestSession();
+    set({
+      shareTokens: updated,
+      guestSession,
+    });
+  },
+
+  redeemShareToken: (code) => {
+    const { currentUser } = get();
+    const res = sharingService.validateAndRedeemToken(code, {
+      ownerName: currentUser?.name || 'Papai & Mamãe',
+      babyName: currentUser?.babyName || 'John',
+    });
+
+    if (res.valid && res.session) {
+      const scopes = res.session.grantedScopes;
+      let initialGuestTab: TabType = 'resumo';
+      if (scopes.includes('daily_summary')) initialGuestTab = 'resumo';
+      else if (scopes.includes('album_specific') || scopes.includes('albums_all')) initialGuestTab = 'albuns';
+      else if (scopes.includes('screen_diary')) initialGuestTab = 'diario';
+      else if (scopes.includes('screen_routines')) initialGuestTab = 'rotinas';
+      else if (scopes.includes('screen_insights')) initialGuestTab = 'insights';
+      else if (scopes.includes('screen_health')) initialGuestTab = 'saude';
+
+      set({
+        guestSession: res.session,
+        shareTokens: sharingService.getTokens(),
+        activeTab: initialGuestTab,
+        activeModal: null,
+      });
+    }
+    return res;
+  },
+
+  exitGuestMode: () => {
+    sharingService.exitGuestSession();
+    set({
+      guestSession: null,
+      activeTab: 'inicio',
+      activeModal: null,
     });
   },
 
@@ -502,6 +646,28 @@ export const useAppStore = create<AppState>((set, get) => ({
       user = res.user;
     }
     set({ currentUser: user });
+
+    // Check URL ?token=XXXX for instant guest invite deep linking
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tokenParam = urlParams.get('token');
+      if (tokenParam) {
+        get().redeemShareToken(tokenParam);
+      } else {
+        const existingGuest = sharingService.getGuestSession();
+        if (existingGuest) {
+          const scopes = existingGuest.grantedScopes;
+          let guestTab: TabType = 'resumo';
+          if (scopes.includes('daily_summary')) guestTab = 'resumo';
+          else if (scopes.includes('album_specific') || scopes.includes('albums_all')) guestTab = 'albuns';
+          else if (scopes.includes('screen_diary')) guestTab = 'diario';
+          else if (scopes.includes('screen_routines')) guestTab = 'rotinas';
+          else if (scopes.includes('screen_insights')) guestTab = 'insights';
+          else if (scopes.includes('screen_health')) guestTab = 'saude';
+          set({ guestSession: existingGuest, activeTab: guestTab });
+        }
+      }
+    } catch {}
 
     // Initial Data Load
     get().loadData();

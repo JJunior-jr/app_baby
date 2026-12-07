@@ -89,7 +89,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
       >
         {/* Header */}
         <header
-          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/5 shrink-0"
+          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <div className="flex items-center space-x-2.5">
@@ -103,13 +103,13 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
               <MessageSquareHeart className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight leading-tight flex items-center gap-1.5">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Central de Opiniões & Sugestões</span>
                 <span className="text-emerald-400 text-[10px] font-bold">
                   ({analytics.total} avaliaç{analytics.total === 1 ? 'ão' : 'ões'})
                 </span>
               </h2>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[10px] text-[var(--color-text-secondary)]">
                 Dados coletados com base nas interações de uso na plataforma
               </p>
             </div>
@@ -118,7 +118,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] flex items-center justify-center text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] transition cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-4 h-4" />
@@ -136,7 +136,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
             }}
           >
             <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1.5 font-bold text-white">
+              <span className="flex items-center gap-1.5 font-bold text-[var(--color-card-text)]">
                 <BarChart3 className="w-4 h-4 text-purple-400" />
                 <span>Métricas de Satisfação (CSAT)</span>
               </span>
@@ -148,36 +148,36 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
 
             {/* Quick counters grid */}
             <div className="grid grid-cols-4 gap-2 pt-1">
-              <div className="p-2 rounded-xl bg-black/30 border border-white/5 text-center">
-                <div className="text-[10px] text-gray-400 font-medium flex items-center justify-center gap-1">
+              <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
+                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <ThumbsUp className="w-3 h-3 text-emerald-400" />
                   <span>Elogios</span>
                 </div>
-                <span className="text-sm font-bold text-white mt-0.5 block">{analytics.categoryCounts.elogio}</span>
+                <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.elogio}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-black/30 border border-white/5 text-center">
-                <div className="text-[10px] text-gray-400 font-medium flex items-center justify-center gap-1">
+              <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
+                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <Lightbulb className="w-3 h-3 text-amber-400" />
                   <span>Melhorias</span>
                 </div>
-                <span className="text-sm font-bold text-white mt-0.5 block">{analytics.categoryCounts.melhoria}</span>
+                <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.melhoria}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-black/30 border border-white/5 text-center">
-                <div className="text-[10px] text-gray-400 font-medium flex items-center justify-center gap-1">
-                  <Sparkles className="w-3 h-3 text-purple-300" />
+              <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
+                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
+                  <Sparkles className="w-3 h-3 text-purple-400" />
                   <span>Ideias</span>
                 </div>
-                <span className="text-sm font-bold text-white mt-0.5 block">{analytics.categoryCounts.sugestao}</span>
+                <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.sugestao}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-black/30 border border-white/5 text-center">
-                <div className="text-[10px] text-gray-400 font-medium flex items-center justify-center gap-1">
+              <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
+                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <AlertCircle className="w-3 h-3 text-rose-400" />
                   <span>Bugs</span>
                 </div>
-                <span className="text-sm font-bold text-white mt-0.5 block">{analytics.categoryCounts.bug}</span>
+                <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.bug}</span>
               </div>
             </div>
           </div>
@@ -197,8 +197,8 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                 onClick={() => setSelectedFilter(f.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
                   selectedFilter === f.id
-                    ? 'bg-purple-600 text-white shadow-xs'
-                    : 'bg-[#151728] text-gray-400 hover:text-gray-200 border border-gray-800'
+                    ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-xs'
+                    : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] border border-[var(--color-border)]'
                 }`}
               >
                 {f.label}
@@ -209,7 +209,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
           {/* Feedbacks List */}
           <div className="space-y-2.5">
             {filtered.length === 0 ? (
-              <div className="text-center py-8 text-gray-400 text-xs">
+              <div className="text-center py-8 text-[var(--color-text-secondary)] text-xs">
                 Nenhuma opinião encontrada para esta categoria.
               </div>
             ) : (
@@ -233,7 +233,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                               className={`w-3 h-3 ${
                                 s <= item.rating
                                   ? 'text-amber-400 fill-amber-400'
-                                  : 'text-gray-700'
+                                  : 'text-[var(--color-card-text)]/30'
                               }`}
                             />
                           ))}
@@ -253,7 +253,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                           · {item.category}
                         </span>
 
-                        <span className="text-[10px] text-gray-400">
+                        <span className="text-[10px] text-[var(--color-card-text)]/70">
                           em <strong>{featureLabel}</strong>
                         </span>
                       </div>
@@ -261,18 +261,18 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}
-                        className="opacity-60 hover:opacity-100 text-gray-400 hover:text-rose-400 transition cursor-pointer p-1"
+                        className="opacity-60 hover:opacity-100 text-[var(--color-card-text)]/70 hover:text-rose-400 transition cursor-pointer p-1"
                         title="Remover avaliação"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <p className="text-[11.5px] text-gray-200 leading-relaxed">
+                    <p className="text-[11.5px] text-[var(--color-card-text)] leading-relaxed">
                       "{item.comment}"
                     </p>
 
-                    <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-white/5">
+                    <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/70 pt-1 border-t border-[var(--color-border)]">
                       <span>Por {item.userName || 'Usuário'}</span>
                       <span className="flex items-center gap-1 font-mono">
                         <Clock className="w-3 h-3" />
@@ -288,7 +288,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
 
         {/* Footer */}
         <footer
-          className="p-4 pt-3 pb-5 border-t border-white/5 flex items-center gap-2.5 shrink-0"
+          className="p-4 pt-3 pb-5 border-t border-[var(--color-border)] flex items-center gap-2.5 shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <button
@@ -297,7 +297,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
               onClose();
               onOpenNewFeedback();
             }}
-            className="flex-1 py-3.5 rounded-2xl bg-[#1d2038] hover:bg-[#282c4d] active:scale-[0.99] text-purple-200 font-bold text-xs border border-purple-500/30 flex items-center justify-center space-x-1.5 transition cursor-pointer"
+            className="flex-1 py-3.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] active:scale-[0.99] text-[var(--color-card-text)] font-bold text-xs border border-[var(--color-border)] flex items-center justify-center space-x-1.5 transition cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Enviar Minha Opinião Agora</span>

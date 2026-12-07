@@ -73,26 +73,26 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
         role="dialog"
         className="relative z-10 w-full max-w-[460px] landscape:max-w-xl rounded-2xl flex flex-col justify-between overflow-hidden shadow-2xl border animate-in zoom-in-95 duration-200 transition-colors max-h-[92vh]"
         style={{
-          backgroundColor: '#0f172a',
-          borderColor: '#334155',
+          backgroundColor: 'var(--color-dominant)',
+          borderColor: 'var(--color-border)',
         }}
       >
         {/* Header */}
-        <header className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[#334155] shrink-0 bg-[#0f172a]">
+        <header className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0 bg-[var(--color-dominant)]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300">
+            <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-400">
               <Zap className="w-5 h-5 fill-current" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-white tracking-tight leading-tight">
+                <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                   Offline Plus · Auto-Sync
                 </h2>
-                <span className="px-2 py-0.5 rounded-full bg-purple-600 text-white font-extrabold text-[9px] uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-text)] font-extrabold text-[9px] uppercase tracking-wider">
                   Plus Ativo
                 </span>
               </div>
-              <p className="text-[11px] text-gray-400 mt-0.5">
+              <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
                 Sincronização automática e inteligente em segundo plano
               </p>
             </div>
@@ -101,7 +101,7 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-[#1e293b] hover:bg-[#334155] flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] transition cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-4 h-4" />
@@ -112,35 +112,35 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
         <div className="flex-1 min-h-0 p-5 overflow-y-auto space-y-4 no-scrollbar">
           {/* Feedback Banner */}
           {syncFeedback && (
-            <div className="p-3 rounded-xl bg-blue-950/60 border border-blue-500/40 text-xs text-blue-200 flex items-center space-x-2 animate-in fade-in">
-              <Info className="w-4 h-4 text-blue-300 shrink-0" />
+            <div className="p-3 rounded-xl bg-blue-500/15 border border-blue-500/40 text-xs text-[var(--color-text-primary)] flex items-center space-x-2 animate-in fade-in">
+              <Info className="w-4 h-4 text-blue-400 shrink-0" />
               <span className="leading-snug">{syncFeedback}</span>
             </div>
           )}
 
           {/* Premium Feature Card */}
-          <div className="p-4 rounded-xl bg-[#1e293b] border border-purple-500/30 space-y-3">
+          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-4 h-4 text-purple-400" />
-                <span className="text-xs font-bold text-white uppercase tracking-wider">Como funciona o Offline Plus</span>
+                <span className="text-xs font-bold text-[var(--color-card-text)] uppercase tracking-wider">Como funciona o Offline Plus</span>
               </div>
               <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Automático
               </span>
             </div>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              O <strong className="text-white">Offline Plus</strong> funciona totalmente em segundo plano. Quando você está sem internet ou Wi-Fi, seus registros (mamadas, fraldas, sono) são salvos de forma segura e criptografada no seu dispositivo. Assim que a rede é restabelecida, o app <strong className="text-purple-300">sincroniza sozinho com a nuvem</strong>, sem precisar de cliques manuais.
+            <p className="text-xs text-[var(--color-card-text)]/85 leading-relaxed">
+              O <strong className="text-[var(--color-card-text)]">Offline Plus</strong> funciona totalmente em segundo plano. Quando você está sem internet ou Wi-Fi, seus registros (mamadas, fraldas, sono) são salvos de forma segura e criptografada no seu dispositivo. Assim que a rede é restabelecida, o app <strong className="text-[var(--color-accent)]">sincroniza sozinho com a nuvem</strong>, sem precisar de cliques manuais.
             </p>
           </div>
 
           {/* Real-time Connection Status Card */}
-          <div className="p-4 rounded-xl bg-[#1e293b] border border-[#334155] space-y-3">
+          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Smartphone className="w-4 h-4 text-blue-400" />
-                <span className="text-xs font-bold text-white">Status da Rede do Aparelho</span>
+                <span className="text-xs font-bold text-[var(--color-card-text)]">Status da Rede do Aparelho</span>
               </div>
               <span className="flex items-center space-x-1.5 text-xs">
                 <span
@@ -148,17 +148,17 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
                     syncStatus.isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
                   }`}
                 />
-                <span className={syncStatus.isOnline ? 'text-emerald-300 font-bold' : 'text-amber-300 font-bold'}>
+                <span className={syncStatus.isOnline ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
                   {syncStatus.isOnline ? 'Conectado à Internet' : 'Sem Conexão (Offline)'}
                 </span>
               </span>
             </div>
 
             {/* Test Simulation Toggle */}
-            <div className="pt-2 border-t border-[#334155] flex items-center justify-between">
+            <div className="pt-2 border-t border-[var(--color-border)] flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold text-gray-200">Simular Modo Avião / Sem Wi-Fi</p>
-                <p className="text-[10px] text-gray-400">Teste o funcionamento offline salvando registros sem rede</p>
+                <p className="text-xs font-bold text-[var(--color-card-text)]">Simular Modo Avião / Sem Wi-Fi</p>
+                <p className="text-[10px] text-[var(--color-card-text)]/70">Teste o funcionamento offline salvando registros sem rede</p>
               </div>
               <button
                 type="button"
@@ -166,7 +166,7 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   syncStatus.isSimulatedOffline
                     ? 'bg-amber-500 text-slate-950'
-                    : 'bg-[#0f172a] text-gray-300 border border-[#334155] hover:border-gray-400'
+                    : 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)] hover:border-[var(--color-accent)]'
                 }`}
               >
                 {syncStatus.isSimulatedOffline ? 'Simulação Ativa (Offline)' : 'Modo Normal'}
@@ -175,10 +175,10 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
           </div>
 
           {/* Queue Status */}
-          <div className="p-4 rounded-xl bg-[#1e293b] border border-[#334155] space-y-3">
+          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white">Fila de Sincronização Automática</span>
-              <span className="text-xs font-mono text-purple-300 bg-purple-950/60 px-2 py-0.5 rounded-md border border-purple-500/30">
+              <span className="text-xs font-bold text-[var(--color-card-text)]">Fila de Sincronização Automática</span>
+              <span className="text-xs font-mono text-[var(--color-accent)] bg-[var(--color-dominant)] px-2 py-0.5 rounded-md border border-[var(--color-border)]">
                 {pendingItems.length} pendentes · {syncedItems.length} sincronizados
               </span>
             </div>
@@ -186,18 +186,18 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
             {pendingItems.length === 0 ? (
               <div className="py-4 text-center space-y-1">
                 <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-                <p className="text-xs font-bold text-white">Tudo Sincronizado!</p>
-                <p className="text-[11px] text-gray-400">Todos os registros estão salvos na nuvem em tempo real.</p>
+                <p className="text-xs font-bold text-[var(--color-card-text)]">Tudo Sincronizado!</p>
+                <p className="text-[11px] text-[var(--color-card-text)]/70">Todos os registros estão salvos na nuvem em tempo real.</p>
               </div>
             ) : (
               <div className="space-y-2 max-h-36 overflow-y-auto no-scrollbar">
                 {pendingItems.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between p-2.5 rounded-lg bg-[#0f172a] border border-[#334155] text-xs">
+                  <div key={item.id} className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)] text-xs">
                     <div>
-                      <p className="font-bold text-white">{item.title}</p>
-                      <p className="text-[10px] text-gray-400">{item.description}</p>
+                      <p className="font-bold text-[var(--color-text-primary)]">{item.title}</p>
+                      <p className="text-[10px] text-[var(--color-text-secondary)]">{item.description}</p>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 font-bold">
                       Aguardando rede
                     </span>
                   </div>
@@ -208,8 +208,8 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
         </div>
 
         {/* Footer */}
-        <footer className="px-5 py-3.5 bg-[#1e293b]/60 border-t border-[#334155] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
+        <footer className="px-5 py-3.5 bg-[var(--color-secondary)]/60 border-t border-[var(--color-border)] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-1.5 text-[11px] text-[var(--color-text-secondary)]">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Dados protegidos e criptografados</span>
           </div>

@@ -1,7 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  Sun,
+  Moon,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Frown,
+  Meh,
+  Smile,
+  Sparkles,
+  CloudRain,
+  Wind,
+  Waves,
+  Heart,
+  Fan,
+  Leaf,
+  ChevronRight,
+} from 'lucide-react';
 import { isDaytimeInBrazil, getBrazilTimeString } from '../../services/brazilTime';
-import { whiteNoiseService, WhiteNoiseTrack } from '../../services/whiteNoiseAudio';
+import { whiteNoiseService, WhiteNoiseId, WhiteNoiseTrack } from '../../services/whiteNoiseAudio';
 import { WhiteNoisePlaylistModal } from './WhiteNoisePlaylistModal';
 import { BaseModal } from './BaseModal';
 
@@ -17,6 +34,24 @@ interface SleepModalProps {
     notes?: string;
   }) => void;
 }
+
+const renderWhiteNoiseIcon = (trackId: WhiteNoiseId, className = 'w-5 h-5') => {
+  switch (trackId) {
+    case 'white':
+      return <Wind className={className} />;
+    case 'ocean':
+      return <Waves className={className} />;
+    case 'womb':
+      return <Heart className={className} />;
+    case 'fan':
+      return <Fan className={className} />;
+    case 'breeze':
+      return <Leaf className={className} />;
+    case 'rain':
+    default:
+      return <CloudRain className={className} />;
+  }
+};
 
 export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave }) => {
   const [sleepType, setSleepType] = useState<'noturno' | 'soneca'>(() =>
@@ -59,56 +94,88 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
     }, 450);
   };
 
+  const qualityOptions: Array<{
+    id: 'ruim' | 'regular' | 'bom' | 'excelente';
+    label: string;
+    Icon: React.ComponentType<{ className?: string }>;
+    iconColor: string;
+  }> = [
+    { id: 'ruim', label: 'Ruim', Icon: Frown, iconColor: 'text-rose-400' },
+    { id: 'regular', label: 'Regular', Icon: Meh, iconColor: 'text-amber-300' },
+    { id: 'bom', label: 'Bom', Icon: Smile, iconColor: 'text-emerald-400' },
+    { id: 'excelente', label: 'Excelente', Icon: Sparkles, iconColor: 'text-sky-300' },
+  ];
+
   return (
     <BaseModal
       isOpen={isOpen}
       onClose={onClose}
-      title={
-        <span className="flex items-center justify-center gap-1.5">
-          <span>{sleepType === 'soneca' ? 'Registrar Soneca' : 'Registrar Sono'}</span>
-          <span>{sleepType === 'soneca' ? '☀️' : '🌙'}</span>
-        </span>
-      }
+      title={sleepType === 'soneca' ? 'Registrar Soneca' : 'Registrar Sono'}
       subtitle={`Hoje · ${startTime}`}
-      headerIcon={sleepType === 'soneca' ? '☀️' : '🌙'}
+      headerIcon={
+        <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+          {sleepType === 'soneca' ? (
+            <Sun className="w-4 h-4 text-amber-300" />
+          ) : (
+            <Moon className="w-4 h-4 text-indigo-300" />
+          )}
+        </div>
+      }
       footer={
         <button
           type="button"
           onClick={handleSave}
-          className={`w-full py-4 rounded-2xl font-extrabold text-base transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg active:scale-[0.98] cursor-pointer ${
+          className={`w-full py-3.5 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] cursor-pointer ${
             isRegisteredGreen || isInProgress
-              ? 'bg-[#16a34a] text-white shadow-emerald-500/30 ring-2 ring-emerald-400/50'
-              : 'bg-[#eab308] hover:bg-[#f59e0b] text-[#1c1917] shadow-amber-500/20'
+              ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/50'
+              : 'hover:opacity-95'
           }`}
+          style={{
+            borderRadius: 'var(--app-button-radius)',
+            ...(isRegisteredGreen || isInProgress
+              ? {}
+              : {
+                  backgroundColor: 'var(--color-accent)',
+                  color: 'var(--color-accent-text)',
+                }),
+          }}
         >
           {isRegisteredGreen || isInProgress ? (
             <>
-              <CheckCircle2 className="w-5 h-5 fill-current text-white animate-in zoom-in-75" />
+              <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
               <span>
-                Registrado como {sleepType === 'soneca' ? 'Soneca' : 'Sono'} em Andamento{' '}
-                {sleepType === 'soneca' ? '☀️' : '🌙'}
+                Registrado como {sleepType === 'soneca' ? 'Soneca' : 'Sono'} em Andamento
               </span>
             </>
           ) : (
             <>
-              <span>{sleepType === 'soneca' ? '☀️' : '🌙'}</span>
-              <span>Registrar {sleepType === 'soneca' ? 'Soneca Finalizada' : 'Sono Finalizado'}</span>
+              {sleepType === 'soneca' ? (
+                <Sun className="w-4 h-4 shrink-0" />
+              ) : (
+                <Moon className="w-4 h-4 shrink-0" />
+              )}
+              <span>
+                Registrar {sleepType === 'soneca' ? 'Soneca Finalizada' : 'Sono Finalizado'}
+              </span>
             </>
           )}
         </button>
       }
     >
-      {/* Section Header with Dynamic Emoji */}
+      {/* Section Header with Standard Icon */}
       <section className="flex items-center gap-3.5 pt-1">
-        <div className="w-12 h-12 rounded-2xl bg-[#232029] border border-amber-500/30 flex items-center justify-center text-2xl shadow-inner">
-          {sleepType === 'soneca' ? '☀️' : '🌙'}
+        <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center shrink-0">
+          {sleepType === 'soneca' ? (
+            <Sun className="w-6 h-6 text-amber-300" />
+          ) : (
+            <Moon className="w-6 h-6 text-indigo-300" />
+          )}
         </div>
-        <div>
-          <h3 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span>{sleepType === 'soneca' ? 'Soneca' : 'Sono'}</span>
-            <span className="text-lg">{sleepType === 'soneca' ? '☀️' : '🌙'}</span>
+        <div className="min-w-0">
+          <h3 className="text-xl font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
+            {sleepType === 'soneca' ? 'Soneca' : 'Sono'}
           </h3>
-          <p className="text-xs text-gray-400 font-medium">
+          <p className="text-xs text-[var(--color-text-secondary)] font-medium mt-0.5">
             {isInProgress
               ? `Início d${sleepType === 'soneca' ? 'a soneca' : 'o sono'} registrado (em andamento)`
               : 'Registrar período de descanso do John'}
@@ -117,70 +184,84 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       </section>
 
       {/* Toggle Selector: Sono Noturno vs Soneca */}
-      <section className="bg-[#181b2e] p-1.5 rounded-2xl flex items-center border border-[#272b47]/60">
+      <section className="bg-[var(--color-secondary)] p-1 rounded-xl flex items-center gap-1 border border-[var(--color-border)]">
         <button
           type="button"
           onClick={() => setSleepType('noturno')}
-          className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`flex-1 py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
             sleepType === 'noturno'
-              ? 'bg-[#eab308] text-[#1c1917] shadow-sm font-black'
-              : 'text-[#eab308] hover:bg-white/5'
+              ? 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)] shadow-xs'
+              : 'text-[var(--color-card-text)] opacity-80 hover:opacity-100 border border-transparent'
           }`}
         >
-          <span>🌙</span>
+          <Moon className={`w-4 h-4 ${sleepType === 'noturno' ? 'text-indigo-400' : 'opacity-70'}`} />
           <span>Sono noturno</span>
         </button>
 
         <button
           type="button"
           onClick={() => setSleepType('soneca')}
-          className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`flex-1 py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
             sleepType === 'soneca'
-              ? 'bg-[#eab308] text-[#1c1917] shadow-sm font-black'
-              : 'text-[#eab308] hover:bg-white/5'
+              ? 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)] shadow-xs'
+              : 'text-[var(--color-card-text)] opacity-80 hover:opacity-100 border border-transparent'
           }`}
         >
-          <Sun className="w-4 h-4" />
+          <Sun className={`w-4 h-4 ${sleepType === 'soneca' ? 'text-amber-400' : 'opacity-70'}`} />
           <span>Soneca</span>
         </button>
       </section>
 
       {/* Time Cards: Início -> Fim */}
       <section className="flex items-center gap-3">
-        <div className="flex-1 bg-[#181b2e] rounded-2xl p-4 border border-[#272b47]/70">
-          <span className="text-[11px] font-semibold text-gray-400 block mb-1">Início</span>
-          <div className="text-2xl font-extrabold text-white tracking-tight leading-none mb-1 font-mono">
+        <div className="flex-1 bg-[var(--color-secondary)] rounded-xl p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)]">
+          <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
+            <Clock className="w-3 h-3" />
+            <span>Início</span>
+          </span>
+          <div className="text-2xl font-extrabold tracking-tight leading-none mb-1 font-mono">
             {startTime}
           </div>
-          <span className="text-xs font-medium text-gray-400">Hoje</span>
+          <span className="text-xs font-medium opacity-75">Hoje</span>
         </div>
 
-        <div className="text-gray-400 flex items-center justify-center px-1">
-          <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+        <div className="text-[var(--color-text-secondary)] flex items-center justify-center px-0.5">
+          <ArrowRight className="w-4 h-4 stroke-[2.2]" />
         </div>
 
-        <div className={`flex-1 bg-[#181b2e] rounded-2xl p-4 border border-[#272b47]/70 ${isInProgress ? 'opacity-50' : ''}`}>
-          <span className="text-[11px] font-semibold text-gray-400 block mb-1">Fim</span>
-          <div className="text-2xl font-extrabold text-white tracking-tight leading-none mb-1 font-mono">
+        <div className={`flex-1 bg-[var(--color-secondary)] rounded-xl p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)] ${isInProgress ? 'opacity-65' : ''}`}>
+          <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
+            <Clock className="w-3 h-3" />
+            <span>Fim</span>
+          </span>
+          <div className="text-xl font-extrabold tracking-tight leading-none mb-1 font-mono">
             {isInProgress ? 'Dormindo...' : endTime}
           </div>
-          <span className="text-xs font-medium text-gray-400">{isInProgress ? 'Em andamento' : 'Hoje'}</span>
+          <span className="text-xs font-medium opacity-75">
+            {isInProgress ? 'Em andamento' : 'Hoje'}
+          </span>
         </div>
       </section>
 
       {/* Em andamento Switch Toggle */}
-      <section className="bg-[#181b2e] rounded-2xl px-5 py-3.5 flex items-center justify-between border border-[#272b47]/70">
-        <div className="flex items-center space-x-2">
-          <span className="text-sm font-semibold text-gray-200">Em andamento (dormindo agora)</span>
-          <span>🌙</span>
+      <section className="bg-[var(--color-secondary)] rounded-xl px-4 py-3 flex items-center justify-between border border-[var(--color-border)] text-[var(--color-card-text)]">
+        <div className="flex items-center gap-2.5">
+          {sleepType === 'soneca' ? (
+            <Sun className="w-4 h-4 text-amber-300 shrink-0" />
+          ) : (
+            <Moon className="w-4 h-4 text-indigo-300 shrink-0" />
+          )}
+          <span className="text-sm font-semibold">
+            Em andamento (dormindo agora)
+          </span>
         </div>
         <button
           type="button"
           role="switch"
           aria-checked={isInProgress}
           onClick={() => setIsInProgress(!isInProgress)}
-          className={`w-12 h-6 rounded-full p-0.5 border flex items-center transition-colors cursor-pointer ${
-            isInProgress ? 'bg-emerald-500 border-emerald-400' : 'bg-[#0f111d] border-gray-400/60'
+          className={`w-12 h-6 rounded-full p-0.5 border flex items-center transition-colors cursor-pointer shrink-0 ${
+            isInProgress ? 'bg-emerald-500 border-emerald-400' : 'bg-[var(--color-dominant)] border-[var(--color-border)]'
           }`}
         >
           <div
@@ -193,30 +274,28 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
 
       {/* Qualidade do sono */}
       <section>
-        <h4 className="text-sm font-bold text-white mb-2.5 tracking-wide">Qualidade do sono</h4>
+        <h4 className="text-sm font-bold text-[var(--color-text-primary)] mb-2.5">Qualidade do sono</h4>
         <div className="grid grid-cols-4 gap-2">
-          {[
-            { id: 'ruim', label: 'Ruim', emoji: '😔' },
-            { id: 'regular', label: 'Regular', emoji: '😐' },
-            { id: 'bom', label: 'Bom', emoji: '😊' },
-            { id: 'excelente', label: 'Excelente', emoji: '😃' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setQuality(item.id as any)}
-              className={`bg-[#181b2e] rounded-2xl py-3 px-1 flex flex-col items-center justify-center border transition-all active:scale-95 cursor-pointer ${
-                quality === item.id
-                  ? 'border-[#eab308] bg-[#22211f]'
-                  : 'border-[#272b47]/60 hover:border-amber-500/50'
-              }`}
-            >
-              <span className="text-2xl mb-1">{item.emoji}</span>
-              <span className={`text-[11px] font-medium ${quality === item.id ? 'text-[#eab308] font-bold' : 'text-gray-300'}`}>
-                {item.label}
-              </span>
-            </button>
-          ))}
+          {qualityOptions.map(({ id, label, Icon, iconColor }) => {
+            const isSelected = quality === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setQuality(id)}
+                className={`rounded-xl py-3 px-1.5 flex flex-col items-center justify-center gap-1.5 border transition-all active:scale-95 cursor-pointer ${
+                  isSelected
+                    ? 'border-[var(--color-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-text-primary)] shadow-xs'
+                    : 'bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-card-text)] hover:opacity-90'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isSelected ? iconColor : 'opacity-70'}`} />
+                <span className={`text-[11px] font-semibold ${isSelected ? 'font-bold' : ''}`}>
+                  {label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -224,44 +303,57 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       <section>
         <div
           onClick={() => setIsPlaylistModalOpen(true)}
-          className="p-3.5 rounded-2xl bg-[#181b2e] border border-purple-500/25 flex items-center justify-between cursor-pointer hover:border-purple-400/50 transition active:scale-[0.99]"
+          className={`p-3.5 rounded-xl border flex items-center justify-between gap-2.5 cursor-pointer transition active:scale-[0.99] bg-[var(--color-secondary)] text-[var(--color-card-text)] ${
+            isPlayingWhiteNoise
+              ? 'border-rose-500/50'
+              : 'border-[var(--color-border)] hover:opacity-95'
+          }`}
         >
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-xl">
-              {isPlayingWhiteNoise ? currentTrack.emoji : '🌧️'}
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+                isPlayingWhiteNoise
+                  ? 'bg-rose-500/15 border-rose-500/35 text-rose-300'
+                  : 'bg-black/15 border-[var(--color-border)] text-sky-300'
+              }`}
+            >
+              {renderWhiteNoiseIcon(isPlayingWhiteNoise ? currentTrack.id : 'rain', 'w-5 h-5')}
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-bold text-white">Ruído Branco & Playlist</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold truncate">
+                  Ruído Branco & Playlist
+                </span>
                 {isPlayingWhiteNoise && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold uppercase">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold uppercase shrink-0">
                     Tocando
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[11px] opacity-75 truncate mt-0.5">
                 {isPlayingWhiteNoise
-                  ? `${currentTrack.name} · Toque para alterar ou pausar`
+                  ? `${currentTrack.name} · Toque para ajustar`
                   : 'Escolha entre 6 ruídos calmantes para o sono'}
               </p>
             </div>
           </div>
-          <span className="text-xs text-purple-300 font-semibold px-2.5 py-1 rounded-lg bg-white/5">
-            {isPlayingWhiteNoise ? 'Ajustar' : 'Escolher'}
+          <span className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-black/20 border border-[var(--color-border)] flex items-center gap-1 shrink-0">
+            <span>{isPlayingWhiteNoise ? 'Ajustar' : 'Escolher'}</span>
+            <ChevronRight className="w-3.5 h-3.5 opacity-75" />
           </span>
         </div>
       </section>
 
       {/* Observações */}
       <section className="space-y-2">
-        <h4 className="text-sm font-bold text-white tracking-wide">Observações (opcional)</h4>
-        <div className="w-full bg-[#181b2e] rounded-2xl border border-[#272b47]/70 p-3.5 min-h-[80px]">
+        <h4 className="text-sm font-bold text-[var(--color-text-primary)]">Observações (opcional)</h4>
+        <div className="w-full bg-[var(--color-secondary)] rounded-xl border border-[var(--color-border)] p-3.5 min-h-[80px] focus-within:border-[var(--color-accent)] transition-colors">
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Como foi o sono do John?"
             rows={2}
-            className="w-full h-full bg-transparent text-sm text-gray-200 placeholder-gray-500 focus:outline-none resize-none"
+            className="w-full h-full bg-transparent text-sm text-[var(--color-card-text)] placeholder-[var(--color-text-muted)] focus:outline-none resize-none"
           />
         </div>
       </section>

@@ -25,7 +25,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
 
   return (
     <div
-      className="inline-flex items-center rounded-xl p-0.5 bg-[#1e293b]/90 backdrop-blur-md border border-[#334155] shadow-md select-none shrink-0"
+      className="inline-flex items-center rounded-xl p-0.5 bg-[var(--color-secondary)]/90 backdrop-blur-md border border-[var(--color-border)] shadow-md select-none shrink-0"
       style={{ height: '32px' }}
     >
       {/* Segmented Option Buttons: Sono/Soneca, Peito, Fralda */}
@@ -36,8 +36,8 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           onClick={() => onSelectMode('sono')}
           className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'sono'
-              ? 'text-white font-bold shadow-xs'
-              : 'font-medium text-slate-300 hover:text-white hover:bg-slate-700/50'
+              ? 'font-bold shadow-xs'
+              : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
           }`}
           style={
             currentMode === 'sono'
@@ -47,9 +47,9 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           title={isDay ? 'Visão Soneca (Dia)' : 'Visão Sono (Noite)'}
         >
           {isDay ? (
-            <Sun className="w-3 h-3 text-amber-300" />
+            <Sun className="w-3 h-3 text-amber-400" />
           ) : (
-            <Moon className="w-3 h-3 text-blue-300" />
+            <Moon className="w-3 h-3 text-blue-400" />
           )}
           <span>{isDay ? 'Soneca' : 'Sono'}</span>
         </button>
@@ -60,8 +60,8 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           onClick={() => onSelectMode('amamentacao')}
           className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'amamentacao'
-              ? 'text-white font-bold shadow-xs'
-              : 'font-medium text-slate-300 hover:text-white hover:bg-slate-700/50'
+              ? 'font-bold shadow-xs'
+              : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
           }`}
           style={
             currentMode === 'amamentacao'
@@ -70,7 +70,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           }
           title="Visão Peito"
         >
-          <Baby className="w-3 h-3 text-rose-300" />
+          <Baby className="w-3 h-3 text-rose-400" />
           <span>Peito</span>
         </button>
 
@@ -80,8 +80,8 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           onClick={() => onSelectMode('fralda')}
           className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'fralda'
-              ? 'text-white font-bold shadow-xs'
-              : 'font-medium text-slate-300 hover:text-white hover:bg-slate-700/50'
+              ? 'font-bold shadow-xs'
+              : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
           }`}
           style={
             currentMode === 'fralda'
@@ -90,7 +90,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
           }
           title="Visão Fralda"
         >
-          <Droplets className="w-3 h-3 text-teal-300" />
+          <Droplets className="w-3 h-3 text-teal-400" />
           <span>Fralda</span>
         </button>
       </div>

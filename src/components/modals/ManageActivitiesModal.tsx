@@ -24,6 +24,7 @@ import {
   MessageSquareHeart,
   Cloud,
   Sliders,
+  CheckCircle2,
 } from 'lucide-react';
 import { CustomActivityDefinition } from '../../types';
 import { ThemeSelector } from '../ThemeSelector';
@@ -142,9 +143,9 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
     if (nextEnabled) {
       setExpandedId(act.id);
       const minutes = getIntervalMinutes(updated.intervalType, updated.customMinutes);
-      showToast(`🔔 Lembrete de ${act.name} ativado a cada ${formatMinutesHuman(minutes)}!`);
+      showToast(`Lembrete de ${act.name} ativado a cada ${formatMinutesHuman(minutes)}!`);
     } else {
-      showToast(`🔕 Lembrete de ${act.name} desativado`);
+      showToast(`Lembrete de ${act.name} desativado`);
     }
   };
 
@@ -161,7 +162,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
     if (onRemindersUpdated) onRemindersUpdated();
 
     const minutes = getIntervalMinutes(intervalType, updated.customMinutes);
-    showToast(`⏱️ Intervalo de ${act.name} definido para ${formatMinutesHuman(minutes)}`);
+    showToast(`Intervalo de ${act.name} definido para ${formatMinutesHuman(minutes)}`);
   };
 
   const handleCustomMinutesChange = (act: CustomActivityDefinition, minutes: number) => {
@@ -182,7 +183,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   const handleTestAlert = (act: CustomActivityDefinition) => {
     const config = getOrCreateReminder(act);
     const minutes = getIntervalMinutes(config.intervalType, config.customMinutes);
-    showToast(`🔔 [Alerta Teste]: Hora da ${act.name}! Intervalo configurado: a cada ${formatMinutesHuman(minutes)}.`);
+    showToast(`Alerta Teste: Hora da ${act.name}! Intervalo configurado: a cada ${formatMinutesHuman(minutes)}.`);
     
     // Audio feedback if supported
     try {
@@ -230,47 +231,50 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
         
         {/* Navigation Header */}
         <header
-          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-white/5 shrink-0"
+          className="px-5 pt-4 pb-3 flex items-center justify-between border-b border-[var(--color-border)] shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Voltar"
-            className="p-1.5 -ml-1 text-gray-300 hover:text-white transition active:scale-95 cursor-pointer"
+            className="p-1.5 -ml-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-6 h-6 stroke-[2.2]" />
           </button>
           
           <div className="flex flex-col items-center">
-            <h1 className="text-base font-bold text-white tracking-tight flex items-center gap-1.5">
+            <h1 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-1.5">
               <span>Gerenciar Atividades & Lembretes</span>
               {activeRemindersCount > 0 && (
-                <span className="text-purple-400 text-[10px] font-bold">
+                <span className="text-[var(--color-accent)] text-[10px] font-bold">
                   ({activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''})
                 </span>
               )}
             </h1>
-            <span className="text-[10px] text-gray-400">Configure intervalos de lembretes e alertas para cada atividade</span>
+            <span className="text-[10px] text-[var(--color-text-secondary)]">Configure intervalos de lembretes e alertas para cada atividade</span>
           </div>
         </header>
 
         {/* In-Modal Toast Feedback */}
         {feedbackToast && (
-          <div className="absolute top-28 left-4 right-4 z-30 p-2.5 rounded-xl bg-[#7158e2] text-white text-xs font-semibold shadow-xl border border-purple-300/40 flex items-center justify-between animate-in fade-in slide-in-from-top-2">
-            <span className="flex-1 pr-2">{feedbackToast}</span>
-            <Check className="w-4 h-4 text-emerald-300 shrink-0" />
+          <div className="absolute top-28 left-4 right-4 z-30 p-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-xl border border-[var(--color-border)] flex items-center justify-between gap-2 animate-in fade-in slide-in-from-top-2">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <BellRing className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <span className="truncate">{feedbackToast}</span>
+            </div>
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           </div>
         )}
 
         {/* Guidance Banner */}
         <div className="px-5 pt-3 shrink-0">
-          <div className="bg-[#151728] border border-purple-500/20 rounded-2xl p-3 flex items-start space-x-2.5">
-            <div className="w-7 h-7 rounded-xl bg-purple-900/50 border border-purple-500/30 flex items-center justify-center shrink-0 text-purple-300 mt-0.5">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-2xl p-3 flex items-start space-x-2.5">
+            <div className="w-7 h-7 rounded-xl bg-black/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
-            <div className="text-[11px] text-gray-300 leading-relaxed">
-              <span className="font-bold text-white">Lembretes automáticos: </span>
+            <div className="text-[11px] opacity-90 leading-relaxed">
+              <span className="font-bold opacity-100">Lembretes automáticos: </span>
               Ative o toggle nas atividades para receber alertas nos intervalos recomendados. Isso ajuda a acompanhar a rotina e não perder horários cruciais.
             </div>
           </div>
@@ -287,10 +291,10 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
             return (
               <div
                 key={act.id}
-                className={`bg-[#151728] rounded-2xl transition-all duration-200 shadow-sm border overflow-hidden gooey-card-hover ${
+                className={`bg-[var(--color-secondary)] text-[var(--color-card-text)] rounded-2xl transition-all duration-200 shadow-sm border overflow-hidden gooey-card-hover ${
                   isEnabled
-                    ? 'border-purple-500/40 shadow-purple-950/20'
-                    : 'border-[#23263e]'
+                    ? 'border-[var(--color-accent)]'
+                    : 'border-[var(--color-border)]'
                 }`}
               >
                 {/* Main Activity Header Row */}
@@ -300,18 +304,18 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     className="flex items-center space-x-3 cursor-pointer flex-1 min-w-0 select-none"
                     onClick={() => setExpandedId(isExpanded ? null : act.id)}
                   >
-                    <div className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shrink-0 ${
-                      isEnabled ? 'bg-[#2b224c] border border-purple-500/30' : 'bg-[#1f233a]'
+                    <div className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shrink-0 border ${
+                      isEnabled ? 'bg-black/25 border-[var(--color-accent)]' : 'bg-black/15 border-[var(--color-border)]'
                     }`}>
                       {renderIcon(act.name, act.icon)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <h3 className="text-sm font-bold text-white tracking-tight truncate" title={act.name}>
+                        <h3 className="text-sm font-bold tracking-tight truncate" title={act.name}>
                           {act.name}
                         </h3>
                         {act.isDefault ? (
-                          <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#5271ff]/20 text-[#6f88ff] border border-[#5271ff]/30 shrink-0">
+                          <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
                             PADRÃO
                           </span>
                         ) : (
@@ -327,7 +331,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             <span className="truncate">A cada {formatMinutesHuman(currentMinutes)}</span>
                           </span>
                         ) : (
-                          <span className="text-gray-400 font-normal truncate">
+                          <span className="opacity-70 font-normal truncate">
                             Notificações desligadas
                           </span>
                         )}
@@ -342,7 +346,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                         type="button"
                         onClick={() => onDeleteActivity(act.id)}
                         title="Excluir atividade"
-                        className="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 rounded-xl transition shrink-0"
+                        className="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 rounded-xl transition shrink-0 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4 stroke-[2]" />
                       </button>
@@ -356,7 +360,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       onClick={() => handleToggle(act)}
                       title={isEnabled ? 'Desativar lembretes' : 'Ativar lembretes'}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        isEnabled ? 'bg-[#7158e2]' : 'bg-gray-700'
+                        isEnabled ? 'bg-[var(--color-accent)]' : 'bg-slate-600'
                       }`}
                     >
                       <span
@@ -370,15 +374,15 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
                 {/* Expanded Section: Visible when toggle is ON or expanded */}
                 {isEnabled && (
-                  <div className="px-3.5 pb-3.5 pt-1 border-t border-white/5 space-y-3">
+                  <div className="px-3.5 pb-3.5 pt-1 border-t border-[var(--color-border)] space-y-3">
                     
                     {/* Header of Interval Section */}
                     <div className="flex items-center justify-between text-xs pt-1">
-                      <span className="font-bold text-purple-200 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-purple-400" />
+                      <span className="font-bold flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                         <span>Intervalo da Notificação:</span>
                       </span>
-                      <span className="text-[11px] text-gray-400 font-medium">
+                      <span className="text-[11px] opacity-75 font-medium">
                         Repetir a cada
                       </span>
                     </div>
@@ -394,16 +398,16 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             key={preset.value}
                             type="button"
                             onClick={() => handleIntervalChange(act, preset.value)}
-                            className={`py-2 px-2 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center border relative ${
+                            className={`py-2 px-2 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center border relative cursor-pointer ${
                               isSelected
-                                ? 'bg-[#7158e2] text-white border-purple-400 shadow-md shadow-purple-950/40'
-                                : 'bg-[#1b1e33] text-gray-300 border-[#2b304c] hover:border-purple-400/50 hover:bg-[#20243d]'
+                                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] border-[var(--color-accent)] shadow-md'
+                                : 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border-[var(--color-border)] hover:border-[var(--color-accent)]'
                             }`}
                           >
                             <span className="text-xs">{preset.label}</span>
                             {isRecommended && (
                               <span className={`text-[8.5px] font-extrabold tracking-tight ${
-                                isSelected ? 'text-amber-200' : 'text-amber-400'
+                                isSelected ? 'opacity-90' : 'text-amber-400'
                               }`}>
                                 ★ Recomendado
                               </span>
@@ -416,10 +420,10 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleIntervalChange(act, 'custom')}
-                        className={`py-2 px-2 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center border ${
+                        className={`py-2 px-2 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center border cursor-pointer ${
                           reminderConfig.intervalType === 'custom'
-                            ? 'bg-[#7158e2] text-white border-purple-400 shadow-md shadow-purple-950/40'
-                            : 'bg-[#1b1e33] text-gray-300 border-[#2b304c] hover:border-purple-400/50 hover:bg-[#20243d]'
+                            ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] border-[var(--color-accent)] shadow-md'
+                            : 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border-[var(--color-border)] hover:border-[var(--color-accent)]'
                         }`}
                       >
                         <span>Personalizado</span>
@@ -429,12 +433,12 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
                     {/* Custom Minutes Input Section */}
                     {reminderConfig.intervalType === 'custom' && (
-                      <div className="bg-[#121422] border border-purple-500/30 rounded-xl p-3 space-y-2.5 animate-in fade-in-50 duration-150">
+                      <div className="bg-[var(--color-dominant)] border border-[var(--color-border)] text-[var(--color-text-primary)] rounded-xl p-3 space-y-2.5 animate-in fade-in-50 duration-150">
                         <div className="flex items-center justify-between text-xs">
-                          <label htmlFor={`custom-min-${act.id}`} className="font-bold text-purple-200">
+                          <label htmlFor={`custom-min-${act.id}`} className="font-bold">
                             Tempo em minutos:
                           </label>
-                          <span className="text-[10px] text-gray-400">
+                          <span className="text-[10px] text-[var(--color-text-secondary)]">
                             Ex: 60 min = 1h, 120 min = 2h
                           </span>
                         </div>
@@ -448,13 +452,13 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             step="5"
                             value={reminderConfig.customMinutes || 60}
                             onChange={(e) => handleCustomMinutesChange(act, parseInt(e.target.value, 10) || 0)}
-                            className="w-24 px-3 py-2 rounded-lg bg-[#1a1d30] border border-purple-500/40 text-white text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+                            className="w-24 px-3 py-2 rounded-lg bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                           />
-                          <span className="text-xs text-gray-300 font-semibold">minutos</span>
+                          <span className="text-xs opacity-85 font-semibold">minutos</span>
                           
                           {/* Live hours conversion */}
                           <div className="flex-1 text-right">
-                            <span className="text-purple-300 text-xs font-bold">
+                            <span className="text-[var(--color-accent)] text-xs font-bold">
                               = {formatMinutesHuman(reminderConfig.customMinutes || 60)}
                             </span>
                           </div>
@@ -462,7 +466,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
                         {/* Quick increment buttons */}
                         <div className="flex items-center gap-1.5 pt-1">
-                          <span className="text-[10px] text-gray-400">Ajuste rápido:</span>
+                          <span className="text-[10px] text-[var(--color-text-secondary)]">Ajuste rápido:</span>
                           {[
                             { label: '-15m', diff: -15 },
                             { label: '+15m', diff: 15 },
@@ -473,7 +477,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                               key={step.label}
                               type="button"
                               onClick={() => handleCustomMinutesChange(act, (reminderConfig.customMinutes || 60) + step.diff)}
-                              className="px-2 py-1 rounded-md bg-[#1f233a] border border-[#2d3252] text-[10px] font-bold text-gray-300 hover:text-white hover:bg-[#282d4a] transition"
+                              className="px-2 py-1 rounded-md bg-[var(--color-secondary)] border border-[var(--color-border)] text-[10px] font-bold text-[var(--color-card-text)] hover:opacity-85 transition cursor-pointer"
                             >
                               {step.label}
                             </button>
@@ -483,9 +487,9 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     )}
 
                     {/* Pediatric Objective / Purpose Callout */}
-                    <div className="bg-[#121422]/70 border border-white/5 rounded-xl p-2.5 flex items-start space-x-2">
+                    <div className="bg-black/15 border border-[var(--color-border)] rounded-xl p-2.5 flex items-start space-x-2">
                       <HelpCircle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                      <div className="text-[10.5px] text-gray-300 leading-snug">
+                      <div className="text-[10.5px] opacity-85 leading-snug">
                         <span className="font-bold text-amber-300">Objetivo da notificação: </span>
                         {reminderConfig.objectiveExplanation ||
                           'Garante acompanhamento regular dos horários e mantém a rotina previsível para a criança.'}
@@ -497,7 +501,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTestAlert(act)}
-                        className="px-3 py-1.5 rounded-xl bg-[#20243d] hover:bg-[#2b3052] border border-[#353b66] text-purple-300 text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] hover:bg-black/25 border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
                       >
                         <Bell className="w-3.5 h-3.5" />
                         <span>Testar notificação de {act.name}</span>
@@ -513,13 +517,13 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
         {/* Bottom Actions */}
         <footer
-          className="p-4 pt-3 pb-5 border-t border-white/5 flex items-center gap-3 shrink-0"
+          className="p-4 pt-3 pb-5 border-t border-[var(--color-border)] flex items-center gap-3 shrink-0"
           style={{ backgroundColor: 'var(--color-dominant)' }}
         >
           <button
             type="button"
             onClick={onOpenNewActivity}
-            className="flex-1 py-3.5 rounded-2xl bg-[#1b1e33] hover:bg-[#252945] active:scale-[0.99] text-purple-200 font-bold text-sm border border-purple-500/30 flex items-center justify-center space-x-2 transition shadow cursor-pointer"
+            className="flex-1 py-3.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] active:scale-[0.99] text-[var(--color-card-text)] font-bold text-sm border border-[var(--color-border)] flex items-center justify-center space-x-2 transition shadow cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Nova Atividade</span>

@@ -26,13 +26,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#080913] text-white flex flex-col items-center justify-center p-6 text-center font-sans">
-          <div className="max-w-md w-full bg-[#1e293b] border border-[#334155] p-6 rounded-2xl shadow-2xl space-y-4">
+        <div className="min-h-screen bg-[var(--color-dominant)] text-[var(--color-text-primary)] flex flex-col items-center justify-center p-6 text-center font-sans">
+          <div className="max-w-md w-full bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] p-6 rounded-2xl shadow-2xl space-y-4">
             <div className="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold">
               !
             </div>
             <h2 className="text-lg font-bold">Ops! Ocorreu um erro ao carregar o aplicativo.</h2>
-            <p className="text-xs text-gray-300 font-mono bg-black/30 p-3 rounded-lg overflow-x-auto text-left max-h-32">
+            <p className="text-xs text-[var(--color-text-secondary)] font-mono bg-[var(--color-dominant)] border border-[var(--color-border)] p-3 rounded-lg overflow-x-auto text-left max-h-32">
               {this.state.error?.message || 'Erro desconhecido'}
             </p>
             <button
@@ -44,7 +44,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
                 }
                 window.location.reload();
               }}
-              className="w-full py-3 px-4 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-xl transition cursor-pointer"
+              className="w-full py-3 px-4 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-bold text-sm rounded-xl transition cursor-pointer"
             >
               Reiniciar Aplicativo (Limpar Cache)
             </button>

@@ -25,10 +25,10 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
         aria-labelledby="modal-title"
         aria-modal="true"
         role="dialog"
-        className="relative w-full max-w-[430px] landscape:max-w-xl sm:max-w-md bg-[#151728]/95 backdrop-blur-2xl rounded-t-[36px] pt-3 pb-8 px-6 z-10 shadow-[0_-12px_45px_rgba(0,0,0,0.75)] border-t border-white/20 max-h-[85vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-5 duration-200"
+        className="relative w-full max-w-[430px] landscape:max-w-xl sm:max-w-md bg-[var(--color-dominant)]/95 backdrop-blur-2xl rounded-t-[36px] pt-3 pb-8 px-6 z-10 shadow-[0_-12px_45px_rgba(0,0,0,0.75)] border-t border-[var(--color-border)] max-h-[85vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-5 duration-200"
       >
         {/* Drag handle indicator */}
-        <div className="w-12 h-1.5 bg-white/20 rounded-full mx-auto mb-4"></div>
+        <div className="w-12 h-1.5 bg-[var(--color-border)] rounded-full mx-auto mb-4"></div>
 
         {/* Modal Header */}
         <div className="relative text-center mb-6">
@@ -36,14 +36,14 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="absolute right-0 top-0 p-1 text-gray-400 hover:text-white"
+            className="absolute right-0 top-0 p-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
-          <h2 className="text-2xl font-extrabold text-white tracking-tight" id="modal-title">
+          <h2 className="text-2xl font-extrabold text-[var(--color-text-primary)] tracking-tight" id="modal-title">
             Registrar atividade
           </h2>
-          <p className="text-sm text-[#9ca3af] mt-1 font-normal">
+          <p className="text-sm text-[var(--color-text-secondary)] mt-1 font-normal">
             Selecione o tipo de atividade
           </p>
         </div>
@@ -56,12 +56,12 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('sono');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[#1e293b] backdrop-blur-xl border border-amber-300/30 hover:border-amber-300/50 active:scale-[0.98] transition-all text-left group shadow-md"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-amber-400/35 hover:border-amber-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-amber-300 group-hover:scale-105 transition-transform">
+            <div className="text-amber-400 group-hover:scale-105 transition-transform">
               <Moon className="w-8 h-8 fill-current drop-shadow-sm" />
             </div>
-            <span className="text-base font-bold text-amber-200 tracking-tight">
+            <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Sono
             </span>
           </button>
@@ -72,12 +72,12 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('amamentacao');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[#1e293b] backdrop-blur-xl border border-purple-300/30 hover:border-purple-300/50 active:scale-[0.98] transition-all text-left group shadow-md"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-purple-400/35 hover:border-purple-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-purple-300 group-hover:scale-105 transition-transform">
+            <div className="text-purple-400 group-hover:scale-105 transition-transform">
               <Baby className="w-8 h-8 drop-shadow-sm" />
             </div>
-            <span className="text-base font-bold text-purple-200 tracking-tight">
+            <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Amamentação
             </span>
           </button>
@@ -88,9 +88,9 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('fralda');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[#1e293b] backdrop-blur-xl border border-teal-300/30 hover:border-teal-300/50 active:scale-[0.98] transition-all text-left group shadow-md"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-teal-400/35 hover:border-teal-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-teal-300 group-hover:scale-105 transition-transform">
+            <div className="text-teal-400 group-hover:scale-105 transition-transform">
               <svg className="w-8 h-8 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
                 <circle cx="9" cy="6" r="2.2"></circle>
                 <path d="M6 11h6v4H6z"></path>
@@ -100,7 +100,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
                 <path d="M12 11V9a2 2 0 0 0-2-2H8"></path>
               </svg>
             </div>
-            <span className="text-base font-bold text-teal-200 tracking-tight">
+            <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Fralda
             </span>
           </button>
@@ -111,19 +111,19 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('comeu');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[#1e293b] backdrop-blur-xl border border-rose-300/30 hover:border-rose-300/50 active:scale-[0.98] transition-all text-left group shadow-md"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-rose-400/35 hover:border-rose-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-rose-300 group-hover:scale-105 transition-transform">
+            <div className="text-rose-400 group-hover:scale-105 transition-transform">
               <Utensils className="w-8 h-8 drop-shadow-sm" />
             </div>
-            <span className="text-base font-bold text-rose-200 tracking-tight">
+            <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Comeu
             </span>
           </button>
         </div>
 
         {/* Mobile home indicator bar */}
-        <div className="w-32 h-1 bg-white/20 rounded-full mx-auto mt-6"></div>
+        <div className="w-32 h-1 bg-[var(--color-border)] rounded-full mx-auto mt-6"></div>
       </section>
     </div>
   );

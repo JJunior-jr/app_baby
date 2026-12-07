@@ -10,6 +10,7 @@ export interface PaletteTheme {
   name: string;
   subtitle: string;
   description: string;
+  tag?: string;
   isDark: boolean;
   // 60% - Cor Dominante (Canvas & Fundo)
   dominant: string;
@@ -19,6 +20,7 @@ export interface PaletteTheme {
   border: string;
   textPrimary: string;
   textSecondary: string;
+  cardText?: string;
   // 10% - Cor de Destaque (Accent, CTAs, Botões de Ação)
   accent: string;
   accentHover: string;
@@ -26,6 +28,18 @@ export interface PaletteTheme {
   // Amostras completas do grupo de cores
   colors: PaletteColorItem[];
 }
+
+export const BASE_9_COLORS: PaletteColorItem[] = [
+  { name: 'Creme Suave', hex: '#fef0dd' },
+  { name: 'Pêssego Claro', hex: '#f8d8c1' },
+  { name: 'Areia Natural', hex: '#d0bcac' },
+  { name: 'Mel Dourado', hex: '#f7a724' },
+  { name: 'Rosa Afetivo', hex: '#ea4f88' },
+  { name: 'Turquesa Suave', hex: '#269991' },
+  { name: 'Verde Petróleo', hex: '#1d646c' },
+  { name: 'Petróleo Noturno', hex: '#002d37' },
+  { name: 'Café Acolhedor', hex: '#461c0c' },
+];
 
 export const THEME_STORAGE_KEY = 'baby_john_palette_theme_id';
 export const CUSTOM_THEME_STORAGE_KEY = 'baby_john_custom_palette_data';
@@ -51,6 +65,14 @@ export const FONT_OPTIONS: FontOption[] = [
     category: 'Geométrica & Moderna',
     description: 'Padrão do app. Excelente legibilidade técnica e estética contemporânea.',
     sample: '05h 15m · Soneca tranquila',
+  },
+  {
+    id: 'fredoka',
+    name: 'Fredoka',
+    family: "'Fredoka', 'Plus Jakarta Sans', sans-serif",
+    category: 'Infantil & Acolhedora',
+    description: 'Traços amigáveis e macios, ideal para títulos e rotinas de bebês.',
+    sample: '05h 15m · Rotina do Bebê',
   },
   {
     id: 'quicksand',
@@ -169,7 +191,115 @@ export function isColorDark(hexColor: string): boolean {
 }
 
 export const DEFAULT_PALETTES: PaletteTheme[] = [
-  // 1. MINIMAL DARK (Padrão Sólido)
+  // 1. CREME SUAVE & PETRÓLEO (Recomendada)
+  {
+    id: 'creme-petroleo',
+    name: 'Creme Suave & Petróleo',
+    subtitle: 'Equilíbrio moderno para o dia a dia',
+    description: 'Texto ideal: #002d37 sobre #fef0dd. Foge do clichê azul/rosa com uma combinação solar, limpa e totalmente unissex.',
+    tag: 'Recomendada',
+    isDark: false,
+    dominant: '#fef0dd',
+    secondary: '#1d646c',
+    secondaryElevated: '#002d37',
+    border: '#d0bcac',
+    textPrimary: '#002d37',
+    textSecondary: '#4a6168',
+    cardText: '#fef0dd',
+    accent: '#f7a724',
+    accentHover: '#e29514',
+    accentText: '#002d37',
+    colors: [
+      { name: 'Creme Base', hex: '#fef0dd', role: '60% Dominante' },
+      { name: 'Verde Petróleo', hex: '#1d646c', role: '30% Estrutura' },
+      { name: 'Mel Dourado', hex: '#f7a724', role: '10% Destaque' },
+      { name: 'Petróleo Escuro', hex: '#002d37', role: 'Acento Secundário' },
+      { name: 'Pêssego Suave', hex: '#f8d8c1', role: 'Realce' },
+    ],
+  },
+
+  // 2. PÊSSEGO & DUPLA AFETIVA (Lúdica)
+  {
+    id: 'pessego-afetiva',
+    name: 'Pêssego & Dupla Afetiva',
+    subtitle: 'Lúdica, calorosa e inclusiva',
+    description: 'Texto ideal: #461c0c sobre #f8d8c1. Une turquesa e rosa na mesma tela sobre pêssego neutro, representando meninos e meninas juntos.',
+    tag: 'Lúdica',
+    isDark: false,
+    dominant: '#f8d8c1',
+    secondary: '#269991',
+    secondaryElevated: '#1d646c',
+    border: '#d0bcac',
+    textPrimary: '#461c0c',
+    textSecondary: '#5c6f75',
+    cardText: '#fef0dd',
+    accent: '#ea4f88',
+    accentHover: '#d63b75',
+    accentText: '#fef0dd',
+    colors: [
+      { name: 'Pêssego Base', hex: '#f8d8c1', role: '60% Dominante' },
+      { name: 'Turquesa Apoio', hex: '#269991', role: '30% Estrutura' },
+      { name: 'Rosa Afetivo', hex: '#ea4f88', role: '10% Destaque' },
+      { name: 'Creme Claro', hex: '#fef0dd', role: 'Acento Secundário' },
+      { name: 'Café Escuro', hex: '#461c0c', role: 'Realce' },
+    ],
+  },
+
+  // 3. AREIA ORGÂNICA & CAFÉ (Minimalista)
+  {
+    id: 'areia-cafe',
+    name: 'Areia Orgânica & Café',
+    subtitle: 'Visual natural e sensorial',
+    description: 'Texto ideal: #461c0c sobre #fef0dd e #d0bcac. Estética montessoriana atemporal, leve e sem estereótipos de gênero.',
+    tag: 'Minimalista',
+    isDark: false,
+    dominant: '#fef0dd',
+    secondary: '#d0bcac',
+    secondaryElevated: '#f8d8c1',
+    border: '#c2ab99',
+    textPrimary: '#461c0c',
+    textSecondary: '#5c6f75',
+    cardText: '#461c0c',
+    accent: '#269991',
+    accentHover: '#1d646c',
+    accentText: '#fef0dd',
+    colors: [
+      { name: 'Creme Base', hex: '#fef0dd', role: '60% Dominante' },
+      { name: 'Areia Apoio', hex: '#d0bcac', role: '30% Estrutura' },
+      { name: 'Turquesa CTA', hex: '#269991', role: '10% Destaque' },
+      { name: 'Café Texto', hex: '#461c0c', role: 'Acento Secundário' },
+      { name: 'Pêssego Suave', hex: '#f8d8c1', role: 'Realce' },
+    ],
+  },
+
+  // 4. NOTURNO ACOLHEDOR (Modo Escuro)
+  {
+    id: 'noturno-acolhedor',
+    name: 'Noturno Acolhedor',
+    subtitle: 'Modo escuro para hora do sono',
+    description: 'Texto ideal: #fef0dd ou #f8d8c1 sobre #002d37. Ideal para pais usarem no quarto escuro sem incomodar o bebê.',
+    tag: 'Modo Escuro',
+    isDark: true,
+    dominant: '#002d37',
+    secondary: '#1d646c',
+    secondaryElevated: '#269991',
+    border: '#269991',
+    textPrimary: '#fef0dd',
+    textSecondary: '#f8d8c1',
+    cardText: '#fef0dd',
+    accent: '#f7a724',
+    accentHover: '#e29514',
+    accentText: '#002d37',
+    colors: [
+      { name: 'Petróleo Noturno', hex: '#002d37', role: '60% Dominante' },
+      { name: 'Verde Petróleo', hex: '#1d646c', role: '30% Estrutura' },
+      { name: 'Mel Dourado', hex: '#f7a724', role: '10% Destaque' },
+      { name: 'Creme Texto', hex: '#fef0dd', role: 'Acento Secundário' },
+      { name: 'Pêssego Suave', hex: '#f8d8c1', role: 'Realce' },
+    ],
+  },
+
+  // 5. MINIMAL DARK (Padrão Sólido)
   {
     id: 'minimal-dark',
     name: 'Minimal Dark',
@@ -191,81 +321,6 @@ export const DEFAULT_PALETTES: PaletteTheme[] = [
       { name: 'Slate 700 (Bordas)', hex: '#334155', role: 'Acento Secundário' },
       { name: 'Blue 500 (Destaque)', hex: '#3b82f6', role: '10% Destaque' },
       { name: 'Slate 400 (Textos)', hex: '#94a3b8', role: 'Realce' },
-    ],
-  },
-
-  // 2. MINIMAL LIGHT (Claro Sólido)
-  {
-    id: 'minimal-light',
-    name: 'Minimal Light',
-    subtitle: 'Fundo claro limpo com cards brancos sólidos',
-    description: 'Visual diurno clássico e clean com cartões brancos e bordas sutis.',
-    isDark: false,
-    dominant: '#f8fafc',
-    secondary: '#ffffff',
-    secondaryElevated: '#f1f5f9',
-    border: '#e2e8f0',
-    textPrimary: '#0f172a',
-    textSecondary: '#64748b',
-    accent: '#2563eb',
-    accentHover: '#1d4ed8',
-    accentText: '#ffffff',
-    colors: [
-      { name: 'Slate 50 (Fundo)', hex: '#f8fafc', role: '60% Dominante' },
-      { name: 'Pure White (Cards)', hex: '#ffffff', role: '30% Estrutura' },
-      { name: 'Slate 200 (Bordas)', hex: '#e2e8f0', role: 'Acento Secundário' },
-      { name: 'Royal Blue (Destaque)', hex: '#2563eb', role: '10% Destaque' },
-      { name: 'Slate 600 (Textos)', hex: '#64748b', role: 'Realce' },
-    ],
-  },
-
-  // 3. MINIMAL EMERALD
-  {
-    id: 'minimal-emerald',
-    name: 'Minimal Emerald',
-    subtitle: 'Fundo escuro com acento verde esmeralda',
-    description: 'Tom acolhedor e focado em saúde e bem-estar do bebê.',
-    isDark: true,
-    dominant: '#0f172a',
-    secondary: '#1e293b',
-    secondaryElevated: '#334155',
-    border: '#334155',
-    textPrimary: '#f8fafc',
-    textSecondary: '#94a3b8',
-    accent: '#10b981',
-    accentHover: '#059669',
-    accentText: '#ffffff',
-    colors: [
-      { name: 'Slate 900', hex: '#0f172a', role: '60% Dominante' },
-      { name: 'Slate 800', hex: '#1e293b', role: '30% Estrutura' },
-      { name: 'Slate 700', hex: '#334155', role: 'Acento Secundário' },
-      { name: 'Emerald 500', hex: '#10b981', role: '10% Destaque' },
-      { name: 'Emerald 300', hex: '#6ee7b7', role: 'Realce' },
-    ],
-  },
-
-  // 4. MINIMAL SLATE
-  {
-    id: 'minimal-slate',
-    name: 'Minimal Slate',
-    subtitle: 'Monocromático sóbrio de alta densidade',
-    description: 'Paleta sóbria em tons de carvão e ardósia.',
-    isDark: true,
-    dominant: '#020617',
-    secondary: '#0f172a',
-    secondaryElevated: '#1e293b',
-    border: '#1e293b',
-    textPrimary: '#f8fafc',
-    textSecondary: '#94a3b8',
-    accent: '#64748b',
-    accentHover: '#475569',
-    accentText: '#ffffff',
-    colors: [
-      { name: 'Slate 950', hex: '#020617', role: '60% Dominante' },
-      { name: 'Slate 900', hex: '#0f172a', role: '30% Estrutura' },
-      { name: 'Slate 800', hex: '#1e293b', role: 'Acento Secundário' },
-      { name: 'Slate 500', hex: '#64748b', role: '10% Destaque' },
-      { name: 'Slate 400', hex: '#94a3b8', role: 'Realce' },
     ],
   },
 ];
@@ -353,6 +408,7 @@ export const themeService = {
     const overrides = this.getOverrides();
     const isDarkBg = isColorDark(dominant);
     const accentTextColor = getContrastTextColor(accent);
+    const cardTextColor = getContrastTextColor(secondary);
 
     overrides[paletteId] = {
       dominant,
@@ -361,10 +417,11 @@ export const themeService = {
       accent,
       accentHover: accent,
       accentText: accentTextColor,
+      cardText: cardTextColor,
       isDark: isDarkBg,
-      textPrimary: isDarkBg ? '#ffffff' : '#0f172a',
-      textSecondary: isDarkBg ? '#cbd5e1' : '#475569',
-      border: isDarkBg ? `${accent}40` : `${accent}30`,
+      textPrimary: isDarkBg ? '#f8fafc' : '#002d37',
+      textSecondary: isDarkBg ? '#cbd5e1' : '#4a6168',
+      border: isDarkBg ? `${accent}40` : `${accent}35`,
     };
 
     this.saveOverrides(overrides);
@@ -452,6 +509,7 @@ export const themeService = {
     root.style.setProperty('--color-border', palette.border);
     root.style.setProperty('--color-text-primary', palette.textPrimary);
     root.style.setProperty('--color-text-secondary', palette.textSecondary);
+    root.style.setProperty('--color-card-text', palette.cardText || getContrastTextColor(palette.secondary));
     root.style.setProperty('--color-accent', palette.accent);
     root.style.setProperty('--color-accent-hover', palette.accentHover);
     root.style.setProperty('--color-accent-text', palette.accentText);

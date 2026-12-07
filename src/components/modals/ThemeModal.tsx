@@ -53,28 +53,28 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-[480px] bg-[#0f172a] rounded-t-[32px] sm:rounded-3xl pt-3 pb-6 px-5 z-10 shadow-2xl border-t sm:border border-[#334155] max-h-[90vh] flex flex-col no-scrollbar animate-in slide-in-from-bottom-6 duration-200 text-white">
+      <div className="relative w-full max-w-[480px] bg-[var(--color-dominant)] rounded-t-[32px] sm:rounded-3xl pt-3 pb-6 px-5 z-10 shadow-2xl border-t sm:border border-[var(--color-border)] max-h-[90vh] flex flex-col no-scrollbar animate-in slide-in-from-bottom-6 duration-200 text-[var(--color-text-primary)]">
         {/* Mobile handle indicator */}
-        <div className="w-12 h-1.5 bg-gray-700 rounded-full mx-auto mb-3 shrink-0 sm:hidden" />
+        <div className="w-12 h-1.5 bg-[var(--color-border)] rounded-full mx-auto mb-3 shrink-0 sm:hidden" />
 
         {/* Clean Header */}
-        <header className="flex items-center justify-between pb-3 mb-3 border-b border-[#334155] shrink-0">
+        <header className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--color-border)] shrink-0">
           <div className="flex items-center space-x-3">
-            <div className={`w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center ${header.color}`}>
+            <div className={`w-9 h-9 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center ${header.color}`}>
               <Icon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+              <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight">
                 {header.title}
               </h2>
-              <p className="text-[11px] text-gray-300 mt-0.5">{header.subtitle}</p>
+              <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">{header.subtitle}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600/50 flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] transition cursor-pointer"
             title="Fechar"
           >
             <X className="w-4 h-4" />

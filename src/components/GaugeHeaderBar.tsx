@@ -1,11 +1,12 @@
 import React from 'react';
-import { List } from 'lucide-react';
+import { List, Share2 } from 'lucide-react';
 import { GaugeMode } from './FloatingGaugeSelector';
 
 interface GaugeHeaderBarProps {
   currentMode?: GaugeMode;
   onSelectMode?: (mode: GaugeMode) => void;
   onSwitchToCardsView: () => void;
+  onOpenFamilySharing?: () => void;
   onAdjustSleepSeconds?: (deltaSeconds: number) => void;
   sleepSeconds?: number;
   isSleeping?: boolean;
@@ -17,18 +18,48 @@ interface GaugeHeaderBarProps {
 
 export const GaugeHeaderBar: React.FC<GaugeHeaderBarProps> = ({
   onSwitchToCardsView,
+  onOpenFamilySharing,
 }) => {
   return (
-    <header className="relative z-30 shrink-0 px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-end gap-2 bg-[#0c0d1c]/80 backdrop-blur-md border-b border-white/5 select-none">
+    <header
+      className="relative z-30 shrink-0 px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-end gap-2 backdrop-blur-md border-b select-none"
+      style={{
+        backgroundColor: 'var(--color-dominant)',
+        borderColor: 'var(--color-border)',
+      }}
+    >
+      {onOpenFamilySharing && (
+        <button
+          type="button"
+          onClick={onOpenFamilySharing}
+          className="h-8 px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+          style={{
+            backgroundColor: 'var(--color-secondary)',
+            borderColor: 'var(--color-border)',
+            color: 'var(--color-card-text)',
+          }}
+          title="Família, Álbuns e Tokens"
+        >
+          <Share2 className="w-3.5 h-3.5" style={{ color: 'var(--color-accent)' }} />
+          <span>Família</span>
+        </button>
+      )}
+
       {/* Right: Master Switch Button to List View */}
       <button
         type="button"
         onClick={onSwitchToCardsView}
-        className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-slate-200 hover:text-white bg-[#1e293b]/90 border border-[#334155] hover:bg-slate-700/70 transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+        className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+        style={{
+          backgroundColor: 'var(--color-secondary)',
+          borderColor: 'var(--color-border)',
+          color: 'var(--color-card-text)',
+        }}
         title="Alternar para visão em lista"
       >
-        <List className="w-4 h-4 text-gray-200" />
+        <List className="w-4 h-4" />
       </button>
     </header>
   );
 };
+

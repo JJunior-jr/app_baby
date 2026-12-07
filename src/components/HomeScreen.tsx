@@ -22,6 +22,9 @@ import {
   Activity,
   Bell,
   Gauge,
+  Share2,
+  X,
+  Check,
 } from 'lucide-react';
 import { ActivityItem, CustomActivityDefinition, UserProfile, SyncStatusState } from '../types';
 import { FormulaDrawer } from './modals/FormulaDrawer';
@@ -55,6 +58,7 @@ interface HomeScreenProps {
   onOpenFeedback?: () => void;
   onOpenOfflineSync?: () => void;
   onOpenNotificationCenter?: () => void;
+  onOpenFamilySharing?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -77,6 +81,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenFeedback,
   onOpenOfflineSync,
   onOpenNotificationCenter,
+  onOpenFamilySharing,
 }) => {
   const [syncStatus, setSyncStatus] = useState<SyncStatusState>(() => syncService.getSyncStatus());
   const [pendingAlarmsCount, setPendingAlarmsCount] = useState<number>(() =>
@@ -321,7 +326,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       onQuickTrack('custom', `Amamentação (${sideLabel} - ${minutesElapsed} min)`);
       setActiveBreastSide(null);
       clearActiveNursingSessionStorage();
-      showToast(`Amamentação no ${sideLabel} (${minutesElapsed} min) registrada! 🤱`);
+      showToast(`Amamentação no ${sideLabel} (${minutesElapsed} min) registrada!`);
     } else {
       // Switch or start
       setActiveBreastSide(side);
@@ -330,7 +335,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         localStorage.setItem('babyjohn_active_nursing_start', String(Date.now()));
       } catch {}
       setActiveSessionPromptDismissed(false);
-      showToast(`Cronômetro iniciado: Lado ${side === 'left' ? 'Esquerdo' : 'Direito'} ⏱️`);
+      showToast(`Cronômetro iniciado: Lado ${side === 'left' ? 'Esquerdo' : 'Direito'}`);
     }
   };
 
@@ -351,7 +356,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         localStorage.setItem('babyjohn_active_nursing_start', String(Date.now()));
       } catch {}
       setActiveSessionPromptDismissed(false);
-      showToast(`Mamando no lado ${side === 'left' ? 'Esquerdo' : 'Direito'} ▶️`);
+      showToast(`Mamando no lado ${side === 'left' ? 'Esquerdo' : 'Direito'}`);
     }
   };
 
@@ -469,7 +474,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     setLeftNursingSeconds(0);
     setRightNursingSeconds(0);
     setNursingSeconds(0);
-    showToast(`Mamada registrada: ${totalMin} min (Esq: ${leftMinutes}m · Dir: ${rightMinutes}m) 🤱✨`);
+    showToast(`Mamada registrada: ${totalMin} min (Esq: ${leftMinutes}m · Dir: ${rightMinutes}m)`);
   };
 
   const handleQuickSaveFormula = (ml: number, leftoverMl: number = 0) => {
@@ -492,8 +497,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     }
     showToast(
       leftoverMl > 0
-        ? `Mamadeira registrada: ${consumed}ml bebidos (${leftoverMl}ml sobraram) 🍼`
-        : `Mamadeira de ${ml}ml registrada! 🍼`
+        ? `Mamadeira registrada: ${consumed}ml bebidos (${leftoverMl}ml sobraram)`
+        : `Mamadeira de ${ml}ml registrada!`
     );
   };
 
@@ -509,9 +514,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       } catch {}
       setActiveSessionPromptDismissed(false);
       onQuickTrack('sleep');
-      const emoji = isDaytime ? '☀️' : '🌙';
       const label = isDaytime ? 'Soneca diurna' : 'Sono noturno';
-      showToast(`${label} iniciada! John começou a dormir ${emoji}💤`);
+      showToast(`${label} iniciada! John começou a dormir.`);
       // After 1.4s, green animation ends and card returns to yellow showing "Em andamento"
       setTimeout(() => {
         setSleepAnimation(false);
@@ -522,7 +526,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       setIsSleeping(false);
       clearActiveSleepSessionStorage();
       setSleepSeconds(0);
-      showToast(`Sono finalizado (${durationText})! John acordou 👶✨`);
+      showToast(`Sono finalizado (${durationText})! John acordou.`);
     }
   };
 
@@ -530,7 +534,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     e.preventDefault();
     if (!aiQuestion.trim()) return;
     setAiResponse(
-      `👶 Sobre o John: Ele dormiu bem na última noite e a próxima janela de sono ideal é por volta das 00:44. Mantenha o ambiente calmo e meia-luz.`
+      `Sobre o John: Ele dormiu bem na última noite e a próxima janela de sono ideal é por volta das 00:44. Mantenha o ambiente calmo e meia-luz.`
     );
   };
 
@@ -543,7 +547,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     } else {
       onQuickTrack('custom', `Mamadeira (${consumed}ml - ${pct}%)`);
     }
-    showToast(`Mamadeira registrada: ${consumed}ml (${pct}%)! 🍼`);
+    showToast(`Mamadeira registrada: ${consumed}ml (${pct}%)!`);
   };
 
   const [showReopenPopover, setShowReopenPopover] = useState<boolean>(() => {
@@ -582,12 +586,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }, []);
 
   const activeSessionPopover = showReopenPopover && !activeSessionPromptDismissed && (activeBreastSide || isSleeping) ? (
-    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] p-4 rounded-3xl bg-[#1e293b]/95 backdrop-blur-2xl border border-[#334155] shadow-2xl text-white flex flex-col space-y-3 animate-in fade-in slide-in-from-top-4">
+    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] p-4 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-xl border border-[var(--color-border)] shadow-2xl text-[var(--color-card-text)] flex flex-col space-y-3 animate-in fade-in slide-in-from-top-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-          <span className="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10.5px] font-extrabold uppercase tracking-wider">
+          <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
+          <span className="px-2.5 py-0.5 rounded-lg bg-black/20 border border-[var(--color-border)] text-[var(--color-card-text)] text-[10.5px] font-bold uppercase tracking-wider">
             Sessão em Andamento
           </span>
         </div>
@@ -597,15 +601,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="w-7 h-7 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer"
+          className="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/30 border border-[var(--color-border)] flex items-center justify-center opacity-80 hover:opacity-100 transition cursor-pointer"
           title="Ocultar aviso"
+          aria-label="Ocultar aviso"
         >
-          ✕
+          <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* Content text */}
-      <div className="text-xs text-slate-200 font-medium leading-relaxed">
+      <div className="text-xs text-[var(--color-card-text)] font-medium leading-relaxed">
         {activeBreastSide ? (
           <span>
             Amamentação no <strong className="text-pink-300 font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-amber-300 font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
@@ -636,9 +641,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="flex-1 py-2.5 px-3 rounded-2xl bg-[#7158e2] hover:bg-[#5f43d6] text-white text-xs font-bold shadow-md active:scale-95 transition cursor-pointer flex items-center justify-center space-x-1.5"
+          className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white text-xs font-bold shadow-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
         >
-          <span>✓ Concluir & Salvar</span>
+          <Check className="w-4 h-4 shrink-0" />
+          <span>Concluir & Salvar</span>
         </button>
         <button
           type="button"
@@ -646,7 +652,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 active:scale-95 transition cursor-pointer"
+          className="py-2.5 px-3 rounded-xl bg-black/20 hover:bg-black/30 text-[var(--color-card-text)] text-xs font-bold border border-[var(--color-border)] active:scale-95 transition cursor-pointer"
         >
           Manter Ativo
         </button>
@@ -659,15 +665,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   // If user selected minimalist gauge view, render unified GaugeHeaderBar + active subview
   if (homeViewType === 'gauge') {
     return (
-      <div ref={gaugeContainerRef} className="flex-1 flex flex-col min-h-0 overflow-hidden relative bg-[#0c0d1c] text-white">
+      <div ref={gaugeContainerRef} className="flex-1 flex flex-col min-h-0 overflow-hidden relative bg-[var(--color-dominant)] text-[var(--color-text-primary)]">
         {/* Single Unified Header Bar for all Gauge views */}
         <GaugeHeaderBar
           currentMode={gaugeSubView}
           onSelectMode={(mode) => handleSetGaugeSubView(mode)}
           onSwitchToCardsView={() => handleSetHomeViewType('list')}
+          onOpenFamilySharing={onOpenFamilySharing}
           onAdjustSleepSeconds={(deltaSeconds) => {
             setSleepSeconds((prev) => Math.max(0, prev + deltaSeconds));
-            showToast('Tempo de sono ajustado! 🌙');
+            showToast('Tempo de sono ajustado!');
           }}
           sleepSeconds={sleepSeconds}
           isSleeping={isSleeping}
@@ -737,7 +744,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onToggleSleep={handleSleepClick}
               onAdjustSleepSeconds={(deltaSeconds) => {
                 setSleepSeconds((prev) => Math.max(0, prev + deltaSeconds));
-                showToast('Tempo de sono ajustado! 🌙');
+                showToast('Tempo de sono ajustado!');
               }}
               onOpenSleepModal={onOpenSleepModal}
               onOpenDiaperModal={onOpenDiaperModal}
@@ -759,8 +766,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {activeSessionPopover}
         {/* Toast feedback notification */}
         {toastMessage && (
-          <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#7158e2] text-white text-xs font-bold shadow-2xl border border-purple-400 flex items-center space-x-2 animate-in fade-in slide-in-from-top-3">
-            <span>✨</span>
+          <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
@@ -775,8 +782,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {activeSessionPopover}
       {/* Toast feedback notification */}
       {toastMessage && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#7158e2] text-white text-xs font-bold shadow-2xl border border-purple-400 flex items-center space-x-2 animate-in fade-in slide-in-from-top-3">
-          <span>✨</span>
+        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -789,11 +796,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             type="button"
             onClick={onOpenManageActivities}
             title="Abrir Menu Lateral de Configurações"
-            className="relative w-10 h-10 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-purple-300 hover:text-white transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+            className="relative w-10 h-10 rounded-xl border flex items-center justify-center transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+            style={{
+              backgroundColor: 'var(--color-secondary)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-card-text)',
+            }}
           >
             <Sliders className="w-4 h-4" />
             {(activeRemindersCount > 0 || pendingAlarmsCount > 0 || syncStatus.pendingCount > 0) && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-purple-500 border-2 border-[#0c0d16] text-[9px] font-black text-white flex items-center justify-center shadow-sm animate-pulse">
+              <span
+                className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full border-2 text-[9px] font-black flex items-center justify-center shadow-sm animate-pulse"
+                style={{
+                  backgroundColor: 'var(--color-accent)',
+                  color: 'var(--color-accent-text)',
+                  borderColor: 'var(--color-dominant)',
+                }}
+              >
                 {activeRemindersCount + pendingAlarmsCount + (syncStatus.pendingCount > 0 ? syncStatus.pendingCount : 0)}
               </span>
             )}
@@ -804,51 +823,86 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               type="button"
               onClick={onOpenAuth}
               title="Gerenciar Conta & JWT"
-              className="w-11 h-11 rounded-full bg-[#242842] border-2 border-purple-500/40 flex items-center justify-center text-xl shadow-md active:scale-95 transition"
+              className="w-11 h-11 rounded-full border-2 flex items-center justify-center text-xl shadow-md active:scale-95 transition cursor-pointer"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-accent)',
+              }}
             >
               👶
             </button>
             <button
               type="button"
               onClick={onOpenAuth}
-              className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#7158e2] border-2 border-[#0c0d16] flex items-center justify-center text-white text-[9px] font-bold"
+              className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center text-[9px] font-bold cursor-pointer"
+              style={{
+                backgroundColor: 'var(--color-accent)',
+                color: 'var(--color-accent-text)',
+                borderColor: 'var(--color-dominant)',
+              }}
             >
               +
             </button>
           </div>
           <div className="min-w-0">
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight truncate">
+            <h1
+              className="text-base sm:text-lg font-bold tracking-tight leading-tight truncate"
+              style={{ color: 'var(--color-text-primary)' }}
+            >
               Boa noite, {currentUser?.name || 'Papai'}!
             </h1>
           </div>
         </div>
 
-        {/* Right: Master Switch Button to Gauge View (same position & styling as List button in Gauge view) */}
-        <button
-          type="button"
-          onClick={() => handleSetHomeViewType('gauge')}
-          className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-slate-200 hover:text-white bg-[#1e293b]/90 border border-[#334155] hover:bg-slate-700/70 transition active:scale-95 cursor-pointer shadow-xs shrink-0"
-          title="Alternar para visão em medidores (Gauge)"
-        >
-          <Gauge className="w-4 h-4 text-gray-200" />
-        </button>
+        {/* Right: Family Sharing + Master Switch Button to Gauge View */}
+        <div className="flex items-center gap-2 shrink-0">
+          {onOpenFamilySharing && (
+            <button
+              type="button"
+              onClick={onOpenFamilySharing}
+              className="h-8 px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
+              title="Família, Álbuns e Tokens"
+            >
+              <Share2 className="w-3.5 h-3.5" style={{ color: 'var(--color-accent)' }} />
+              <span>Família</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => handleSetHomeViewType('gauge')}
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+            style={{
+              backgroundColor: 'var(--color-secondary)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-card-text)',
+            }}
+            title="Alternar para visão em medidores (Gauge)"
+          >
+            <Gauge className="w-4 h-4" />
+          </button>
+        </div>
       </header>
 
       {/* Offline Alert Banner (shown when offline or has pending items to sync) */}
       {(!syncStatus.isOnline || syncStatus.pendingCount > 0) && onOpenOfflineSync && (
         <div
           onClick={onOpenOfflineSync}
-          className={`p-3 rounded-2xl border flex items-center justify-between transition cursor-pointer active:scale-98 text-xs shadow-sm ${
+          className={`p-3 rounded-xl border flex items-center justify-between transition cursor-pointer active:scale-98 text-xs shadow-sm bg-[var(--color-secondary)] text-[var(--color-card-text)] ${
             !syncStatus.isOnline
-              ? 'bg-amber-950/40 border-amber-500/40 text-amber-200'
-              : 'bg-purple-950/40 border-purple-500/40 text-purple-200'
+              ? 'border-amber-500/50'
+              : 'border-blue-500/50'
           }`}
         >
           <div className="flex items-center space-x-2">
             {!syncStatus.isOnline ? (
-              <WifiOff className="w-4 h-4 text-amber-300 shrink-0" />
+              <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
             ) : (
-              <RefreshCw className="w-4 h-4 text-purple-300 shrink-0" />
+              <RefreshCw className="w-4 h-4 text-blue-400 shrink-0" />
             )}
             <span className="text-[11.5px] font-medium leading-snug">
               {!syncStatus.isOnline
@@ -856,7 +910,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 : `${syncStatus.pendingCount} ite${syncStatus.pendingCount === 1 ? 'm pendente' : 'ns pendentes'} para gravar no banco.`}
             </span>
           </div>
-          <span className="text-[10.5px] font-bold underline shrink-0 ml-2 text-white">
+          <span className="text-[10.5px] font-bold underline shrink-0 ml-2">
             Ver Fila
           </span>
         </div>
@@ -867,7 +921,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Section: "O que aconteceu agora?" */}
       <section className="space-y-3 pt-1">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white tracking-tight">O que aconteceu agora?</h2>
+          <h2 className="text-lg font-bold tracking-tight" style={{ color: 'var(--color-text-primary)' }}>
+            O que aconteceu agora?
+          </h2>
         </div>
 
         {/* View Mode: Lista de Atividades (4 elementos líquidos um abaixo do outro com Glassmorphism) */}
@@ -884,9 +940,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 sleepAnimation
                   ? 'bg-emerald-700 text-white border-emerald-500 ring-2 ring-emerald-400/60'
                   : isSleeping
-                    ? 'bg-[#1e293b] hover:bg-slate-700/50 border-emerald-500/40 text-white'
-                    : 'bg-[#1e293b] hover:bg-slate-700/50 border-[#334155] text-white'
+                    ? 'border-emerald-500/40'
+                    : ''
               }`}
+              style={
+                sleepAnimation
+                  ? undefined
+                  : {
+                      backgroundColor: 'var(--color-secondary)',
+                      borderColor: isSleeping ? 'var(--color-success)' : 'var(--color-border)',
+                      color: 'var(--color-card-text)',
+                    }
+              }
             >
               {sleepAnimation ? (
                 <div className="flex items-center space-x-3 w-full justify-center py-1 relative z-10">
@@ -905,7 +970,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               ) : (
                 <>
                   <div className="flex items-center space-x-3 relative z-10 min-w-0 flex-1">
-                    <div className="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
                       {isDaytime ? (
                         <Sun className="w-6 h-6 text-amber-300" />
                       ) : (
@@ -913,11 +978,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       )}
                     </div>
                     <div className="flex flex-col min-w-0 flex-1 justify-center">
-                      <span className="text-sm font-bold tracking-tight text-white leading-tight">
+                      <span className="text-sm font-bold tracking-tight leading-tight">
                         {isSleeping ? (isDaytime ? 'Soneca' : 'Sono Noturno') : (isDaytime ? 'Soneca (Dormir)' : 'Sono Noturno')}
                       </span>
                       <div className="mt-1 flex items-center justify-between gap-2 min-w-0">
-                        <div className="text-xs font-medium text-slate-300 flex items-center gap-1.5 min-w-0">
+                        <div className="text-xs font-medium opacity-85 flex items-center gap-1.5 min-w-0">
                           {isSleeping ? (
                             <span className="inline-flex items-center gap-1.5 text-emerald-300 min-w-0 truncate whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
@@ -934,12 +999,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                         <div className="shrink-0">
                           {isSleeping ? (
-                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold border border-emerald-500/40 shadow-xs whitespace-nowrap">
+                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/75 text-white text-xs font-bold border border-emerald-500/40 shadow-xs whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                               <span>Acordou?</span>
                             </span>
                           ) : (
-                            <span className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-xs whitespace-nowrap">
+                            <span
+                              className="px-3 py-1 rounded-lg text-xs font-bold shadow-xs whitespace-nowrap"
+                              style={{
+                                backgroundColor: 'var(--color-accent)',
+                                color: 'var(--color-accent-text)',
+                              }}
+                            >
                               Iniciar
                             </span>
                           )}
@@ -955,46 +1026,55 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <motion.div
               whileHover={{ scale: 1.015, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              className={`w-full rounded-xl p-3.5 bg-[#1e293b] hover:bg-slate-700/50 text-white flex items-center justify-between shadow-sm cursor-pointer border select-none group transition-all ${
-                activeBreastSide ? 'ring-2 ring-purple-400/60 border-purple-400' : 'border-[#334155]'
+              className={`w-full rounded-xl p-3.5 flex flex-col gap-3 shadow-sm cursor-pointer border select-none group transition-all ${
+                activeBreastSide ? 'ring-2 ring-purple-400/60 border-purple-400' : ''
               }`}
-              onClick={onOpenBreastfeedingModal}
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: activeBreastSide ? undefined : 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
+              onClick={() => setIsFormulaDrawerOpen(true)}
             >
-              <div className="flex items-center space-x-3 min-w-0 relative z-10 flex-1 mr-2">
-                <div className="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                  <Baby className="w-6 h-6 text-purple-300" />
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-bold tracking-tight truncate">Amamentação</span>
-                    {activeBreastSide && (
-                      <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
-                    )}
+              <div className="flex items-center justify-between gap-2 min-w-0 relative z-10 w-full">
+                <div className="flex items-center space-x-3 min-w-0 flex-1">
+                  <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
+                    <Baby className="w-6 h-6 text-purple-300" />
                   </div>
-                  <span className="text-xs text-slate-300 font-medium truncate flex items-center">
-                    {activeBreastSide ? (
-                      <span className="text-amber-300 font-mono font-bold flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 inline text-amber-400" /> {formatNursingTime(nursingSeconds)}
-                      </span>
-                    ) : (
-                      'Esq. há 23h'
-                    )}
-                  </span>
+                  <div className="flex flex-col min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-sm font-bold tracking-tight truncate">Amamentação</span>
+                      {activeBreastSide && (
+                        <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
+                      )}
+                    </div>
+                    <span className="text-xs opacity-85 font-medium truncate">
+                      {activeBreastSide
+                        ? `Peito ${activeBreastSide === 'left' ? 'esquerdo' : 'direito'} em andamento`
+                        : 'Esq. há 23h · Toque para fórmula'}
+                    </span>
+                  </div>
                 </div>
+
+                {activeBreastSide && (
+                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold whitespace-nowrap">
+                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{formatNursingTime(nursingSeconds)}</span>
+                  </span>
+                )}
               </div>
 
-              {/* Quick side action buttons */}
-              <div className="flex items-center gap-1.5 shrink-0 relative z-10" onClick={(e) => e.stopPropagation()}>
+              {/* Quick side action buttons: Esq., Dir., Fórmula */}
+              <div className="grid grid-cols-3 gap-2 w-full relative z-10" onClick={(e) => e.stopPropagation()}>
                 <motion.button
                   type="button"
                   onClick={() => handleBreastSideClick('left')}
-                  whileTap={{ scale: 0.88 }}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className={`relative px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                  className={`relative w-full py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap cursor-pointer ${
                     activeBreastSide === 'left'
                       ? 'bg-pink-600 text-white border-pink-400 shadow-sm'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                      : 'bg-slate-900/65 hover:bg-slate-900/85 text-slate-100 border-white/15'
                   }`}
                   title="Iniciar amamentação lado esquerdo"
                 >
@@ -1002,34 +1082,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     <PulsingDot color="pink" className="absolute -top-1 -right-1" size="sm" />
                   )}
                   <span>← Esq.</span>
-                  {activeBreastSide === 'left' && (
-                    <span className="font-mono font-bold text-white bg-pink-800 px-1 rounded text-[10px]">
-                      {formatNursingTime(nursingSeconds)}
-                    </span>
-                  )}
                 </motion.button>
-                <motion.button
-                  type="button"
-                  onClick={() => setIsFormulaDrawerOpen(true)}
-                  whileTap={{ scale: 0.88 }}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1 border border-slate-700 shadow-sm"
-                  title="Escolher fórmula em drawer"
-                >
-                  <Milk className="w-3.5 h-3.5 text-cyan-300" />
-                  <span>Fórm.</span>
-                </motion.button>
+
                 <motion.button
                   type="button"
                   onClick={() => handleBreastSideClick('right')}
-                  whileTap={{ scale: 0.88 }}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className={`relative px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all ${
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                  className={`relative w-full py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap cursor-pointer ${
                     activeBreastSide === 'right'
                       ? 'bg-purple-600 text-white border-purple-400 shadow-sm'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                      : 'bg-slate-900/65 hover:bg-slate-900/85 text-slate-100 border-white/15'
                   }`}
                   title="Iniciar amamentação lado direito"
                 >
@@ -1037,11 +1100,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     <PulsingDot color="purple" className="absolute -top-1 -right-1" size="sm" />
                   )}
                   <span>→ Dir.</span>
-                  {activeBreastSide === 'right' && (
-                    <span className="font-mono font-bold text-white bg-purple-800 px-1 rounded text-[10px]">
-                      {formatNursingTime(nursingSeconds)}
-                    </span>
-                  )}
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  onClick={() => setIsFormulaDrawerOpen(true)}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                  className="w-full py-2 px-2 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 text-xs font-bold text-slate-100 flex items-center justify-center gap-1.5 border border-white/15 shadow-sm whitespace-nowrap cursor-pointer"
+                  title="Escolher fórmula em drawer"
+                >
+                  <Milk className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                  <span>Fórmula</span>
                 </motion.button>
               </div>
             </motion.div>
@@ -1050,18 +1120,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <motion.div
               whileHover={{ scale: 1.015, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              className="w-full rounded-xl p-3.5 bg-[#1e293b] hover:bg-slate-700/50 text-white flex items-center justify-between shadow-sm border border-[#334155] cursor-pointer select-none group transition-all"
+              className="w-full rounded-xl p-3.5 flex items-center justify-between shadow-sm border cursor-pointer select-none group transition-all"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
               onClick={onOpenDiaperModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
                   <Droplets className="w-6 h-6 text-teal-300" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-bold tracking-tight text-white">
+                  <span className="text-sm font-bold tracking-tight">
                     Troca de fralda
                   </span>
-                  <span className="text-xs text-teal-200 font-medium">
+                  <span className="text-xs opacity-85 font-medium">
                     há 5h 36min
                   </span>
                 </div>
@@ -1078,7 +1153,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold shadow-sm"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 border border-white/15 text-slate-100 text-xs font-bold shadow-sm cursor-pointer"
                 >
                   <Droplets className="w-3.5 h-3.5 text-cyan-300" />
                   <span>Xixi</span>
@@ -1092,7 +1167,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold shadow-sm"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 border border-white/15 text-slate-100 text-xs font-bold shadow-sm cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                   <span>Cocô</span>
@@ -1105,23 +1180,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               whileTap={{ scale: 0.95, y: 1 }}
               whileHover={{ scale: 1.015, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              className="w-full rounded-xl p-3.5 bg-[#1e293b] hover:bg-slate-700/50 text-white flex items-center justify-between shadow-sm border border-[#334155] cursor-pointer select-none group transition-all"
+              className="w-full rounded-xl p-3.5 flex items-center justify-between shadow-sm border cursor-pointer select-none group transition-all"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
               onClick={onOpenMealModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
                   <Utensils className="w-6 h-6 text-rose-300" />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm font-bold tracking-tight">Comeu</span>
-                  <span className="text-xs text-rose-200 font-medium">
+                  <span className="text-xs opacity-85 font-medium">
                     Janta · 17:27
                   </span>
                 </div>
               </div>
 
               <div className="shrink-0 relative z-10">
-                <span className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-rose-200 shadow-sm">
+                <span className="px-3 py-1.5 rounded-lg bg-slate-900/65 border border-white/15 text-xs font-bold text-slate-100 shadow-sm">
                   Registrar refeição
                 </span>
               </div>
@@ -1133,11 +1213,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Section: Atividades personalizadas */}
       <section className="space-y-2.5 pt-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-white tracking-tight">Atividades personalizadas</h2>
+          <h2 className="text-sm font-bold tracking-tight" style={{ color: 'var(--color-text-primary)' }}>
+            Atividades personalizadas
+          </h2>
           <button
             type="button"
             onClick={onOpenManageActivities}
-            className="text-xs font-bold text-purple-400 hover:underline"
+            className="text-xs font-bold hover:underline cursor-pointer"
+            style={{ color: 'var(--color-accent)' }}
           >
             Editar &gt;
           </button>
@@ -1151,12 +1234,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             whileTap={{ scale: 0.88, y: 1 }}
             whileHover={{ scale: 1.08, y: -2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden"
+            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden cursor-pointer"
           >
-            <div className="w-14 h-14 rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] flex items-center justify-center text-purple-300 shadow-sm transition-colors">
+            <div
+              className="w-14 h-14 rounded-xl border flex items-center justify-center shadow-sm transition-colors"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-accent)',
+              }}
+            >
               <Plus className="w-6 h-6 stroke-[2.2] relative z-10" />
             </div>
-            <span className="text-[11px] font-medium text-purple-300">Adicionar</span>
+            <span
+              className="text-[11px] font-semibold"
+              style={{ color: 'var(--color-text-primary)' }}
+            >
+              Adicionar
+            </span>
           </motion.button>
 
           {/* Tommy time (instant) */}
@@ -1169,15 +1264,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             whileTap={{ scale: 0.88, y: 1 }}
             whileHover={{ scale: 1.08, y: -2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden"
+            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden cursor-pointer"
           >
-            <div className="w-14 h-14 rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] flex items-center justify-center text-gray-100 relative shadow-sm transition-colors">
-              <Activity className="w-6 h-6 text-indigo-300 relative z-10" />
-              <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-400 text-black text-[9px] font-extrabold flex items-center justify-center shadow-md z-20">
-                <Bell className="w-2.5 h-2.5 text-black" />
+            <div
+              className="w-14 h-14 rounded-xl border flex items-center justify-center relative shadow-sm transition-colors"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
+            >
+              <Activity className="w-6 h-6 relative z-10" />
+              <span
+                className="absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shadow-md z-20"
+                style={{
+                  backgroundColor: 'var(--color-accent)',
+                  color: 'var(--color-accent-text)',
+                }}
+              >
+                <Bell className="w-2.5 h-2.5" />
               </span>
             </div>
-            <span className="text-[11px] font-medium text-gray-300 max-w-[70px] truncate text-center">
+            <span
+              className="text-[11px] font-medium max-w-[70px] truncate text-center"
+              style={{ color: 'var(--color-text-primary)' }}
+            >
               Tommy tim...
             </span>
           </motion.button>
@@ -1192,15 +1303,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             whileTap={{ scale: 0.88, y: 1 }}
             whileHover={{ scale: 1.08, y: -2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden"
+            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden cursor-pointer"
           >
-            <div className="w-14 h-14 rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] flex items-center justify-center text-gray-100 relative shadow-sm transition-colors">
-              <Baby className="w-6 h-6 text-purple-300 relative z-10" />
-              <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-amber-400 text-black text-[9px] font-extrabold flex items-center justify-center shadow-md z-20">
-                <Bell className="w-2.5 h-2.5 text-black" />
+            <div
+              className="w-14 h-14 rounded-xl border flex items-center justify-center relative shadow-sm transition-colors"
+              style={{
+                backgroundColor: 'var(--color-secondary)',
+                borderColor: 'var(--color-border)',
+                color: 'var(--color-card-text)',
+              }}
+            >
+              <Baby className="w-6 h-6 relative z-10" />
+              <span
+                className="absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shadow-md z-20"
+                style={{
+                  backgroundColor: 'var(--color-accent)',
+                  color: 'var(--color-accent-text)',
+                }}
+              >
+                <Bell className="w-2.5 h-2.5" />
               </span>
             </div>
-            <span className="text-[11px] font-medium text-gray-300 max-w-[70px] truncate text-center">
+            <span
+              className="text-[11px] font-medium max-w-[70px] truncate text-center"
+              style={{ color: 'var(--color-text-primary)' }}
+            >
               Tammy time
             </span>
           </motion.button>
@@ -1219,12 +1346,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 whileTap={{ scale: 0.88, y: 1 }}
                 whileHover={{ scale: 1.08, y: -2 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden"
+                className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden cursor-pointer"
               >
-                <div className="w-14 h-14 rounded-xl bg-[#1e293b] hover:bg-slate-700/60 border border-[#334155] flex items-center justify-center text-gray-100 shadow-sm relative transition-colors">
-                  <Sparkles className="w-6 h-6 text-purple-300 relative z-10" />
+                <div
+                  className="w-14 h-14 rounded-xl border flex items-center justify-center shadow-sm relative transition-colors"
+                  style={{
+                    backgroundColor: 'var(--color-secondary)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-card-text)',
+                  }}
+                >
+                  <Sparkles className="w-6 h-6 relative z-10" />
                 </div>
-                <span className="text-[11px] font-medium text-gray-300 max-w-[70px] truncate text-center">
+                <span
+                  className="text-[11px] font-medium max-w-[70px] truncate text-center"
+                  style={{ color: 'var(--color-text-primary)' }}
+                >
                   {custom.name}
                 </span>
               </motion.button>
@@ -1235,20 +1372,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Routine Gamification Progress Card (Desabilitado e oculto da interface do usuário, código mantido) */}
       {isRoutineLevelVisible && (
         <section
-          className="hidden pointer-events-none opacity-40 bg-[#17192b] border border-[#272b45] rounded-2xl p-3.5 shadow-sm space-y-2"
+          className="hidden pointer-events-none opacity-40 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3.5 shadow-sm space-y-2"
           aria-hidden="true"
         >
-          <div className="flex items-center justify-between text-xs font-bold text-gray-200">
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--color-card-text)]">
             <div className="flex items-center space-x-2">
               <span className="text-blue-400">💤 0</span>
               <div className="flex items-center space-x-1 text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5 fill-current text-[#17192b]" />
-                <span className="text-white">D2 · Rotina variada</span>
+                <CheckCircle2 className="w-3.5 h-3.5 fill-current text-[var(--color-secondary)]" />
+                <span className="text-[var(--color-card-text)]">D2 · Rotina variada</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <span className="text-gray-400 font-normal">2/2</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[#2d2552] border border-purple-500/30 text-purple-300 text-[10px] font-extrabold flex items-center gap-0.5">
+              <span className="text-[var(--color-text-secondary)] font-normal">2/2</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-purple-500/30 text-purple-300 text-[10px] font-extrabold flex items-center gap-0.5">
                 ⭐ Nv. 1
               </span>
             </div>

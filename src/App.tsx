@@ -1,9 +1,11 @@
 
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { useEffect, useMemo, Suspense, lazy } from 'react';
 import { StatusBar } from './components/StatusBar';
-import { BottomNav } from './components/BottomNav';
+import { BottomNav, TabType } from './components/BottomNav';
 import { remindersService } from './services/reminders';
 import { useAppStore } from './services/store';
+import { sharingService } from './services/sharingService';
+import { LogOut, Shield } from 'lucide-react';
 
 // Dynamic Screen Imports (Code Splitting for Mobile PWA/TWA Performance)
 const HomeScreen = lazy(() => import('./components/HomeScreen').then((m) => ({ default: m.HomeScreen })));
@@ -11,6 +13,8 @@ const DiaryScreen = lazy(() => import('./components/DiaryScreen').then((m) => ({
 const RoutinesScreen = lazy(() => import('./components/RoutinesScreen').then((m) => ({ default: m.RoutinesScreen })));
 const InsightsScreen = lazy(() => import('./components/InsightsScreen').then((m) => ({ default: m.InsightsScreen })));
 const HealthScreen = lazy(() => import('./components/HealthScreen').then((m) => ({ default: m.HealthScreen })));
+const AlbumsView = lazy(() => import('./components/AlbumsView').then((m) => ({ default: m.AlbumsView })));
+const DailySummaryGuestScreen = lazy(() => import('./components/DailySummaryGuestScreen').then((m) => ({ default: m.DailySummaryGuestScreen })));
 
 // Dynamic Modal & Heavy Component Imports
 const ActivityBottomSheet = lazy(() => import('./components/modals/ActivityBottomSheet').then((m) => ({ default: m.ActivityBottomSheet })));
@@ -31,13 +35,15 @@ const OfflineSyncModal = lazy(() => import('./components/modals/OfflineSyncModal
 const NotificationCenterModal = lazy(() => import('./components/modals/NotificationCenterModal').then((m) => ({ default: m.NotificationCenterModal })));
 const ThemeModal = lazy(() => import('./components/modals/ThemeModal').then((m) => ({ default: m.ThemeModal })));
 const EditActivityModal = lazy(() => import('./components/modals/EditActivityModal').then((m) => ({ default: m.EditActivityModal })));
+const FamilySharingModal = lazy(() => import('./components/modals/FamilySharingModal').then((m) => ({ default: m.FamilySharingModal })));
+const GuestTokenModal = lazy(() => import('./components/modals/GuestTokenModal').then((m) => ({ default: m.GuestTokenModal })));
 const SettingsSidebar = lazy(() => import('./components/SettingsSidebar').then((m) => ({ default: m.SettingsSidebar })));
 
 // Lightweight Loading Spinner Fallback for Smooth View Switching
 const ScreenFallback = () => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-3 min-h-[300px]">
-    <div className="w-8 h-8 border-3 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
-    <span className="text-xs font-semibold text-slate-400 tracking-wide animate-pulse">
+    <div className="w-8 h-8 border-3 border-[var(--color-accent)]/30 border-t-[var(--color-accent)] rounded-full animate-spin" />
+    <span className="text-xs font-semibold text-[var(--color-text-secondary)] tracking-wide animate-pulse">
       Carregando...
     </span>
   </div>
@@ -59,6 +65,11 @@ export default function App() {
     feedbackTriggerContext,
     themeModalSection,
     editingActivity,
+    modalData,
+    currentPlanId,
+    albums,
+    shareTokens,
+    guestSession,
 
     setActiveTab,
     setSelectedDate,
@@ -68,6 +79,17 @@ export default function App() {
     closeModal,
     openThemeModal,
     openEditActivityModal,
+
+    setSubscriptionPlan,
+    createPhotoAlbum,
+    deletePhotoAlbum,
+    addPhotoToAlbum,
+    deletePhotoFromAlbum,
+    createShareToken,
+    updateShareTokenStatus,
+    deleteShareToken,
+    redeemShareToken,
+    exitGuestMode,
 
     loadData,
     saveBreastfeeding,
@@ -89,29 +111,69 @@ export default function App() {
     return cleanup;
   }, [initStore]);
 
+  const guestAllowedTabs = useMemo<TabType[] | undefined>(() => {
+    if (!guestSession) return undefined;
+    const tabs: TabType[] = [];
+    const scopes = guestSession.grantedScopes;
+    if (scopes.includes('daily_summary')) tabs.push('resumo');
+    if (scopes.includes('album_specific') || scopes.includes('albums_all')) tabs.push('albuns');
+    if (scopes.includes('screen_diary')) tabs.push('diario');
+    if (scopes.includes('screen_routines')) tabs.push('rotinas');
+    if (scopes.includes('screen_insights')) tabs.push('insights');
+    if (scopes.includes('screen_health')) tabs.push('saude');
+    return tabs;
+  }, [guestSession]);
+
+  const permittedGuestAlbums = useMemo(() => {
+    if (!guestSession) return [];
+    return sharingService.getPermittedAlbumsForGuest(guestSession, albums);
+  }, [guestSession, albums]);
+
   return (
     <div
-      className="min-h-screen h-[100dvh] w-full flex justify-center items-stretch text-slate-100 font-sans selection:bg-purple-600/30 selection:text-white overflow-hidden transition-colors duration-300 relative"
-      style={{ backgroundColor: currentPalette.dominant }}
+      className="min-h-screen h-[100dvh] w-full flex justify-center items-stretch font-sans selection:bg-[var(--color-accent)]/30 selection:text-[var(--color-text-primary)] overflow-hidden transition-colors duration-300 relative"
+      style={{
+        backgroundColor: currentPalette.dominant,
+        color: currentPalette.textPrimary,
+      }}
     >
       {/* Mobile Device Frame Container - Solid Minimalist Theme */}
       <main
-        className="w-full max-w-[430px] landscape:max-w-xl sm:max-w-md md:max-w-lg lg:max-w-xl h-full max-h-[100dvh] flex flex-col relative shadow-2xl mx-auto overflow-hidden transition-all duration-200 border-x border-[#334155] z-10"
+        className="w-full max-w-[430px] landscape:max-w-xl sm:max-w-md md:max-w-lg lg:max-w-xl h-full max-h-[100dvh] flex flex-col relative shadow-2xl mx-auto overflow-hidden transition-all duration-200 border-x z-10"
         data-purpose="mobile-viewport"
         style={{
-          backgroundColor: currentPalette?.dominant || '#0f172a',
-          borderColor: currentPalette?.border || '#334155',
+          backgroundColor: currentPalette?.dominant || 'var(--color-dominant)',
+          borderColor: currentPalette?.border || 'var(--color-border)',
+          color: currentPalette?.textPrimary || 'var(--color-text-primary)',
         }}
       >
         {/* Native Mobile Status Bar (9:41, WiFi, Battery) */}
         <div className="relative z-20">
           <StatusBar onOpenOfflineSync={() => openModal('offlineSync')} />
+          {guestSession && (
+            <div className="px-3.5 py-2 bg-[var(--color-secondary)] border-b border-[var(--color-accent)]/40 flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 min-w-0">
+                <Shield className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                <span className="text-[var(--color-card-text)]/80 truncate">
+                  Convidado: <strong className="text-[var(--color-card-text)]">{guestSession.tokenLabel}</strong> · {guestSession.tokenCode}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={exitGuestMode}
+                className="px-2.5 py-1 rounded-lg bg-[var(--color-dominant)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-primary)] flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <LogOut className="w-3 h-3" />
+                <span>Sair</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Dynamic Screen Tabs Container */}
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative z-10">
           <Suspense fallback={<ScreenFallback />}>
-            {activeTab === 'inicio' && (
+            {!guestSession && activeTab === 'inicio' && (
               <HomeScreen
                 currentUser={currentUser}
                 activities={activities}
@@ -132,10 +194,29 @@ export default function App() {
                 onOpenFeedback={() => openModal('feedbackManagement')}
                 onOpenOfflineSync={() => openModal('offlineSync')}
                 onOpenNotificationCenter={() => openModal('notificationCenter')}
+                onOpenFamilySharing={() => openModal('familySharing', { initialTab: 'albuns' })}
               />
             )}
 
-            {activeTab === 'diario' && (
+            {guestSession && activeTab === 'resumo' && (
+              <DailySummaryGuestScreen
+                guestSession={guestSession}
+                activities={activities}
+                dailySummary={dailySummary}
+                permittedAlbums={permittedGuestAlbums}
+                onNavigateTab={setActiveTab}
+              />
+            )}
+
+            {guestSession && activeTab === 'albuns' && (
+              <AlbumsView
+                albums={permittedGuestAlbums}
+                readOnly
+                babyName={guestSession.babyName}
+              />
+            )}
+
+            {activeTab === 'diario' && (!guestSession || guestSession.grantedScopes.includes('screen_diary')) && (
               <DiaryScreen
                 activities={activities}
                 selectedDate={selectedDate}
@@ -149,28 +230,39 @@ export default function App() {
                 onEditActivity={openEditActivityModal}
                 dailySummary={dailySummary}
                 onOpenCalendarSync={() => openModal('calendarSync')}
+                readOnly={Boolean(guestSession)}
+                onOpenSharing={() => openModal('familySharing', { initialTab: 'tokens' })}
               />
             )}
 
-            {activeTab === 'rotinas' && (
+            {activeTab === 'rotinas' && (!guestSession || guestSession.grantedScopes.includes('screen_routines')) && (
               <RoutinesScreen
                 onOpenCalendarSync={() => openModal('calendarSync')}
                 onOpenDiagnostics={() => openModal('diagnostics')}
                 onOpenFeedback={() => openModal('feedbackManagement')}
                 onOpenOfflineSync={() => openModal('offlineSync')}
+                readOnly={Boolean(guestSession)}
               />
             )}
 
-            {activeTab === 'insights' && <InsightsScreen />}
+            {activeTab === 'insights' && (!guestSession || guestSession.grantedScopes.includes('screen_insights')) && (
+              <InsightsScreen />
+            )}
 
-            {activeTab === 'saude' && <HealthScreen />}
+            {activeTab === 'saude' && (!guestSession || guestSession.grantedScopes.includes('screen_health')) && (
+              <HealthScreen />
+            )}
           </Suspense>
         </div>
 
         {/* Mobile Bottom Navigation Bar (Persistent across all registration screens) - Floating glass dock */}
         <div className="shrink-0 z-30 w-full px-3 pb-3 pt-1 pointer-events-none">
           <div className="pointer-events-auto w-full max-w-[400px] landscape:max-w-[480px] sm:max-w-[440px] mx-auto">
-            <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+            <BottomNav
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              allowedTabs={guestAllowedTabs}
+            />
           </div>
         </div>
 
@@ -250,6 +342,7 @@ export default function App() {
             onClose={closeModal}
             currentUser={currentUser}
             onUserChange={setCurrentUser}
+            onOpenGuestTokenEntry={() => openModal('guestTokenEntry')}
           />
 
           <DockerVpsGuideModal
@@ -302,6 +395,35 @@ export default function App() {
             onSave={(id, updates) => updateActivity(id, updates)}
           />
 
+          <FamilySharingModal
+            isOpen={activeModal === 'familySharing'}
+            onClose={closeModal}
+            initialTab={modalData?.initialTab || 'albuns'}
+            preselectedAlbumId={modalData?.albumId || null}
+            currentPlanId={currentPlanId}
+            albums={albums}
+            shareTokens={shareTokens}
+            babyName={currentUser?.babyName || 'John'}
+            authorName={currentUser?.name || 'Papai & Mamãe'}
+            onChangePlan={setSubscriptionPlan}
+            onCreateAlbum={createPhotoAlbum}
+            onDeleteAlbum={deletePhotoAlbum}
+            onAddPhoto={addPhotoToAlbum}
+            onDeletePhoto={deletePhotoFromAlbum}
+            onCreateToken={createShareToken}
+            onUpdateTokenStatus={updateShareTokenStatus}
+            onDeleteToken={deleteShareToken}
+            onPreviewAsGuest={(code) => redeemShareToken(code)}
+            onOpenGuestEntry={() => openModal('guestTokenEntry')}
+          />
+
+          <GuestTokenModal
+            isOpen={activeModal === 'guestTokenEntry'}
+            onClose={closeModal}
+            availableTokens={shareTokens}
+            onRedeemToken={redeemShareToken}
+          />
+
           {/* Lateral Settings Sidebar / Navbar */}
           <SettingsSidebar
             isOpen={activeModal === 'settingsSidebar'}
@@ -317,6 +439,8 @@ export default function App() {
               else if (section === 'sync' || section === 'offline') openModal('offlineSync');
               else if (section === 'feedback' || section === 'suggestions') openModal('feedbackManagement');
               else if (section === 'docker') openModal('dockerGuide');
+              else if (section === 'familySharing') openModal('familySharing', { initialTab: 'albuns' });
+              else if (section === 'guestTokenEntry') openModal('guestTokenEntry');
             }}
             activeRemindersCount={remindersService.getActiveCount()}
             pendingAlarmsCount={pendingAlarmsCount}

@@ -188,24 +188,24 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
       <section
         aria-modal="true"
         role="dialog"
-        className="relative z-10 w-full max-w-[440px] landscape:max-w-xl bg-[#131526] rounded-3xl p-5 pb-8 shadow-2xl border border-purple-500/20 max-h-[90vh] overflow-y-auto no-scrollbar animate-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-[440px] landscape:max-w-xl bg-[var(--color-dominant)] text-[var(--color-text-primary)] rounded-3xl p-5 pb-8 shadow-2xl border border-[var(--color-border)] max-h-[90vh] overflow-y-auto no-scrollbar animate-in zoom-in-95 duration-200"
       >
         {/* Header */}
-        <header className="flex items-center justify-between pb-3 border-b border-white/10">
+        <header className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#1d2038] border border-white/10 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center">
               {renderTypeIcon(activity.type)}
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="text-base font-bold text-white tracking-tight leading-tight">
+                <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                   Editar Atividade
                 </h2>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-accent)]">
                   · {activity.type}
                 </span>
               </div>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-[11px] text-[var(--color-text-secondary)]">
                 Ajuste os dados e horários do registro
               </p>
             </div>
@@ -214,7 +214,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar modal de edição"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition"
+            className="w-8 h-8 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-card-text)] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -224,7 +224,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
         <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
           {/* Title */}
           <div>
-            <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Título da atividade
             </label>
             <input
@@ -232,13 +232,13 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400"
+              className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3.5 py-2 text-sm text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
             />
           </div>
 
           {/* Subtitle */}
           <div>
-            <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Subtítulo / Descrição rápida
             </label>
             <input
@@ -246,15 +246,15 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Ex: 120ml bebidos, peito esquerdo..."
-              className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-purple-400"
+              className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3.5 py-2 text-sm text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
             />
           </div>
 
           {/* Date & Time Grid */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-purple-300" />
+              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Data</span>
               </label>
               <input
@@ -262,13 +262,13 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
                 required
-                className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-purple-300" />
+              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+                <Clock className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Horário</span>
               </label>
               <input
@@ -276,7 +276,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
                 required
-                className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
               />
             </div>
           </div>
@@ -284,13 +284,13 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           {/* Period & Assignee */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
                 Período
               </label>
               <select
                 value={period}
                 onChange={(e) => setPeriod(e.target.value as any)}
-                className="w-full bg-[#1e293b] border border-[#334155] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-400"
+                className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
               >
                 <option value="Manhã">Manhã</option>
                 <option value="Tarde">Tarde</option>
@@ -299,8 +299,8 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
-                <User className="w-3 h-3 text-purple-300" />
+              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+                <User className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Responsável</span>
               </label>
               <input
@@ -308,19 +308,19 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                 value={assignee}
                 onChange={(e) => setAssignee(e.target.value)}
                 placeholder="Papai, Mamãe..."
-                className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)]"
               />
             </div>
           </div>
 
           {/* Type Specific Fields */}
           {activity.type === 'amamentacao' && (
-            <div className="bg-[#181b33] p-3 rounded-2xl border border-purple-500/20 space-y-2">
-              <span className="text-xs font-bold text-purple-200 block">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2">
+              <span className="text-xs font-bold block">
                 Detalhes de Alimentação
               </span>
               <div className="flex items-center gap-3">
-                <label className="text-xs text-gray-300 font-medium">Quantidade (ml):</label>
+                <label className="text-xs opacity-85 font-medium">Quantidade (ml):</label>
                 <input
                   type="number"
                   value={formulaMl}
@@ -328,34 +328,34 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                   min={0}
                   max={500}
                   step={5}
-                  className="w-24 bg-[#111322] border border-[#2d3257] rounded-xl px-3 py-1.5 text-xs text-white"
+                  className="w-24 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl px-3 py-1.5 text-xs text-[var(--color-text-primary)]"
                 />
               </div>
             </div>
           )}
 
           {activity.type === 'sono' && (
-            <div className="bg-[#181b33] p-3 rounded-2xl border border-amber-500/20 space-y-2.5">
-              <span className="text-xs font-bold text-amber-200 block">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2.5">
+              <span className="text-xs font-bold text-amber-300 block">
                 Detalhes do Sono
               </span>
               <div className="flex items-center justify-between">
-                <label className="text-xs text-gray-300 font-medium">Duração (minutos):</label>
+                <label className="text-xs opacity-85 font-medium">Duração (minutos):</label>
                 <input
                   type="number"
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Number(e.target.value))}
                   min={1}
                   max={720}
-                  className="w-24 bg-[#111322] border border-[#2d3257] rounded-xl px-3 py-1.5 text-xs text-white"
+                  className="w-24 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl px-3 py-1.5 text-xs text-[var(--color-text-primary)]"
                 />
               </div>
-              <label className="flex items-center space-x-2 text-xs text-gray-300 cursor-pointer pt-1">
+              <label className="flex items-center space-x-2 text-xs opacity-90 cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   checked={isInProgress}
                   onChange={(e) => setIsInProgress(e.target.checked)}
-                  className="rounded border-gray-700 text-purple-600 focus:ring-purple-500"
+                  className="rounded border-[var(--color-border)] text-[var(--color-accent)] focus:ring-[var(--color-accent)]"
                 />
                 <span>Bebê ainda dormindo (Em andamento)</span>
               </label>
@@ -363,8 +363,8 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           )}
 
           {activity.type === 'fralda' && (
-            <div className="bg-[#181b33] p-3 rounded-2xl border border-teal-500/20 space-y-2">
-              <span className="text-xs font-bold text-teal-200 block">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2">
+              <span className="text-xs font-bold text-teal-300 block">
                 Tipo de Fralda
               </span>
               <div className="grid grid-cols-3 gap-1.5">
@@ -373,10 +373,10 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                     key={t}
                     type="button"
                     onClick={() => setDiaperType(t)}
-                    className={`py-1.5 rounded-xl text-xs font-bold capitalize transition ${
+                    className={`py-1.5 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${
                       diaperType === t
-                        ? 'bg-teal-500 text-[#09171b] shadow-sm'
-                        : 'bg-[#111322] text-gray-300 border border-[#2d3257]'
+                        ? 'bg-teal-500 text-slate-950 shadow-sm'
+                        : 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)]'
                     }`}
                   >
                     {t === 'ambos' ? 'Xixi + Cocô' : t}
@@ -388,7 +388,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {/* Notes */}
           <div>
-            <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Observações / Notas
             </label>
             <textarea
@@ -396,7 +396,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: Teve cólica leve, dormiu tranquilo..."
-              className="w-full bg-[#1b1f3b] border border-[#2b3052] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 no-scrollbar"
+              className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl px-3.5 py-2 text-xs text-[var(--color-card-text)] focus:outline-none focus:border-[var(--color-accent)] no-scrollbar"
             />
           </div>
 
@@ -405,13 +405,13 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-2xl bg-[#1d2038] hover:bg-[#252a4a] text-gray-300 font-bold text-xs transition"
+              className="flex-1 py-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] font-bold text-xs transition cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="flex-1 py-3 rounded-2xl bg-[#8d6ff8] hover:bg-[#7b5cf8] text-[#0f0c22] font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center justify-center space-x-1.5"
+              className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center justify-center space-x-1.5 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Salvar alterações</span>

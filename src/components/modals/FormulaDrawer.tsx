@@ -59,22 +59,22 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         aria-labelledby="formula-drawer-title"
         aria-modal="true"
         role="dialog"
-        className="relative w-full max-w-[440px] landscape:max-w-2xl bg-[#141729] rounded-t-[32px] pt-3 pb-6 px-5 z-10 shadow-2xl border-t border-purple-500/20 max-h-[88vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-6 duration-200"
+        className="relative w-full max-w-[440px] landscape:max-w-2xl bg-[var(--color-dominant)] text-[var(--color-text-primary)] rounded-t-[32px] pt-3 pb-6 px-5 z-10 shadow-2xl border-t border-[var(--color-border)] max-h-[88vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom-6 duration-200"
       >
         {/* Drag handle */}
-        <div className="w-12 h-1.5 bg-[#2d314f] rounded-full mx-auto mb-3" />
+        <div className="w-12 h-1.5 bg-[var(--color-border)] rounded-full mx-auto mb-3" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#334155]">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
               <Milk className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="formula-drawer-title" className="text-base font-bold text-white tracking-tight">
+              <h2 id="formula-drawer-title" className="text-base font-bold text-[var(--color-text-primary)] tracking-tight">
                 Mamadeira & Quantidade
               </h2>
-              <p className="text-xs text-gray-400">Registre o volume ofertado e o que sobrou</p>
+              <p className="text-xs text-[var(--color-text-secondary)]">Registre o volume ofertado e o que sobrou</p>
             </div>
           </div>
 
@@ -82,21 +82,21 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar drawer"
-            className="p-1.5 text-gray-400 hover:text-white transition rounded-xl bg-[#1e293b]"
+            className="p-1.5 text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] transition rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Milk Type Toggle */}
-        <div className="grid grid-cols-2 gap-2 mt-3.5 p-1 bg-[#1e293b] rounded-xl border border-[#334155]">
+        <div className="grid grid-cols-2 gap-2 mt-3.5 p-1 bg-[var(--color-secondary)] rounded-xl border border-[var(--color-border)]">
           <button
             type="button"
             onClick={() => setMilkType('formula')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
               milkType === 'formula'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-sm'
+                : 'text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)]'
             }`}
           >
             <Milk className="w-3.5 h-3.5" />
@@ -107,8 +107,8 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             onClick={() => setMilkType('leite_materno')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
               milkType === 'leite_materno'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-sm'
+                : 'text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)]'
             }`}
           >
             <Heart className="w-3.5 h-3.5" />
@@ -119,37 +119,37 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* SECTION 1: Quanto eu ofertei */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-purple-200 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
               <span>1. Quanto você ofertou?</span>
-              <span className="text-[10px] text-gray-400 font-normal">(ofertado)</span>
+              <span className="text-[10px] text-[var(--color-text-secondary)] font-normal">(ofertado)</span>
             </label>
-            <span className="text-xs font-bold text-white font-mono bg-purple-900/40 px-2 py-0.5 rounded-lg border border-purple-500/30">
+            <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-[var(--color-accent-subtle)] px-2 py-0.5 rounded-lg border border-[var(--color-accent-subtle-border)]">
               {offeredMl} ml
             </span>
           </div>
 
           {/* Counter with - / + buttons */}
-          <div className="bg-[#181b31] border border-purple-500/30 rounded-2xl p-3 flex items-center justify-between shadow-inner">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
             <button
               type="button"
               onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
-              className="w-9 h-9 rounded-xl bg-[#232747] hover:bg-[#2e335d] text-purple-300 flex items-center justify-center transition active:scale-95 border border-purple-500/20"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-card-text)] flex items-center justify-center transition active:scale-95 border border-[var(--color-border)]"
             >
               <Minus className="w-4 h-4" />
             </button>
 
             <div className="text-center">
-              <span className="text-3xl font-black text-white tracking-tight font-mono">
+              <span className="text-3xl font-black text-[var(--color-card-text)] tracking-tight font-mono">
                 {offeredMl}
               </span>
-              <span className="text-xs font-bold text-purple-300 ml-1.5 uppercase">ml</span>
-              <span className="block text-[10px] text-gray-400">volume preparado</span>
+              <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
+              <span className="block text-[10px] text-[var(--color-card-text)]/70">volume preparado</span>
             </div>
 
             <button
               type="button"
               onClick={() => setOfferedMl((prev) => prev + 10)}
-              className="w-9 h-9 rounded-xl bg-[#232747] hover:bg-[#2e335d] text-purple-300 flex items-center justify-center transition active:scale-95 border border-purple-500/20"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-card-text)] flex items-center justify-center transition active:scale-95 border border-[var(--color-border)]"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -166,8 +166,8 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                   onClick={() => setOfferedMl(vol)}
                   className={`py-1.5 px-1 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${
                     isSelected
-                      ? 'bg-[#7158e2] text-white shadow-md ring-2 ring-purple-400'
-                      : 'bg-[#1b1e36] text-gray-300 hover:bg-[#232847] border border-gray-800'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] shadow-md ring-2 ring-[var(--color-accent)]/50'
+                      : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]'
                   }`}
                 >
                   <span className="text-xs font-extrabold">{vol}</span>
@@ -181,31 +181,31 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* SECTION 2: Quanto sobrou na mamadeira (Mesmo padrão!) */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-teal-200 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-teal-400 flex items-center gap-1.5">
               <span>2. Quanto sobrou na mamadeira?</span>
-              <span className="text-[10px] text-gray-400 font-normal">(sobra)</span>
+              <span className="text-[10px] text-[var(--color-text-secondary)] font-normal">(sobra)</span>
             </label>
-            <span className="text-xs font-bold text-white font-mono bg-teal-900/40 px-2 py-0.5 rounded-lg border border-teal-500/30">
+            <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-teal-500/15 px-2 py-0.5 rounded-lg border border-teal-500/30">
               {safeLeftover} ml
             </span>
           </div>
 
           {/* Counter with - / + buttons (mesmo padrão) */}
-          <div className="bg-[#181b31] border border-teal-500/30 rounded-2xl p-3 flex items-center justify-between shadow-inner">
+          <div className="bg-[var(--color-secondary)] border border-teal-500/30 rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-              className="w-9 h-9 rounded-xl bg-[#1d2b38] hover:bg-[#23384a] text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/20"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/30"
             >
               <Minus className="w-4 h-4" />
             </button>
 
             <div className="text-center">
-              <span className="text-3xl font-black text-white tracking-tight font-mono">
+              <span className="text-3xl font-black text-[var(--color-card-text)] tracking-tight font-mono">
                 {safeLeftover}
               </span>
               <span className="text-xs font-bold text-teal-300 ml-1.5 uppercase">ml</span>
-              <span className="block text-[10px] text-gray-400">
+              <span className="block text-[10px] text-[var(--color-card-text)]/70">
                 {safeLeftover === 0 ? 'Nada sobrou (tomou tudo!)' : 'restante descartado / guardado'}
               </span>
             </div>
@@ -213,7 +213,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-              className="w-9 h-9 rounded-xl bg-[#1d2b38] hover:bg-[#23384a] text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/20"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/30"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -230,8 +230,8 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                   onClick={() => setLeftoverMl(vol)}
                   className={`py-1.5 px-1 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${
                     isSelected
-                      ? 'bg-teal-500 text-white shadow-md ring-2 ring-teal-300'
-                      : 'bg-[#1b1e36] text-gray-300 hover:bg-[#232847] border border-gray-800'
+                      ? 'bg-teal-500 text-slate-950 shadow-md ring-2 ring-teal-300'
+                      : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]'
                   }`}
                 >
                   <span className="text-xs font-extrabold">{vol === 0 ? '0 (Tudo)' : `${vol}ml`}</span>
@@ -242,18 +242,18 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         </div>
 
         {/* SECTION 3: Live Calculation Summary Card */}
-        <div className="mt-4 bg-[#1e293b] border border-[#334155] rounded-xl p-3.5 space-y-2">
+        <div className="mt-4 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-3.5 space-y-2 text-[var(--color-card-text)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-950/60 border border-blue-500/40 flex items-center justify-center text-blue-400">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/40 flex items-center justify-center text-blue-400">
                 <Milk className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] text-gray-400 uppercase tracking-wider font-bold block">
+                <span className="text-[10px] text-[var(--color-card-text)]/70 uppercase tracking-wider font-bold block">
                   Total consumido pelo bebê
                 </span>
-                <span className="text-base font-extrabold text-white">
-                  {consumedMl} ml <span className="text-blue-300 text-sm font-bold">({consumedPercentage}%)</span>
+                <span className="text-base font-extrabold text-[var(--color-card-text)]">
+                  {consumedMl} ml <span className="text-[var(--color-accent)] text-sm font-bold">({consumedPercentage}%)</span>
                 </span>
               </div>
             </div>
@@ -271,23 +271,23 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           </div>
 
           {/* Visual Progress Bar */}
-          <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden border border-white/10">
+          <div className="w-full bg-black/25 h-2 rounded-full overflow-hidden border border-[var(--color-border)]">
             <div
               className={`h-full transition-all duration-300 rounded-full ${
                 consumedPercentage >= 80
                   ? 'bg-emerald-500'
                   : consumedPercentage >= 50
-                  ? 'bg-purple-500'
+                  ? 'bg-[var(--color-accent)]'
                   : 'bg-amber-500'
               }`}
               style={{ width: `${Math.min(100, consumedPercentage)}%` }}
             />
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-gray-400 pt-0.5">
-            <span>Ofertado: <b className="text-gray-200">{offeredMl} ml</b></span>
-            <span>Sobrou: <b className="text-gray-200">{safeLeftover} ml</b></span>
-            <span>Bebido: <b className="text-emerald-300">{consumedMl} ml</b></span>
+          <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/70 pt-0.5">
+            <span>Ofertado: <b className="text-[var(--color-card-text)]">{offeredMl} ml</b></span>
+            <span>Sobrou: <b className="text-[var(--color-card-text)]">{safeLeftover} ml</b></span>
+            <span>Bebido: <b className="text-emerald-400">{consumedMl} ml</b></span>
           </div>
         </div>
 
@@ -296,14 +296,14 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-3 rounded-2xl bg-[#1b1d33] border border-gray-800 text-xs font-bold text-gray-300 hover:text-white transition"
+            className="px-4 py-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-bold text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] transition"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={handleConfirm}
-            className="flex-1 py-3 rounded-2xl bg-[#7158e2] hover:bg-[#5f47c8] text-white text-xs font-black flex items-center justify-center space-x-2 shadow-lg active:scale-98 transition"
+            className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] text-xs font-black flex items-center justify-center space-x-2 shadow-lg active:scale-98 transition"
           >
             <Check className="w-4 h-4 stroke-[3]" />
             <span>Salvar {consumedMl}ml ({consumedPercentage}%)</span>
