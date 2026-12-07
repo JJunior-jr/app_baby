@@ -591,7 +591,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
-          <span className="px-2.5 py-0.5 rounded-lg bg-black/20 border border-[var(--color-border)] text-[var(--color-card-text)] text-[10.5px] font-bold uppercase tracking-wider">
+          <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-dominant)]/20 border border-[var(--color-border)] text-[var(--color-card-text)] text-[10.5px] font-bold uppercase tracking-wider">
             Sessão em Andamento
           </span>
         </div>
@@ -601,7 +601,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/30 border border-[var(--color-border)] flex items-center justify-center opacity-80 hover:opacity-100 transition cursor-pointer"
+          className="w-7 h-7 rounded-lg bg-[var(--color-dominant)]/20 hover:bg-[var(--color-dominant)]/30 border border-[var(--color-border)] flex items-center justify-center opacity-80 hover:opacity-100 transition cursor-pointer"
           title="Ocultar aviso"
           aria-label="Ocultar aviso"
         >
@@ -613,11 +613,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="text-xs text-[var(--color-card-text)] font-medium leading-relaxed">
         {activeBreastSide ? (
           <span>
-            Amamentação no <strong className="text-pink-300 font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-amber-300 font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
+            Amamentação no <strong className="text-[var(--color-accent)] font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-[var(--color-warning)] font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
           </span>
         ) : (
           <span>
-            Registro de <strong className="text-indigo-300 font-bold">sono</strong> ativo em andamento há <strong className="font-mono text-amber-300 font-bold">{formatSleepTime(sleepSeconds)}</strong>.
+            Registro de <strong className="text-[var(--color-accent)] font-bold">sono</strong> ativo em andamento há <strong className="font-mono text-[var(--color-warning)] font-bold">{formatSleepTime(sleepSeconds)}</strong>.
           </span>
         )}
       </div>
@@ -641,7 +641,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white text-xs font-bold shadow-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
+          className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--color-success)] hover:bg-[var(--color-success)] border border-[var(--color-success)]/50 text-[var(--color-card-text)] text-xs font-bold shadow-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
         >
           <Check className="w-4 h-4 shrink-0" />
           <span>Concluir & Salvar</span>
@@ -652,7 +652,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="py-2.5 px-3 rounded-xl bg-black/20 hover:bg-black/30 text-[var(--color-card-text)] text-xs font-bold border border-[var(--color-border)] active:scale-95 transition cursor-pointer"
+          className="py-2.5 px-3 rounded-xl bg-[var(--color-dominant)]/20 hover:bg-[var(--color-dominant)]/30 text-[var(--color-card-text)] text-xs font-bold border border-[var(--color-border)] active:scale-95 transition cursor-pointer"
         >
           Manter Ativo
         </button>
@@ -767,7 +767,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Toast feedback notification */}
         {toastMessage && (
           <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
@@ -783,7 +783,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Toast feedback notification */}
       {toastMessage && (
         <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -894,15 +894,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           onClick={onOpenOfflineSync}
           className={`p-3 rounded-xl border flex items-center justify-between transition cursor-pointer active:scale-98 text-xs shadow-sm bg-[var(--color-secondary)] text-[var(--color-card-text)] ${
             !syncStatus.isOnline
-              ? 'border-amber-500/50'
-              : 'border-blue-500/50'
+              ? 'border-[var(--color-warning)]/50'
+              : 'border-[var(--color-accent)]/50'
           }`}
         >
           <div className="flex items-center space-x-2">
             {!syncStatus.isOnline ? (
-              <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
+              <WifiOff className="w-4 h-4 text-[var(--color-warning)] shrink-0" />
             ) : (
-              <RefreshCw className="w-4 h-4 text-blue-400 shrink-0" />
+              <RefreshCw className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
             )}
             <span className="text-[11.5px] font-medium leading-snug">
               {!syncStatus.isOnline
@@ -938,9 +938,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
               className={`w-full rounded-xl p-3.5 flex items-center justify-between cursor-pointer border transition-all text-left relative overflow-hidden select-none group shadow-sm ${
                 sleepAnimation
-                  ? 'bg-emerald-700 text-white border-emerald-500 ring-2 ring-emerald-400/60'
+                  ? 'bg-[var(--color-success)] text-[var(--color-card-text)] border-[var(--color-success)] ring-2 ring-emerald-400/60'
                   : isSleeping
-                    ? 'border-emerald-500/40'
+                    ? 'border-[var(--color-success)]/40'
                     : ''
               }`}
               style={
@@ -955,14 +955,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               {sleepAnimation ? (
                 <div className="flex items-center space-x-3 w-full justify-center py-1 relative z-10">
-                  <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-emerald-600 shadow-sm">
+                  <div className="w-8 h-8 rounded-full bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-success)] shadow-sm">
                     <CheckCircle2 className="w-5 h-5 fill-current stroke-white" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-bold uppercase tracking-wider text-white">
+                    <span className="text-sm font-bold uppercase tracking-wider text-[var(--color-card-text)]">
                       Registrado!
                     </span>
-                    <span className="text-[11px] text-emerald-100 font-medium">
+                    <span className="text-[11px] text-[var(--color-success)] font-medium">
                       {isDaytime ? 'Soneca' : 'Sono noturno'} iniciado com sucesso
                     </span>
                   </div>
@@ -970,7 +970,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               ) : (
                 <>
                   <div className="flex items-center space-x-3 relative z-10 min-w-0 flex-1">
-                    <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                       {isDaytime ? (
                         <Sun className="w-6 h-6 text-amber-300" />
                       ) : (
@@ -984,7 +984,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <div className="mt-1 flex items-center justify-between gap-2 min-w-0">
                         <div className="text-xs font-medium opacity-85 flex items-center gap-1.5 min-w-0">
                           {isSleeping ? (
-                            <span className="inline-flex items-center gap-1.5 text-emerald-300 min-w-0 truncate whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5 text-[var(--color-success)] min-w-0 truncate whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                               <span className="truncate">
                                 {isDaytime ? 'Soneca' : 'Sono'} em andamento · {formatSleepTime(sleepSeconds)}
@@ -999,7 +999,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
                         <div className="shrink-0">
                           {isSleeping ? (
-                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/75 text-white text-xs font-bold border border-emerald-500/40 shadow-xs whitespace-nowrap">
+                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--color-secondary)]/75 text-[var(--color-card-text)] text-xs font-bold border border-[var(--color-success)]/40 shadow-xs whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                               <span>Acordou?</span>
                             </span>
@@ -1027,7 +1027,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               whileHover={{ scale: 1.015, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
               className={`w-full rounded-xl p-3.5 flex flex-col gap-3 shadow-sm cursor-pointer border select-none group transition-all ${
-                activeBreastSide ? 'ring-2 ring-purple-400/60 border-purple-400' : ''
+                activeBreastSide ? 'ring-2 ring-purple-400/60 border-[var(--color-accent)]' : ''
               }`}
               style={{
                 backgroundColor: 'var(--color-secondary)',
@@ -1038,7 +1038,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <div className="flex items-center justify-between gap-2 min-w-0 relative z-10 w-full">
                 <div className="flex items-center space-x-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                     <Baby className="w-6 h-6 text-purple-300" />
                   </div>
                   <div className="flex flex-col min-w-0">
@@ -1057,8 +1057,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
 
                 {activeBreastSide && (
-                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold whitespace-nowrap">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-secondary)]/80 border border-[var(--color-warning)]/40 text-[var(--color-warning)] font-mono text-xs font-bold whitespace-nowrap">
+                    <Clock className="w-3.5 h-3.5 text-[var(--color-warning)]" />
                     <span>{formatNursingTime(nursingSeconds)}</span>
                   </span>
                 )}
@@ -1073,8 +1073,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   transition={{ type: 'spring', stiffness: 500, damping: 20 }}
                   className={`relative w-full py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap cursor-pointer ${
                     activeBreastSide === 'left'
-                      ? 'bg-pink-600 text-white border-pink-400 shadow-sm'
-                      : 'bg-slate-900/65 hover:bg-slate-900/85 text-slate-100 border-white/15'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] border-[var(--color-accent)] shadow-sm'
+                      : 'bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 text-[var(--color-card-text)]/80 border-[var(--color-border)]/15'
                   }`}
                   title="Iniciar amamentação lado esquerdo"
                 >
@@ -1091,8 +1091,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   transition={{ type: 'spring', stiffness: 500, damping: 20 }}
                   className={`relative w-full py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap cursor-pointer ${
                     activeBreastSide === 'right'
-                      ? 'bg-purple-600 text-white border-purple-400 shadow-sm'
-                      : 'bg-slate-900/65 hover:bg-slate-900/85 text-slate-100 border-white/15'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] border-[var(--color-accent)] shadow-sm'
+                      : 'bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 text-[var(--color-card-text)]/80 border-[var(--color-border)]/15'
                   }`}
                   title="Iniciar amamentação lado direito"
                 >
@@ -1107,7 +1107,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   onClick={() => setIsFormulaDrawerOpen(true)}
                   whileTap={{ scale: 0.94 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                  className="w-full py-2 px-2 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 text-xs font-bold text-slate-100 flex items-center justify-center gap-1.5 border border-white/15 shadow-sm whitespace-nowrap cursor-pointer"
+                  className="w-full py-2 px-2 rounded-lg bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 text-xs font-bold text-[var(--color-card-text)]/80 flex items-center justify-center gap-1.5 border border-[var(--color-border)]/15 shadow-sm whitespace-nowrap cursor-pointer"
                   title="Escolher fórmula em drawer"
                 >
                   <Milk className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
@@ -1129,7 +1129,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={onOpenDiaperModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                   <Droplets className="w-6 h-6 text-teal-300" />
                 </div>
                 <div className="flex flex-col">
@@ -1153,7 +1153,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 border border-white/15 text-slate-100 text-xs font-bold shadow-sm cursor-pointer"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 border border-[var(--color-border)]/15 text-[var(--color-card-text)]/80 text-xs font-bold shadow-sm cursor-pointer"
                 >
                   <Droplets className="w-3.5 h-3.5 text-cyan-300" />
                   <span>Xixi</span>
@@ -1167,9 +1167,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   whileTap={{ scale: 0.88 }}
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-slate-900/65 hover:bg-slate-900/85 border border-white/15 text-slate-100 text-xs font-bold shadow-sm cursor-pointer"
+                  className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 border border-[var(--color-border)]/15 text-[var(--color-card-text)]/80 text-xs font-bold shadow-sm cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
                   <span>Cocô</span>
                 </motion.button>
               </div>
@@ -1189,7 +1189,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={onOpenMealModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-slate-900/60 border border-white/15 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                   <Utensils className="w-6 h-6 text-rose-300" />
                 </div>
                 <div className="flex flex-col">
@@ -1201,7 +1201,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </div>
 
               <div className="shrink-0 relative z-10">
-                <span className="px-3 py-1.5 rounded-lg bg-slate-900/65 border border-white/15 text-xs font-bold text-slate-100 shadow-sm">
+                <span className="px-3 py-1.5 rounded-lg bg-[var(--color-secondary)]/65 border border-[var(--color-border)]/15 text-xs font-bold text-[var(--color-card-text)]/80 shadow-sm">
                   Registrar refeição
                 </span>
               </div>
@@ -1377,23 +1377,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--color-card-text)]">
             <div className="flex items-center space-x-2">
-              <span className="text-blue-400">💤 0</span>
-              <div className="flex items-center space-x-1 text-emerald-400">
+              <span className="text-[var(--color-accent)]">💤 0</span>
+              <div className="flex items-center space-x-1 text-[var(--color-success)]">
                 <CheckCircle2 className="w-3.5 h-3.5 fill-current text-[var(--color-secondary)]" />
                 <span className="text-[var(--color-card-text)]">D2 · Rotina variada</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
               <span className="text-[var(--color-text-secondary)] font-normal">2/2</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-purple-500/30 text-purple-300 text-[10px] font-extrabold flex items-center gap-0.5">
+              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-[var(--color-accent)]/30 text-[var(--color-accent)] text-[10px] font-extrabold flex items-center gap-0.5">
                 ⭐ Nv. 1
               </span>
             </div>
           </div>
 
           {/* Progress Bar */}
-          <div className="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
-            <div className="h-full bg-emerald-500 w-full rounded-full"></div>
+          <div className="w-full h-2 bg-[var(--color-secondary)] rounded-full overflow-hidden">
+            <div className="h-full bg-[var(--color-success)] w-full rounded-full"></div>
           </div>
         </section>
       )}

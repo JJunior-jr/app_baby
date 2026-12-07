@@ -175,12 +175,12 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
       case 'comeu':
         return <Utensils className="w-5 h-5 text-rose-400" />;
       default:
-        return <Sparkles className="w-5 h-5 text-purple-300" />;
+        return <Sparkles className="w-5 h-5 text-[var(--color-accent)]" />;
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -336,7 +336,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {activity.type === 'sono' && (
             <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2.5">
-              <span className="text-xs font-bold text-amber-300 block">
+              <span className="text-xs font-bold text-[var(--color-warning)] block">
                 Detalhes do Sono
               </span>
               <div className="flex items-center justify-between">
@@ -364,7 +364,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {activity.type === 'fralda' && (
             <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2">
-              <span className="text-xs font-bold text-teal-300 block">
+              <span className="text-xs font-bold text-[var(--color-accent)] block">
                 Tipo de Fralda
               </span>
               <div className="grid grid-cols-3 gap-1.5">
@@ -375,7 +375,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                     onClick={() => setDiaperType(t)}
                     className={`py-1.5 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${
                       diaperType === t
-                        ? 'bg-teal-500 text-slate-950 shadow-sm'
+                        ? 'bg-[var(--color-accent)] text-[var(--color-card-text)]/80 shadow-sm'
                         : 'bg-[var(--color-dominant)] text-[var(--color-text-primary)] border border-[var(--color-border)]'
                     }`}
                   >

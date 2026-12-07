@@ -14,7 +14,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/75 p-3 sm:p-6 overflow-y-auto">
       <div className="absolute inset-0" onClick={onClose} />
 
       <div className="relative z-10 w-full max-w-2xl bg-[var(--color-dominant)] text-[var(--color-text-primary)] rounded-2xl flex flex-col max-h-[90vh] shadow-2xl border border-[var(--color-border)] animate-in zoom-in-95 duration-200">
@@ -95,7 +95,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 block">60% Dominante</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)] block">60% Dominante</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.dominant }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.dominant}</span>
@@ -104,7 +104,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                 </div>
 
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 block">30% Estrutura</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)] block">30% Estrutura</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.secondary }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.secondary}</span>
@@ -113,7 +113,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                 </div>
 
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">10% Destaque</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-success)] block">10% Destaque</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.accent }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.accent}</span>
@@ -208,8 +208,8 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">1. Cores Desconectadas Eliminadas</h4>
                     <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
@@ -218,8 +218,8 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">2. Estados de Componentes Padronizados</h4>
                     <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
@@ -228,8 +228,8 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">3. Emojis Substituídos por Ícones SVG</h4>
                     <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">

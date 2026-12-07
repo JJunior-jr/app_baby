@@ -137,7 +137,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -270,7 +270,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                         isSelected
                           ? 'bg-current'
                           : item.activityCount > 3
-                          ? 'bg-amber-400 shadow-xs'
+                          ? 'bg-[var(--color-warning)] shadow-xs'
                           : 'bg-[var(--color-accent)]'
                       }`}
                     />
@@ -305,7 +305,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
               className="w-full py-2.5 px-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm active:scale-[0.99]"
             >
               <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Smartphone className="w-4 h-4 text-[var(--color-success)] shrink-0" />
                 <span className="text-left">Sincronizar com Agenda do Celular</span>
               </div>
               <span className="text-[10px] text-[var(--color-accent)] font-semibold">

@@ -61,7 +61,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -122,7 +122,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <div>
                     <div className="flex items-center space-x-1.5">
                       <span className="text-sm font-bold text-[var(--color-card-text)]">{currentUser?.name || 'Papai'}</span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
                     </div>
                     <span className="text-xs text-[var(--color-card-text)]/70 block">{currentUser?.email || 'jacsonsajr.study@gmail.com'}</span>
                     <span className="text-[11px] text-[var(--color-accent)] font-medium mt-0.5 block">
@@ -134,7 +134,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="button"
                   onClick={handleLogout}
                   title="Sair da conta"
-                  className="p-2 text-[var(--color-card-text)]/70 hover:text-rose-400 transition cursor-pointer"
+                  className="p-2 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] transition cursor-pointer"
                 >
                   <LogOut className="w-5 h-5" />
                 </button>
@@ -165,7 +165,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {parsedToken && (
                 <section className="space-y-2">
                   <span className="text-xs font-bold text-[var(--color-text-secondary)]">Payload Decodificado (Claims):</span>
-                  <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-xs font-mono text-emerald-400">
+                  <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-xs font-mono text-[var(--color-success)]">
                     <pre className="overflow-x-auto whitespace-pre-wrap text-[11px]">
                       {JSON.stringify(parsedToken.payload, null, 2)}
                     </pre>

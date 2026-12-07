@@ -209,7 +209,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                         type="button"
                         onClick={() => onDeletePhoto(selectedAlbum.id, photo.id)}
                         aria-label="Remover foto"
-                        className="p-1 text-[var(--color-card-text)]/70 hover:text-rose-400 cursor-pointer"
+                        className="p-1 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -223,12 +223,12 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
 
         {/* Lightbox */}
         {lightboxPhoto && (
-          <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+          <div className="fixed inset-0 z-[70] bg-[var(--color-dominant)]/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
             <button
               type="button"
               onClick={() => setLightboxPhoto(null)}
               aria-label="Fechar foto"
-              className="self-end mb-3 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+              className="self-end mb-3 w-11 h-11 rounded-full bg-[var(--color-secondary)]/10 hover:bg-[var(--color-secondary)]/20 text-[var(--color-card-text)] flex items-center justify-center cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -237,7 +237,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                 src={lightboxPhoto.imageUrl}
                 alt={lightboxPhoto.caption}
                 referrerPolicy="no-referrer"
-                className="w-full max-h-[60vh] object-contain bg-black"
+                className="w-full max-h-[60vh] object-contain bg-[var(--color-dominant)]"
               />
               <div className="p-4 space-y-1">
                 <p className="text-sm font-semibold text-[var(--color-card-text)]">{lightboxPhoto.caption}</p>
@@ -278,7 +278,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
             }}
             className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition ${
               isAtLimit
-                ? 'bg-amber-500/15 border border-amber-500/40 text-amber-400 hover:bg-amber-500/25'
+                ? 'bg-[var(--color-warning)]/15 border border-[var(--color-warning)]/40 text-[var(--color-warning)] hover:bg-[var(--color-warning)]/25'
                 : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] shadow-sm'
             }`}
           >
@@ -314,7 +314,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
               className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl px-3 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-accent)]"
             />
           </div>
-          {albumError && <p className="text-xs text-rose-400 font-medium">{albumError}</p>}
+          {albumError && <p className="text-xs text-[var(--color-danger)] font-medium">{albumError}</p>}
           <div className="flex items-center gap-2 pt-1">
             <button
               type="submit"
@@ -376,7 +376,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
-                      <span className="text-sm font-bold text-white leading-tight line-clamp-1">
+                      <span className="text-sm font-bold text-[var(--color-card-text)] leading-tight line-clamp-1">
                         {album.title}
                       </span>
                     </div>
@@ -408,7 +408,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                           type="button"
                           onClick={() => onDeleteAlbum(album.id)}
                           aria-label="Excluir álbum"
-                          className="min-h-[40px] px-3 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-rose-950/60 border border-[var(--color-border)] hover:border-rose-500/40 text-[var(--color-card-text)]/70 hover:text-rose-300 flex items-center justify-center cursor-pointer"
+                          className="min-h-[40px] px-3 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/60 border border-[var(--color-border)] hover:border-[var(--color-danger)]/40 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] flex items-center justify-center cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

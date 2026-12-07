@@ -75,7 +75,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
     : feedbacks.filter((f) => f.category === selectedFilter);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       <div className="absolute inset-0" onClick={onClose} />
 
       <section
@@ -105,7 +105,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Central de Opiniões & Sugestões</span>
-                <span className="text-emerald-400 text-[10px] font-bold">
+                <span className="text-[var(--color-success)] text-[10px] font-bold">
                   ({analytics.total} avaliaç{analytics.total === 1 ? 'ão' : 'ões'})
                 </span>
               </h2>
@@ -137,11 +137,11 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
           >
             <div className="flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 font-bold text-[var(--color-card-text)]">
-                <BarChart3 className="w-4 h-4 text-purple-400" />
+                <BarChart3 className="w-4 h-4 text-[var(--color-accent)]" />
                 <span>Métricas de Satisfação (CSAT)</span>
               </span>
-              <div className="flex items-center gap-1 text-amber-400 font-extrabold text-sm">
-                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+              <div className="flex items-center gap-1 text-[var(--color-warning)] font-extrabold text-sm">
+                <Star className="w-4 h-4 fill-amber-400 text-[var(--color-warning)]" />
                 <span>{analytics.avgRating} / 5.0</span>
               </div>
             </div>
@@ -150,7 +150,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
             <div className="grid grid-cols-4 gap-2 pt-1">
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
                 <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
-                  <ThumbsUp className="w-3 h-3 text-emerald-400" />
+                  <ThumbsUp className="w-3 h-3 text-[var(--color-success)]" />
                   <span>Elogios</span>
                 </div>
                 <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.elogio}</span>
@@ -158,7 +158,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
                 <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
-                  <Lightbulb className="w-3 h-3 text-amber-400" />
+                  <Lightbulb className="w-3 h-3 text-[var(--color-warning)]" />
                   <span>Melhorias</span>
                 </div>
                 <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.melhoria}</span>
@@ -166,7 +166,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
                 <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
-                  <Sparkles className="w-3 h-3 text-purple-400" />
+                  <Sparkles className="w-3 h-3 text-[var(--color-accent)]" />
                   <span>Ideias</span>
                 </div>
                 <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.sugestao}</span>
@@ -174,7 +174,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
                 <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
-                  <AlertCircle className="w-3 h-3 text-rose-400" />
+                  <AlertCircle className="w-3 h-3 text-[var(--color-danger)]" />
                   <span>Bugs</span>
                 </div>
                 <span className="text-sm font-bold text-[var(--color-text-primary)] mt-0.5 block">{analytics.categoryCounts.bug}</span>
@@ -232,7 +232,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                               key={s}
                               className={`w-3 h-3 ${
                                 s <= item.rating
-                                  ? 'text-amber-400 fill-amber-400'
+                                  ? 'text-[var(--color-warning)] fill-amber-400'
                                   : 'text-[var(--color-card-text)]/30'
                               }`}
                             />
@@ -242,12 +242,12 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                         <span
                           className={`text-[10px] font-bold uppercase tracking-wider ${
                             item.category === 'elogio'
-                              ? 'text-emerald-400'
+                              ? 'text-[var(--color-success)]'
                               : item.category === 'melhoria'
-                              ? 'text-amber-400'
+                              ? 'text-[var(--color-warning)]'
                               : item.category === 'sugestao'
-                              ? 'text-purple-400'
-                              : 'text-rose-400'
+                              ? 'text-[var(--color-accent)]'
+                              : 'text-[var(--color-danger)]'
                           }`}
                         >
                           · {item.category}
@@ -261,7 +261,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}
-                        className="opacity-60 hover:opacity-100 text-[var(--color-card-text)]/70 hover:text-rose-400 transition cursor-pointer p-1"
+                        className="opacity-60 hover:opacity-100 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] transition cursor-pointer p-1"
                         title="Remover avaliação"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

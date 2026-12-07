@@ -50,7 +50,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-all">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-dominant)]/75 backdrop-blur-xs transition-all">
       {/* Click outside to close */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -67,7 +67,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)]">
               <Milk className="w-5 h-5" />
             </div>
             <div>
@@ -181,21 +181,21 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* SECTION 2: Quanto sobrou na mamadeira (Mesmo padrão!) */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-teal-400 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-[var(--color-accent)] flex items-center gap-1.5">
               <span>2. Quanto sobrou na mamadeira?</span>
               <span className="text-[10px] text-[var(--color-text-secondary)] font-normal">(sobra)</span>
             </label>
-            <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-teal-500/15 px-2 py-0.5 rounded-lg border border-teal-500/30">
+            <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-[var(--color-accent)]/15 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
               {safeLeftover} ml
             </span>
           </div>
 
           {/* Counter with - / + buttons (mesmo padrão) */}
-          <div className="bg-[var(--color-secondary)] border border-teal-500/30 rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-accent)]/30 rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/30"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -204,7 +204,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
               <span className="text-3xl font-black text-[var(--color-card-text)] tracking-tight font-mono">
                 {safeLeftover}
               </span>
-              <span className="text-xs font-bold text-teal-300 ml-1.5 uppercase">ml</span>
+              <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
               <span className="block text-[10px] text-[var(--color-card-text)]/70">
                 {safeLeftover === 0 ? 'Nada sobrou (tomou tudo!)' : 'restante descartado / guardado'}
               </span>
@@ -213,7 +213,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-teal-300 flex items-center justify-center transition active:scale-95 border border-teal-500/30"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -230,7 +230,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                   onClick={() => setLeftoverMl(vol)}
                   className={`py-1.5 px-1 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 ${
                     isSelected
-                      ? 'bg-teal-500 text-slate-950 shadow-md ring-2 ring-teal-300'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-card-text)]/80 shadow-md ring-2 ring-teal-300'
                       : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]'
                   }`}
                 >
@@ -245,7 +245,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         <div className="mt-4 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-3.5 space-y-2 text-[var(--color-card-text)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/40 flex items-center justify-center text-blue-400">
+              <div className="w-8 h-8 rounded-lg bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 flex items-center justify-center text-[var(--color-accent)]">
                 <Milk className="w-4 h-4" />
               </div>
               <div>
@@ -259,26 +259,26 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             </div>
 
             {safeLeftover === 0 ? (
-              <span className="text-emerald-400 text-xs font-extrabold flex items-center gap-1">
+              <span className="text-[var(--color-success)] text-xs font-extrabold flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 100% Ingerido
               </span>
             ) : (
-              <span className="text-amber-400 text-xs font-bold">
+              <span className="text-[var(--color-warning)] text-xs font-bold">
                 Sobrou {safeLeftover} ml
               </span>
             )}
           </div>
 
           {/* Visual Progress Bar */}
-          <div className="w-full bg-black/25 h-2 rounded-full overflow-hidden border border-[var(--color-border)]">
+          <div className="w-full bg-[var(--color-dominant)]/25 h-2 rounded-full overflow-hidden border border-[var(--color-border)]">
             <div
               className={`h-full transition-all duration-300 rounded-full ${
                 consumedPercentage >= 80
-                  ? 'bg-emerald-500'
+                  ? 'bg-[var(--color-success)]'
                   : consumedPercentage >= 50
                   ? 'bg-[var(--color-accent)]'
-                  : 'bg-amber-500'
+                  : 'bg-[var(--color-warning)]'
               }`}
               style={{ width: `${Math.min(100, consumedPercentage)}%` }}
             />
@@ -287,7 +287,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/70 pt-0.5">
             <span>Ofertado: <b className="text-[var(--color-card-text)]">{offeredMl} ml</b></span>
             <span>Sobrou: <b className="text-[var(--color-card-text)]">{safeLeftover} ml</b></span>
-            <span>Bebido: <b className="text-emerald-400">{consumedMl} ml</b></span>
+            <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl} ml</b></span>
           </div>
         </div>
 
