@@ -248,9 +248,9 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             <defs>
               {/* Linear Gradient for Gauge Track */}
               <linearGradient id="gaugeTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#25294a" stopOpacity="0.7" />
-                <stop offset="50%" stopColor="#1e223f" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#282d54" stopOpacity="0.7" />
+                <stop offset="0%" style={{ stopColor: 'var(--color-secondary)' }} stopOpacity="0.7" />
+                <stop offset="50%" style={{ stopColor: 'var(--color-dominant)' }} stopOpacity="0.85" />
+                <stop offset="100%" style={{ stopColor: 'var(--color-secondary)' }} stopOpacity="0.7" />
               </linearGradient>
 
               {/* Glowing Gradient for Sleep Progress Arc */}

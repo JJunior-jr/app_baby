@@ -329,9 +329,9 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
             <defs>
               {/* Linear Gradient for Track */}
               <linearGradient id="nursingTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#2c1e40" stopOpacity="0.75" />
-                <stop offset="50%" stopColor="#1e1832" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#2e1b3d" stopOpacity="0.75" />
+                <stop offset="0%" style={{ stopColor: 'var(--color-secondary)' }} stopOpacity="0.75" />
+                <stop offset="50%" style={{ stopColor: 'var(--color-dominant)' }} stopOpacity="0.9" />
+                <stop offset="100%" style={{ stopColor: 'var(--color-secondary)' }} stopOpacity="0.75" />
               </linearGradient>
 
               {/* Glowing Gradient for Nursing Progress Arc */}
