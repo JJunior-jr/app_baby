@@ -29,18 +29,6 @@ export interface PaletteTheme {
   colors: PaletteColorItem[];
 }
 
-export const BASE_9_COLORS: PaletteColorItem[] = [
-  { name: 'Creme Suave', hex: '#fef0dd' },
-  { name: 'Pêssego Claro', hex: '#f8d8c1' },
-  { name: 'Areia Natural', hex: '#d0bcac' },
-  { name: 'Mel Dourado', hex: '#f7a724' },
-  { name: 'Rosa Afetivo', hex: '#ea4f88' },
-  { name: 'Turquesa Suave', hex: '#269991' },
-  { name: 'Verde Petróleo', hex: '#1d646c' },
-  { name: 'Petróleo Noturno', hex: '#002d37' },
-  { name: 'Café Acolhedor', hex: '#461c0c' },
-];
-
 export const THEME_STORAGE_KEY = 'baby_john_palette_theme_id';
 export const CUSTOM_THEME_STORAGE_KEY = 'baby_john_custom_palette_data';
 export const PALETTE_OVERRIDES_STORAGE_KEY = 'baby_john_palette_overrides';
