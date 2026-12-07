@@ -9,6 +9,7 @@ import {
   Images,
   Sparkles,
 } from 'lucide-react';
+import LiquidGlass from 'liquid-glass-react';
 
 export type TabType =
   | 'inicio'
@@ -55,10 +56,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   }
 
   return (
+    <LiquidGlass cornerRadius={33} className="liquid-fill w-full" padding="0">
     <nav
       role="tablist"
       aria-label="Navegação Principal"
-      className="relative w-full h-[66px] bg-[var(--color-secondary)]/95 backdrop-blur-2xl border border-[var(--color-border)] rounded-full flex items-center justify-between p-1.5 select-none shadow-2xl overflow-hidden touch-manipulation transition-all duration-300"
+      className="relative w-full h-[66px] bg-[var(--color-secondary)]/40 border border-[var(--color-border)] rounded-full flex items-center justify-between p-1.5 select-none shadow-2xl overflow-hidden touch-manipulation transition-all duration-300"
       data-purpose="bottom-tab-navigation"
     >
       {navItems.map((item) => {
@@ -132,6 +134,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         );
       })}
     </nav>
+    </LiquidGlass>
   );
 };
 

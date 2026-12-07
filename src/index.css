@@ -544,3 +544,25 @@
 .animate-caret {
   animation: blink 1.06s step-start infinite;
 }
+
+/* liquid-glass-react: o contêiner interno .glass é inline-flex e não aceita className.
+   Estas regras fazem o conteúdo ocupar a largura/altura do wrapper quando ele é de tamanho fixo ou total. */
+.liquid-fill > .glass {
+  display: flex !important; /* a biblioteca define inline-flex em style inline */
+  width: 100%;
+  height: 100%;
+}
+
+.liquid-fill > .glass > div {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* liquid-glass-react centraliza o wrapper com left/top 50% e translate(-50%). Em wrappers de largura total ou fixa, isso desloca o conteúdo. */
+.liquid-fill {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+}
