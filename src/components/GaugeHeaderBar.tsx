@@ -1,7 +1,6 @@
 import React from 'react';
 import { List, Share2 } from 'lucide-react';
 import { GaugeMode } from './FloatingGaugeSelector';
-import LiquidGlass from 'liquid-glass-react';
 
 interface GaugeHeaderBarProps {
   currentMode?: GaugeMode;
@@ -22,11 +21,10 @@ export const GaugeHeaderBar: React.FC<GaugeHeaderBarProps> = ({
   onOpenFamilySharing,
 }) => {
   return (
-    <LiquidGlass cornerRadius={0} className="liquid-fill relative z-30 shrink-0 w-full" padding="0">
     <header
-      className="px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-end gap-2 border-b select-none"
+      className="relative z-30 shrink-0 px-3 sm:px-4 pt-2.5 pb-2 flex items-center justify-end gap-2 backdrop-blur-md border-b select-none"
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--color-dominant) 50%, transparent)',
+        backgroundColor: 'var(--color-dominant)',
         borderColor: 'var(--color-border)',
       }}
     >
@@ -62,7 +60,6 @@ export const GaugeHeaderBar: React.FC<GaugeHeaderBarProps> = ({
         <List className="w-4 h-4" />
       </button>
     </header>
-    </LiquidGlass>
   );
 };
 
