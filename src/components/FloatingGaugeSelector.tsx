@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Baby, Droplets } from 'lucide-react';
 import { isDaytime } from '../services/brazilTime';
+import LiquidGlass from 'liquid-glass-react';
 
 export type GaugeMode = 'sono' | 'amamentacao' | 'fralda';
 
@@ -24,8 +25,9 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
   }, []);
 
   return (
+    <LiquidGlass cornerRadius={12} className="inline-flex shrink-0" padding="0">
     <div
-      className="inline-flex items-center rounded-xl p-0.5 bg-[var(--color-secondary)]/90 backdrop-blur-md border border-[var(--color-border)] shadow-md select-none shrink-0"
+      className="inline-flex items-center rounded-xl p-0.5 bg-[var(--color-secondary)]/40 border border-[var(--color-border)] shadow-md select-none shrink-0"
       style={{ height: '32px' }}
     >
       {/* Segmented Option Buttons: Sono/Soneca, Peito, Fralda */}
@@ -95,5 +97,6 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
         </button>
       </div>
     </div>
+    </LiquidGlass>
   );
 };

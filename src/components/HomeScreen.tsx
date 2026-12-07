@@ -37,6 +37,7 @@ import { DiaperGaugeView } from './DiaperGaugeView';
 import { GaugeHeaderBar } from './GaugeHeaderBar';
 import { notificationService } from '../services/notificationService';
 import { PulsingDot } from './PulsingDot';
+import LiquidGlass from 'liquid-glass-react';
 
 interface HomeScreenProps {
   currentUser: UserProfile | null;
@@ -1236,16 +1237,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
             className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden cursor-pointer"
           >
+            <LiquidGlass cornerRadius={12} className="liquid-fill w-14 h-14" padding="0">
             <div
-              className="w-14 h-14 rounded-xl border flex items-center justify-center shadow-sm transition-colors"
+              className="w-full h-full rounded-xl border flex items-center justify-center shadow-sm transition-colors"
               style={{
-                backgroundColor: 'var(--color-secondary)',
+                backgroundColor: 'color-mix(in srgb, var(--color-secondary) 40%, transparent)',
                 borderColor: 'var(--color-border)',
                 color: 'var(--color-accent)',
               }}
             >
               <Plus className="w-6 h-6 stroke-[2.2] relative z-10" />
             </div>
+            </LiquidGlass>
             <span
               className="text-[11px] font-semibold"
               style={{ color: 'var(--color-text-primary)' }}
