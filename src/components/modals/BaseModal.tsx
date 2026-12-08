@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 
@@ -38,7 +39,9 @@ export const BaseModal: React.FC<BaseModalProps> = ({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
+
+    <div className="font-sans contents">
     <div
       role="dialog"
       aria-modal="true"
@@ -105,5 +108,10 @@ export const BaseModal: React.FC<BaseModalProps> = ({
         )}
       </div>
     </div>
+
+    </div>,
+
+    document.body
+
   );
 };

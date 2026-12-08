@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, X, Calendar as CalendarIcon, Check, Smartphone, ExternalLink } from 'lucide-react';
 import { ActivityItem } from '../../types';
@@ -136,7 +137,9 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
     onClose();
   };
 
-  return (
+  return createPortal(
+
+    <div className="font-sans contents">
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -316,5 +319,10 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         )}
       </section>
     </div>
+
+    </div>,
+
+    document.body
+
   );
 };

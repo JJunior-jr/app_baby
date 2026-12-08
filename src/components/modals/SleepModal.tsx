@@ -58,7 +58,8 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
     isDaytimeInBrazil() ? 'soneca' : 'noturno'
   );
   const [startTime] = useState(() => getBrazilTimeString());
-  const [endTime] = useState('23:08');
+  // Fim calculado no momento (antes era fixo em '23:08').
+  const endTime = getBrazilTimeString();
   const [isInProgress, setIsInProgress] = useState<boolean>(true);
   const [isRegisteredGreen, setIsRegisteredGreen] = useState<boolean>(false);
   const [quality, setQuality] = useState<'ruim' | 'regular' | 'bom' | 'excelente'>('bom');

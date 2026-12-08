@@ -4,6 +4,7 @@ import { TextArea, Selector } from 'antd-mobile';
 import { Button, IconButton } from '../ui';
 import { FeedingMode } from '../../types';
 import { BaseModal } from './BaseModal';
+import { getLastOfferedMl, getSuggestedBreastSide } from '../../utils/activityHints';
 
 interface BreastfeedingModalProps {
   isOpen: boolean;
@@ -39,6 +40,17 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
   const [milkType, setMilkType] = useState<'formula' | 'leite_materno'>('formula');
   const [feeling, setFeeling] = useState<string>('Amamentação tranquila');
   const [notes, setNotes] = useState<string>('');
+
+  // Tesler: sugere o último volume da mamadeira e o lado oposto ao da última mamada.
+  const [sideHint, setSideHint] = useState<ReturnType<typeof getSuggestedBreastSide>>(null);
+  const [lastOfferedMl, setLastOfferedMl] = useState<number | null>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    setSideHint(getSuggestedBreastSide());
+    const last = getLastOfferedMl();
+    setLastOfferedMl(last);
+    setOfferedMl(last ?? 150);
+  }, [isOpen]);
 
   // Live timer for active side
   const [activeSide, setActiveSide] = useState<'left' | 'right' | null>(null);
@@ -133,8 +145,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         <>
           <section className="pt-1 space-y-3">
             <div className="flex justify-between items-center px-4">
-              <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">Lado Esquerdo</span>
-              <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">Lado Direito</span>
+              <SideLabel label="Lado Esquerdo" suggested={sideHint?.suggested === 'esquerdo'} />
+              <SideLabel label="Lado Direito" suggested={sideHint?.suggested === 'direito'} />
             </div>
 
             <div className="flex justify-between items-center px-2">
@@ -281,6 +293,9 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{offeredMl}</span>
                 <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
+                {lastOfferedMl !== null && offeredMl === lastOfferedMl && (
+                  <span className="block text-caption text-[var(--color-card-text)]/80">igual à última mamadeira</span>
+                )}
               </div>
               <IconButton
                   variant="secondary"
@@ -440,3 +455,18 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
     </BaseModal>
   );
 };
+
+/** Rótulo do lado; marca o lado sugerido (oposto ao da última mamada). */
+const SideLabel: React.FC<{ label: string; suggested: boolean }> = ({ label, suggested }) => (
+  <span className="flex flex-col items-center gap-0.5">
+    <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">{label}</span>
+    {/* O espaço do selo é sempre reservado, para os dois lados ficarem alinhados. */}
+    <span
+      aria-hidden={!suggested}
+      className={`text-caption font-bold uppercase tracking-wider px-1.5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] ${suggested ? '' : 'invisible'}`}
+      title={suggested ? 'A última mamada foi só no outro lado' : undefined}
+    >
+      Comece por aqui
+    </span>
+  </span>
+);

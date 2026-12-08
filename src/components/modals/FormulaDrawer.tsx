@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
+import React, { useState, useEffect } from 'react';
 import { X, Check, Droplets, Plus, Minus, Sparkles, AlertCircle, Milk, Heart } from 'lucide-react';
 import { Button } from '../ui';
+import { getLastOfferedMl } from '../../utils/activityHints';
 
 export interface FormulaConfirmData {
   offeredMl: number;
@@ -29,6 +31,16 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
   const [leftoverMl, setLeftoverMl] = useState<number>(0);
   const [milkType, setMilkType] = useState<'formula' | 'leite_materno'>('formula');
   const [customNote, setCustomNote] = useState<string>('');
+  const [lastOfferedMl, setLastOfferedMl] = useState<number | null>(null);
+
+  // Tesler: abre com o último volume oferecido, em vez de sempre 150 ml.
+  useEffect(() => {
+    if (!isOpen) return;
+    const last = getLastOfferedMl();
+    setLastOfferedMl(last);
+    setOfferedMl(last ?? 150);
+    setLeftoverMl(0);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -50,7 +62,9 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
     onClose();
   };
 
-  return (
+  return createPortal(
+
+    <div className="font-sans contents">
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-dominant)]/75 backdrop-blur-xs transition-all">
       {/* Click outside to close */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -144,7 +158,9 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                 {offeredMl}
               </span>
               <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
-              <span className="block text-xs text-[var(--color-card-text)]/70">volume preparado</span>
+              <span className="block text-xs text-[var(--color-card-text)]/70">
+                {lastOfferedMl !== null && offeredMl === lastOfferedMl ? 'mesmo volume da última mamadeira' : 'volume preparado'}
+              </span>
             </div>
 
             <button
@@ -310,5 +326,10 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         </div>
       </section>
     </div>
+
+    </div>,
+
+    document.body
+
   );
 };
