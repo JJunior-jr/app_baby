@@ -37,6 +37,7 @@ import { DiaperGaugeView } from './DiaperGaugeView';
 import { GaugeHeaderBar } from './GaugeHeaderBar';
 import { notificationService } from '../services/notificationService';
 import { PulsingDot } from './PulsingDot';
+import { showToast as showGlobalToast } from '../services/toastStore';
 
 interface HomeScreenProps {
   currentUser: UserProfile | null;
@@ -215,7 +216,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   };
 
   const [isFormulaDrawerOpen, setIsFormulaDrawerOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [activeRemindersCount, setActiveRemindersCount] = useState<number>(() => remindersService.getActiveCount());
   const [isDaytime, setIsDaytime] = useState<boolean>(() => isDaytimeInBrazil());
 
@@ -279,12 +279,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     };
   }, [activeBreastSide]);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 3500);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   const formatSleepTime = (totalSec: number) => {
     const hours = Math.floor(totalSec / 3600);
@@ -765,12 +760,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Active Session Notification Popover Banner on launch / return */}
         {activeSessionPopover}
         {/* Toast feedback notification */}
-        {toastMessage && (
-          <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
       </div>
     );
   }
@@ -781,12 +770,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Active Session Notification Popover Banner on launch / return */}
       {activeSessionPopover}
       {/* Toast feedback notification */}
-      {toastMessage && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-2xl border border-[var(--color-border)] flex items-center gap-2 max-w-[92%] animate-in fade-in slide-in-from-top-3">
-          <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
 
       {/* Top Header: Sidebar Menu + Baby Avatar + Greeting + Baby John Badge + Notifications */}
       <header className="flex items-center justify-between pt-1">

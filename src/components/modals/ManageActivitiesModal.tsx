@@ -37,6 +37,7 @@ import {
   formatMinutesHuman,
   getIntervalMinutes,
 } from '../../services/reminders';
+import { showToast as showGlobalToast } from '../../services/toastStore';
 
 interface ManageActivitiesModalProps {
   isOpen: boolean;
@@ -72,7 +73,6 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   const [reminders, setReminders] = useState<Record<string, ActivityReminderConfig>>({});
   const [activeTab, setActiveTab] = useState<'reminders' | 'palettes' | 'calendar'>(initialTab);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [feedbackToast, setFeedbackToast] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialTab) {
@@ -97,10 +97,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
   if (!isOpen) return null;
 
-  const showToast = (msg: string) => {
-    setFeedbackToast(msg);
-    setTimeout(() => setFeedbackToast(null), 3000);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   const renderIcon = (name: string, icon: string) => {
     if (name.includes('Amamentação') || icon === 'baby') return <Baby className="w-5 h-5 text-indigo-300" />;
@@ -257,15 +254,6 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
         </header>
 
         {/* In-Modal Toast Feedback */}
-        {feedbackToast && (
-          <div className="absolute top-28 left-4 right-4 z-30 p-2.5 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md text-[var(--color-card-text)] text-xs font-semibold shadow-xl border border-[var(--color-border)] flex items-center justify-between gap-2 animate-in fade-in slide-in-from-top-2">
-            <div className="flex items-center gap-2 min-w-0 flex-1">
-              <BellRing className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
-              <span className="truncate">{feedbackToast}</span>
-            </div>
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-          </div>
-        )}
 
         {/* Guidance Banner */}
         <div className="px-5 pt-3 shrink-0">

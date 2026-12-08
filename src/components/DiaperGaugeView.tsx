@@ -25,6 +25,7 @@ import { UserProfile, ActivityItem } from '../types';
 import { isDaytimeInBrazil } from '../services/brazilTime';
 import { FloatingGaugeSelector, GaugeMode } from './FloatingGaugeSelector';
 import { PulsingDot } from './PulsingDot';
+import { showToast as showGlobalToast } from '../services/toastStore';
 
 interface DiaperGaugeViewProps {
   currentUser: UserProfile | null;
@@ -87,7 +88,6 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
   const [customMinutesAgo, setCustomMinutesAgo] = useState('');
   const [centerDisplayMode, setCenterDisplayMode] = useState<'interval' | 'daily'>('interval');
   const [hasAppliedCream, setHasAppliedCream] = useState(false);
-  const [feedbackToast, setFeedbackToast] = useState<string | null>(null);
   const [isControlsExpanded, setIsControlsExpanded] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('babyjohn_diaper_controls_expanded');
@@ -243,10 +243,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const showToast = (msg: string) => {
-    setFeedbackToast(msg);
-    setTimeout(() => setFeedbackToast(null), 3000);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   // Perform quick diaper change
   const handleQuickChange = (type: 'xixi' | 'coco' | 'ambos') => {
@@ -428,17 +425,6 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
 
       {/* Toast feedback */}
       <AnimatePresence>
-        {feedbackToast && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="absolute top-14 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md border border-[var(--color-border)] text-xs text-[var(--color-card-text)] font-semibold shadow-xl flex items-center gap-2 max-w-[92%]"
-          >
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-            <span>{feedbackToast}</span>
-          </motion.div>
-        )}
       </AnimatePresence>
 
       {/* Centerpiece: Circular Arc Gauge */}
