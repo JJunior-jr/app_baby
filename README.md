@@ -1,0 +1,115 @@
+# Baby John · Diário do Bebê
+
+Aplicativo mobile para registrar e acompanhar a rotina do bebê: sono, amamentação, mamadeira, fraldas, refeições, rotinas, saúde e lembretes. É um PWA pensado para ser publicado na Play Store via TWA (Trusted Web Activity) e também acessado por URL.
+
+> **Estado atual:** protótipo funcional. Os dados ficam no navegador (`localStorage`); a camada `services/api.ts` simula o backend e a autenticação JWT é gerada no próprio cliente. Ver [Pendências](#pendências).
+
+## Funcionalidades
+
+- **Início:** medidores de sono, amamentação e fraldas, com atalhos de registro rápido e visão em lista.
+- **Diário:** linha do tempo por dia, resumo do bebê, filtros e calendário.
+- **Rotinas:** agendamentos diários com progresso.
+- **Insights** e **Saúde:** indicadores, medições, consultas e vacinas.
+- **Registro:** sono, amamentação (peito com timer e mamadeira), fralda (inclusive em um toque), refeição e atividades personalizadas.
+- **Lembretes e notificações:** intervalos por atividade.
+- **Calendário:** exportação para Google, Outlook e calendário do celular (`.ics`).
+- **Família:** álbuns de fotos e convites por token.
+- **Personalização:** paletas 60/30/10, tipografia e formas (raio), com modo claro e escuro.
+- **Offline:** fila de sincronização local e service worker.
+- **Onboarding** e checklist de ativação.
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| UI | React 19, TypeScript, Vite 6 |
+| Estilo | Tailwind CSS v4 (`@tailwindcss/vite`), tokens CSS de tema |
+| Estado | Zustand |
+| Ícones e animação | Lucide React, Motion |
+| Componentes | Componentes próprios em `src/components/ui`; `antd-mobile` ainda usado em alguns campos |
+| Fontes | `@fontsource` (hospedadas no app, funcionam offline) |
+| PWA | `public/manifest.json`, `public/sw.js` |
+
+A branch `bd_feat` contém uma reorganização em `frontend/` e `backend/` (FastAPI, PostgreSQL e Docker) que **não** está integrada à `main`.
+
+## Como rodar
+
+Requisitos: Node.js 20 ou superior.
+
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run lint      # checagem de tipos (tsc --noEmit)
+npm run build     # gera dist/
+npm run preview   # serve o build
+```
+
+Variáveis de ambiente: copie `.env.example` para `.env`.
+
+## Estrutura
+
+```
+src/
+  App.tsx                 # layout, navegação e registro de modais
+  main.tsx, fonts.ts      # entrada e fontes
+  index.css               # tokens de tema, escala tipográfica (@theme) e utilitários
+  components/
+    ui/                   # Button, IconButton, Card (design system)
+    modals/               # modais de registro e configuração
+      calendar-sync/      # abas do modal de calendário
+    *Screen.tsx           # telas (Início, Diário, Rotinas, Insights, Saúde)
+    *GaugeView.tsx        # medidores do Início
+  services/               # store (Zustand), api simulada, tema, toasts, sync, lembretes
+  utils/                  # números tolerantes, sugestões do histórico, nome do bebê
+  types/
+docs/
+  mapa-tokens-cores.md    # mapeamento de cores para tokens
+tools/
+  visual-regression/      # capturas, diff de pixels, texto cortado e contraste
+```
+
+## Design system
+
+- **Cores:** sempre por tokens (`var(--color-dominant)`, `--color-secondary`, `--color-accent`, `--color-text-primary`, `--color-card-text` etc.). Ver `docs/mapa-tokens-cores.md`.
+- **Componentes:** `Button` (`primary`, `secondary`, `ghost`, `danger`; tamanhos `lg`, `md`, `sm`), `IconButton` (área de toque de 44 px) e `Card` (raio do tema).
+- **Tipografia:** mínimo de 11 px para rótulos curtos (`text-caption`) e 12 px para leitura (`text-xs`).
+- **Toque:** área mínima de 44×44 px; a classe `touch-target` amplia a área sem mudar o visual.
+- **Feedback:** toast global (`services/toastStore.ts`) com ação, como "Desfazer" e "Tentar de novo".
+
+## Qualidade
+
+- `npm run lint` (TypeScript).
+- `tools/visual-regression/`: captura 19 telas em 2 paletas com relógio congelado e compara pixel a pixel; também detecta texto cortado (`overflow.py`) e contraste baixo (`contrast.py`). Ver o README da pasta.
+- Mudanças entram por pull request, com captura antes/depois quando afetam a interface.
+
+## Pendências
+
+### Layout em paisagem (rotação do celular)
+Fica para quando todas as telas estiverem prontas. Diagnóstico de 08/12/2026, em 844×390:
+
+- No Diário, só cerca de 36% da altura sobra para o conteúdo (cerca de 12% com a barra do navegador). As faixas fixas somam cerca de 245 px: barra de status simulada (40 px), filtros (~45 px), dias da semana (~80 px) e navegação inferior flutuante (78 px).
+- A folha "Registrar atividade" fica cortada e não rola: Xixi, Cocô, Ambos e "Comeu" ficam inacessíveis.
+- O Início (medidor) não rola: o arco é cortado e "Configurar Horário Manualmente" fica sob os atalhos.
+- A barra Sono/Mamadas/Fraldas do Diário fica escondida sob a navegação.
+- A largura é limitada a 576 px; sobram cerca de 270 px vazios de cada lado.
+- O `manifest.json` já declara `"orientation": "portrait"`.
+
+Decisões em aberto:
+- [ ] Travar em retrato (garantir no TWA) e corrigir só o que fica inacessível, **ou** suportar paisagem de verdade (faixas compactas e duas colunas).
+- [ ] Remover a barra de status simulada (40 px), que repete a do celular.
+
+### Fase 3 de UX
+- [ ] **Contraste das cores da paleta como texto:** laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
+- [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
+- [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
+- [ ] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.
+- [ ] Migrar `Selector` e `TextArea` restantes do `antd-mobile` para componentes próprios.
+- [ ] Indicador global de atividade em andamento e rascunhos (Zeigarnik).
+
+### Produto e infraestrutura
+- [ ] **Backend real:** integrar a API (FastAPI da branch `bd_feat`) atrás da interface de `services/api.ts`.
+- [ ] **Autenticação:** hoje o JWT é gerado no cliente e a senha não é verificada. Precisa de autenticação no servidor antes de usuários reais.
+- [ ] **Dados sensíveis:** os registros do bebê ficam sem criptografia no `localStorage`.
+- [ ] **Testes automatizados no repositório:** começar por `brazilTime.ts`, `reminders.ts`, `utils/` e a fila do `syncService`.
+- [ ] Renomear o pacote (`package.json` ainda usa `react-example`).
+- [ ] Validar teclado numérico e áreas de toque num Android real.
