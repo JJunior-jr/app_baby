@@ -39,13 +39,13 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   const displayTime = overrideTimeStr || liveTime;
 
   return (
-    <header className="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-[var(--color-card-text)]/80 select-none tracking-tight z-30">
+    <header className="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-[var(--color-text-secondary)] select-none tracking-tight z-30">
       {/* Left side: Time and app notification glyphs */}
       <div className="flex items-center space-x-2">
-        <span className="font-bold text-[13.5px] text-[var(--color-card-text)] tracking-tight">{displayTime}</span>
+        <span className="font-bold text-[13.5px] text-[var(--color-text-primary)] tracking-tight">{displayTime}</span>
         <div className="flex items-center space-x-1.5 opacity-80 text-xs">
-          <Bell className="w-3 h-3 text-[var(--color-card-text)]/80" />
-          <Mail className="w-3 h-3 text-[var(--color-card-text)]/80" />
+          <Bell className="w-3 h-3 text-[var(--color-text-secondary)]" />
+          <Mail className="w-3 h-3 text-[var(--color-text-secondary)]" />
           <span className="font-bold text-xs px-0.5 border border-[var(--color-border)] rounded-sm leading-none">M</span>
         </div>
       </div>
@@ -70,7 +70,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
                 ? 'bg-[var(--color-warning)]/20 text-[var(--color-warning)] border border-[var(--color-warning)]/30 text-xs font-bold'
                 : syncStatus.pendingCount > 0
                 ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-xs font-bold'
-                : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
             }`}
           >
             {syncStatus.isSyncing ? (
@@ -101,7 +101,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
 
         {!onOpenOfflineSync && (
           syncStatus.isOnline ? (
-            <Wifi className="w-3.5 h-3.5 text-[var(--color-card-text)]/80" />
+            <Wifi className="w-3.5 h-3.5 text-[var(--color-text-secondary)]" />
           ) : (
             <WifiOff className="w-3.5 h-3.5 text-[var(--color-warning)]" />
           )
