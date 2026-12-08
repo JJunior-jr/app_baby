@@ -11,6 +11,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { AlbumPhoto, PhotoAlbum } from '../types';
+import { ConfirmFromRequest, ConfirmRequest } from './modals/ConfirmDialog';
 
 interface AlbumsViewProps {
   albums: PhotoAlbum[];
@@ -39,6 +40,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
   onRequireUpgrade,
   authorName = 'Papai & Mamãe',
 }) => {
+  const [confirmRequest, setConfirmRequest] = useState<ConfirmRequest | null>(null);
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(
     albums.length === 1 && readOnly ? albums[0].id : null
   );
@@ -99,6 +101,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
   // Detail View of a single Album
   if (selectedAlbum) {
     return (
+      <>
       <div className="flex-1 flex flex-col min-h-0 overflow-y-auto px-4 pt-2 pb-6 space-y-4 no-scrollbar">
         <div className="flex items-center justify-between gap-2 pt-1">
           <button
@@ -207,7 +210,14 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                     {!readOnly && onDeletePhoto && (
                       <button
                         type="button"
-                        onClick={() => onDeletePhoto(selectedAlbum.id, photo.id)}
+                        onClick={() =>
+                          setConfirmRequest({
+                            title: 'Remover foto?',
+                            message: 'A foto será removida do álbum. Esta ação não pode ser desfeita.',
+                            confirmLabel: 'Remover',
+                            onConfirm: () => onDeletePhoto(selectedAlbum.id, photo.id),
+                          })
+                        }
                         aria-label="Remover foto"
                         className="p-1 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] cursor-pointer"
                       >
@@ -249,11 +259,14 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
           </div>
         )}
       </div>
+        <ConfirmFromRequest request={confirmRequest} onClose={() => setConfirmRequest(null)} />
+      </>
     );
   }
 
   // Albums Grid View
   return (
+    <>
     <div className="flex-1 flex flex-col min-h-0 overflow-y-auto px-4 pt-2 pb-6 space-y-4 no-scrollbar">
       <div className="flex items-center justify-between gap-2 pt-1">
         <div>
@@ -406,7 +419,14 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                       {onDeleteAlbum && (
                         <button
                           type="button"
-                          onClick={() => onDeleteAlbum(album.id)}
+                          onClick={() =>
+                            setConfirmRequest({
+                              title: 'Excluir álbum?',
+                              message: `O álbum "${album.title}" e todas as fotos serão excluídos. Esta ação não pode ser desfeita.`,
+                              confirmLabel: 'Excluir',
+                              onConfirm: () => onDeleteAlbum(album.id),
+                            })
+                          }
                           aria-label="Excluir álbum"
                           className="min-h-[40px] px-3 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/60 border border-[var(--color-border)] hover:border-[var(--color-danger)]/40 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] flex items-center justify-center cursor-pointer"
                         >
@@ -422,5 +442,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
         </div>
       )}
     </div>
+      <ConfirmFromRequest request={confirmRequest} onClose={() => setConfirmRequest(null)} />
+    </>
   );
 };

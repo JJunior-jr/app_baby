@@ -60,3 +60,30 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     </div>
   </BaseModal>
 );
+
+/** Pedido de confirmação guardado em estado pelo componente que exibe o diálogo. */
+export interface ConfirmRequest {
+  title: string;
+  message: React.ReactNode;
+  confirmLabel: string;
+  onConfirm: () => void;
+}
+
+/** Renderiza o ConfirmDialog a partir de um ConfirmRequest (ou nada). */
+export const ConfirmFromRequest: React.FC<{
+  request: ConfirmRequest | null;
+  onClose: () => void;
+}> = ({ request, onClose }) => (
+  <ConfirmDialog
+    isOpen={!!request}
+    title={request?.title ?? ''}
+    message={request?.message ?? ''}
+    confirmLabel={request?.confirmLabel}
+    destructive
+    onCancel={onClose}
+    onConfirm={() => {
+      request?.onConfirm();
+      onClose();
+    }}
+  />
+);

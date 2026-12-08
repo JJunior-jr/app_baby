@@ -7,6 +7,7 @@ import { syncService } from './syncService';
 import { remindersService } from './reminders';
 import { notificationService } from './notificationService';
 import { sharingService } from './sharingService';
+import { showToast } from './toastStore';
 import {
   getBrazilDateString,
   getBrazilTimeString,
@@ -134,6 +135,28 @@ export interface AppState {
     featureType?: string
   ) => void;
   initStore: () => () => void;
+}
+
+// Exclusões adiadas: o item some da tela na hora e só é apagado após o prazo de "Desfazer".
+const UNDO_WINDOW_MS = 5000;
+const pendingActivityDeletes = new Map<string, ReturnType<typeof setTimeout>>();
+
+const commitActivityDelete = (id: string) => {
+  const t = pendingActivityDeletes.get(id);
+  if (t) clearTimeout(t);
+  pendingActivityDeletes.delete(id);
+  return apiService.deleteActivity(id);
+};
+
+// Se o app for fechado ou ficar em segundo plano, confirma as exclusões pendentes.
+if (typeof window !== 'undefined') {
+  const flush = () => {
+    Array.from(pendingActivityDeletes.keys()).forEach((id) => void commitActivityDelete(id));
+  };
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flush();
+  });
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -354,7 +377,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         apiService.getDailySummary(selectedDate),
       ]);
       set({
-        activities: acts,
+        activities: acts.filter((a) => !pendingActivityDeletes.has(a.id)),
         customActivities: customs,
         dailySummary: summary,
       });
@@ -597,11 +620,27 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   // Delete Activity
   deleteActivity: async (id) => {
-    await apiService.deleteActivity(id);
+    const removed = get().activities.find((a) => a.id === id);
     set((state) => ({
       activities: state.activities.filter((a) => a.id !== id),
     }));
-    await get().loadData();
+
+    const timer = setTimeout(() => {
+      void commitActivityDelete(id).then(() => get().loadData());
+    }, UNDO_WINDOW_MS);
+    pendingActivityDeletes.set(id, timer);
+
+    showToast(`${removed?.title || 'Atividade'} excluída`, {
+      tone: 'info',
+      actionLabel: 'Desfazer',
+      durationMs: UNDO_WINDOW_MS,
+      onAction: () => {
+        const t = pendingActivityDeletes.get(id);
+        if (t) clearTimeout(t);
+        pendingActivityDeletes.delete(id);
+        void get().loadData();
+      },
+    });
   },
 
   // Update Activity
