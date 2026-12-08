@@ -26,6 +26,13 @@ def screens(pg):
     yield "modal-fralda", lambda: pg.get_by_label("Diário", exact=True).first.click() or pg.wait_for_timeout(500) or pg.get_by_label("Registrar nova atividade").click() or pg.wait_for_timeout(400) or pg.get_by_label("Fralda: registrar com detalhes").click()
     yield "modal-refeicao", lambda: sheet("Comeu")
     yield "drawer-formula", lambda: (lista(), pg.locator("[title=\"Escolher fórmula em drawer\"]:visible, [aria-label=\"Escolher fórmula em drawer\"]:visible").first.click())
+    def menu(item=None):
+        lista(); pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(); pg.wait_for_timeout(500)
+        if item: pg.get_by_text(item, exact=True).first.click()
+    yield "configuracoes", lambda: menu()
+    yield "notificacoes", lambda: menu("Notificações")
+    yield "tema-cores", lambda: menu("Cores 60/30/10")
+    yield "calendario", lambda: menu("Calendário")
     yield "lembretes", lambda: (lista(), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
 if __name__ == '__main__':
     port, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
@@ -36,7 +43,9 @@ if __name__ == '__main__':
             pg = ctx.new_page(); pg.clock.install(time=FIXED)
             pg.goto(f"http://127.0.0.1:{port}/"); pg.wait_for_timeout(800)
             pg.evaluate(SEED); pg.evaluate(f"localStorage.setItem('baby_john_palette_theme_id','{pal}')")
+            only = os.environ.get('ONLY', '').split(',') if os.environ.get('ONLY') else None
             for name, go in screens(pg):
+                if only and name not in only: continue
                 try:
                     pg.reload(); pg.add_style_tag(content=NOANIM); pg.wait_for_timeout(1200)
                     go(); pg.wait_for_timeout(900); pg.add_style_tag(content=NOANIM)

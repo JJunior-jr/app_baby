@@ -228,7 +228,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 <button
                   type="button"
                   onClick={() => setActiveTab('quick')}
-                  className={`px-2 py-0.5 rounded text-xs font-semibold transition ${
+                  className={`px-2 py-0.5 rounded text-caption font-semibold whitespace-nowrap transition ${
                     activeTab === 'quick' ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)]' : 'text-[var(--color-card-text)]/70'
                   }`}
                 >
@@ -237,7 +237,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 <button
                   type="button"
                   onClick={() => setActiveTab('custom')}
-                  className={`px-2 py-0.5 rounded text-xs font-semibold transition ${
+                  className={`px-2 py-0.5 rounded text-caption font-semibold whitespace-nowrap transition ${
                     activeTab === 'custom' ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)]' : 'text-[var(--color-card-text)]/70'
                   }`}
                 >

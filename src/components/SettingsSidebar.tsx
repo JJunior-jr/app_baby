@@ -80,7 +80,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Configurações e Ajustes"
-            className="relative w-[38vw] min-w-[210px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[var(--color-dominant)] border-r border-[var(--color-border)] rounded-r-2xl text-[var(--color-text-primary)] flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
+            className="relative w-[38vw] min-w-[264px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[var(--color-dominant)] border-r border-[var(--color-border)] rounded-r-2xl text-[var(--color-text-primary)] flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
           >
             {/* Header Bar */}
             <div className="p-3 sm:p-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-secondary)] relative z-10 shrink-0">
@@ -127,7 +127,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       }`}
                       title={isOnline ? 'Online' : 'Offline'}
                     />
-                    <span className="text-xs text-[var(--color-card-text)]/80 font-mono">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-card-text)]/80 font-mono">
                       {isOnline ? 'Online' : 'Offline'}
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     Central & Alertas
                   </span>
                   {totalPending > 0 && (
-                    <span className="text-xs text-[var(--color-accent)] font-extrabold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-extrabold">
                       {totalPending} pendente{totalPending > 1 ? 's' : ''}
                     </span>
                   )}
@@ -277,17 +277,17 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                         Gravando
                       </span>
                     ) : syncPendingCount > 0 ? (
-                      <span className="text-xs text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)] animate-pulse" />
                         {syncPendingCount} pendente{syncPendingCount > 1 ? 's' : ''}
                       </span>
                     ) : !isOnline ? (
-                      <span className="text-xs text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]" />
                         Offline
                       </span>
                     ) : (
-                      <span className="text-xs text-[var(--color-success)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-success)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]" />
                         Nuvem OK
                       </span>
@@ -320,7 +320,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
-                    <span className="text-xs text-[var(--color-accent)] font-bold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-bold">
                       Feedback
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
@@ -356,7 +356,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                         {activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''}
                       </span>
                     ) : (
-                      <span className="text-xs text-[var(--color-card-text)]/60 hidden sm:inline">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-card-text)]/60 hidden sm:inline">
                         0 ativos
                       </span>
                     )}
@@ -492,7 +492,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">Permissões</span>
                   </div>
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-xs text-[var(--color-accent)] font-semibold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-semibold">
                       Checar
                     </span>
                     <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
