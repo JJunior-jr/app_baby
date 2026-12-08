@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, Suspense, lazy } from 'react';
 import { StatusBar } from './components/StatusBar';
 import { BottomNav, TabType } from './components/BottomNav';
 import { ToastHost } from './components/ToastHost';
-import { showToast } from './services/toastStore';
 import { remindersService } from './services/reminders';
 import { useAppStore } from './services/store';
 import { sharingService } from './services/sharingService';
@@ -280,15 +279,9 @@ export default function App() {
               else if (type === 'fralda') openModal('diaper');
               else if (type === 'comeu') openModal('meal');
             }}
-            onQuickDiaper={async (type) => {
+            onQuickDiaper={(type) => {
               closeModal();
-              const id = await saveDiaper({ diaperType: type });
-              const label = type === 'xixi' ? 'Xixi' : type === 'coco' ? 'Cocô' : 'Xixi + Cocô';
-              showToast(`Fralda registrada (${label})`, {
-                tone: 'success',
-                actionLabel: 'Desfazer',
-                onAction: () => deleteActivity(id),
-              });
+              void saveDiaper({ diaperType: type });
             }}
           />
 
