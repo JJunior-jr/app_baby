@@ -134,7 +134,7 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
 
               {tab.badge !== undefined && (
                 <span
-                  className={`text-[10px] font-bold font-mono transition-colors ${
+                  className={`text-xs font-bold font-mono transition-colors ${
                     isActive
                       ? 'opacity-90'
                       : variant === 'light' || variant === 'primary'

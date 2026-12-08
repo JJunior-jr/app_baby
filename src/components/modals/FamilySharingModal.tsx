@@ -374,7 +374,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                               className="p-2.5 rounded-xl bg-[var(--color-dominant)] hover:opacity-90 border border-[var(--color-border)] text-left cursor-pointer transition"
                             >
                               <p className="text-xs font-bold text-[var(--color-text-primary)] truncate">{preset.label}</p>
-                              <p className="text-[11px] text-[var(--color-text-secondary)] line-clamp-1 mt-0.5">
+                              <p className="text-xs text-[var(--color-text-secondary)] line-clamp-1 mt-0.5">
                                 {preset.description}
                               </p>
                             </button>
@@ -422,7 +422,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                           <span className="text-xs font-semibold text-[var(--color-card-text)]/80">
                             O que este token poderá acessar?
                           </span>
-                          <span className="text-[11px] text-[var(--color-card-text)]/70">
+                          <span className="text-xs text-[var(--color-card-text)]/70">
                             Conforme pacote {currentPlan.name}
                           </span>
                         </div>
@@ -454,12 +454,12 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                   <p className="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
                                     <span>{scope.label}</span>
                                     {!unlocked && (
-                                      <span className="text-[11px] font-medium text-[var(--color-warning)]">
+                                      <span className="text-xs font-medium text-[var(--color-warning)]">
                                         · Pacote {SUBSCRIPTION_PLANS[scope.minPlan].name}
                                       </span>
                                     )}
                                   </p>
-                                  <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5 leading-snug">
+                                  <p className="text-xs text-[var(--color-text-secondary)] mt-0.5 leading-snug">
                                     {scope.description}
                                   </p>
                                 </div>
@@ -538,7 +538,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                 type="button"
                                 disabled={lockedNoExp}
                                 onClick={() => setExpirationDays(opt.value)}
-                                className={`min-h-[38px] rounded-xl text-[11px] font-semibold border transition cursor-pointer whitespace-nowrap ${
+                                className={`min-h-[38px] rounded-xl text-xs font-semibold border transition cursor-pointer whitespace-nowrap ${
                                   lockedNoExp
                                     ? 'bg-[var(--color-dominant)]/60 border-[var(--color-border)] text-[var(--color-text-secondary)]/50 cursor-not-allowed'
                                     : active

@@ -586,7 +586,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
-          <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-dominant)]/20 border border-[var(--color-border)] text-[var(--color-card-text)] text-[10.5px] font-bold uppercase tracking-wider">
+          <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-dominant)]/20 border border-[var(--color-border)] text-[var(--color-card-text)] text-caption font-bold uppercase tracking-wider">
             Sessão em Andamento
           </span>
         </div>
@@ -789,7 +789,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <Sliders className="w-4 h-4" />
             {(activeRemindersCount > 0 || pendingAlarmsCount > 0 || syncStatus.pendingCount > 0) && (
               <span
-                className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full border-2 text-[9px] font-black flex items-center justify-center shadow-sm animate-pulse"
+                className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full border-2 text-xs font-black flex items-center justify-center shadow-sm animate-pulse"
                 style={{
                   backgroundColor: 'var(--color-accent)',
                   color: 'var(--color-accent-text)',
@@ -817,7 +817,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center text-[9px] font-bold cursor-pointer"
+              className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center text-xs font-bold cursor-pointer"
               style={{
                 backgroundColor: 'var(--color-accent)',
                 color: 'var(--color-accent-text)',
@@ -887,13 +887,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             ) : (
               <RefreshCw className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
             )}
-            <span className="text-[11.5px] font-medium leading-snug">
+            <span className="text-xs font-medium leading-snug">
               {!syncStatus.isOnline
                 ? 'Modo Offline Ativo: Mamadas e atividades são salvas no aparelho e gravadas no banco ao reconectar.'
                 : `${syncStatus.pendingCount} ite${syncStatus.pendingCount === 1 ? 'm pendente' : 'ns pendentes'} para gravar no banco.`}
             </span>
           </div>
-          <span className="text-[10.5px] font-bold underline shrink-0 ml-2">
+          <span className="text-xs font-bold underline shrink-0 ml-2">
             Ver Fila
           </span>
         </div>
@@ -945,7 +945,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     <span className="text-sm font-bold uppercase tracking-wider text-[var(--color-card-text)]">
                       Registrado!
                     </span>
-                    <span className="text-[11px] text-[var(--color-success)] font-medium">
+                    <span className="text-xs text-[var(--color-success)] font-medium">
                       {isDaytime ? 'Soneca' : 'Sono noturno'} iniciado com sucesso
                     </span>
                   </div>
@@ -1230,7 +1230,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <Plus className="w-6 h-6 stroke-[2.2] relative z-10" />
             </div>
             <span
-              className="text-[11px] font-semibold"
+              className="text-xs font-semibold"
               style={{ color: 'var(--color-text-primary)' }}
             >
               Adicionar
@@ -1259,7 +1259,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <Activity className="w-6 h-6 relative z-10" />
               <span
-                className="absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shadow-md z-20"
+                className="absolute top-1 right-1 w-4 h-4 rounded-full text-xs font-extrabold flex items-center justify-center shadow-md z-20"
                 style={{
                   backgroundColor: 'var(--color-accent)',
                   color: 'var(--color-accent-text)',
@@ -1269,7 +1269,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </span>
             </div>
             <span
-              className="text-[11px] font-medium max-w-[70px] truncate text-center"
+              className="text-xs font-medium max-w-[76px] truncate text-center"
               style={{ color: 'var(--color-text-primary)' }}
             >
               Tommy tim...
@@ -1298,7 +1298,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <Baby className="w-6 h-6 relative z-10" />
               <span
-                className="absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-extrabold flex items-center justify-center shadow-md z-20"
+                className="absolute top-1 right-1 w-4 h-4 rounded-full text-xs font-extrabold flex items-center justify-center shadow-md z-20"
                 style={{
                   backgroundColor: 'var(--color-accent)',
                   color: 'var(--color-accent-text)',
@@ -1308,7 +1308,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </span>
             </div>
             <span
-              className="text-[11px] font-medium max-w-[70px] truncate text-center"
+              className="text-xs font-medium max-w-[76px] truncate text-center"
               style={{ color: 'var(--color-text-primary)' }}
             >
               Tammy time
@@ -1342,7 +1342,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <Sparkles className="w-6 h-6 relative z-10" />
                 </div>
                 <span
-                  className="text-[11px] font-medium max-w-[70px] truncate text-center"
+                  className="text-xs font-medium max-w-[76px] truncate text-center"
                   style={{ color: 'var(--color-text-primary)' }}
                 >
                   {custom.name}
@@ -1368,7 +1368,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
             <div className="flex items-center space-x-2">
               <span className="text-[var(--color-text-secondary)] font-normal">2/2</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-[var(--color-accent)]/30 text-[var(--color-accent)] text-[10px] font-extrabold flex items-center gap-0.5">
+              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-[var(--color-accent)]/30 text-[var(--color-accent)] text-xs font-extrabold flex items-center gap-0.5">
                 ⭐ Nv. 1
               </span>
             </div>

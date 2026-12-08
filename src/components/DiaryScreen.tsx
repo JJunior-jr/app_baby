@@ -257,7 +257,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           }}
         >
           <Calendar className="w-5 h-5 group-hover:scale-110 transition-transform text-[var(--color-accent)]" />
-          <span className="text-[8.5px] font-extrabold text-[var(--color-card-text)] mt-1 uppercase tracking-tighter">
+          <span className="text-caption font-extrabold text-[var(--color-card-text)] mt-1 uppercase tracking-tighter">
             Mês
           </span>
         </button>
@@ -292,7 +292,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               >
                 {/* Day name */}
                 <span
-                  className={`text-[9.5px] uppercase tracking-wider relative z-10 ${
+                  className={`text-caption uppercase tracking-wider relative z-10 ${
                     isSelected ? 'font-black' : 'font-semibold opacity-75'
                   }`}
                 >
@@ -390,7 +390,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                       )}
                       <span>{period}</span>
                     </div>
-                    <span className="text-[11px] font-semibold text-[var(--color-text-secondary)]">
+                    <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                       {periodActivities.length} {periodActivities.length === 1 ? 'registro' : 'registros'}
                     </span>
                   </div>
@@ -420,13 +420,13 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                                     {act.title}
                                   </h3>
                                   {act.isInProgress && (
-                                    <span className="text-[var(--color-warning)] text-[10px] font-bold flex items-center gap-1.5 animate-pulse">
+                                    <span className="text-[var(--color-warning)] text-xs font-bold flex items-center gap-1.5 animate-pulse">
                                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]"></span>
                                       Em andamento
                                     </span>
                                   )}
                                 </div>
-                                <div className="flex items-center space-x-2 text-[11px] opacity-85 font-medium mt-0.5">
+                                <div className="flex items-center space-x-2 text-xs opacity-85 font-medium mt-0.5">
                                   <span className="font-mono font-semibold">{act.timeStr}</span>
                                   {act.subtitle && (
                                     <>
@@ -495,7 +495,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
 
                           {/* Extra Details preview if present */}
                           {act.details && (
-                            <div className="mt-2 pt-2 border-t border-[var(--color-border)] flex flex-wrap gap-2 text-[11px]">
+                            <div className="mt-2 pt-2 border-t border-[var(--color-border)] flex flex-wrap gap-2 text-xs">
                               {act.details.feeling && (
                                 <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/60 border border-[var(--color-accent)]/40 text-[var(--color-accent)]">
                                   {act.details.feeling}
@@ -514,7 +514,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                               ) : null}
 
                               {act.details.breastfeeding?.offeredMl != null && (
-                                <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/15 border border-[var(--color-border)] text-[10.5px]">
+                                <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/15 border border-[var(--color-border)] text-xs">
                                   Ofertado: {act.details.breastfeeding.offeredMl}ml · Sobrou: {act.details.breastfeeding.leftoverMl ?? 0}ml
                                 </span>
                               )}
@@ -540,7 +540,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
       <section className="shrink-0 px-3 pt-1.5 pb-1 z-20 bg-[var(--color-dominant)]">
         {selectedFilter !== 'all' && (
           <div className="mb-1.5 flex items-center justify-between px-3 py-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] text-xs text-[var(--color-card-text)] shadow-md animate-in fade-in slide-in-from-bottom-2">
-            <span className="flex items-center gap-1.5 font-medium text-[11px]">
+            <span className="flex items-center gap-1.5 font-medium text-xs">
               <Search className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Filtrando:</span>
               <strong className="font-bold">{getFilterLabel()}</strong>
@@ -548,7 +548,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
             <button
               type="button"
               onClick={() => handleToggleFilter(selectedFilter)}
-              className="text-[10.5px] font-bold bg-[var(--color-dominant)]/20 hover:bg-[var(--color-dominant)]/30 px-2 py-0.5 rounded-lg transition cursor-pointer"
+              className="text-xs font-bold bg-[var(--color-dominant)]/20 hover:bg-[var(--color-dominant)]/30 px-2 py-0.5 rounded-lg transition cursor-pointer"
             >
               ✕ Limpar filtro
             </button>
@@ -571,10 +571,10 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
             >
               <Moon className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'sono' ? 'fill-amber-300 text-amber-300' : 'text-amber-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
+                <span className="text-caption font-bold opacity-75 uppercase tracking-tighter truncate">
                   Sono
                 </span>
-                <span className="text-[11px] font-extrabold truncate">
+                <span className="text-xs font-extrabold truncate">
                   {Math.floor(dailySummary.totalSleepMinutes / 60)}h{dailySummary.totalSleepMinutes % 60}m
                 </span>
               </div>
@@ -593,10 +593,10 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
             >
               <Baby className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'amamentacao' ? 'text-purple-300' : 'text-purple-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
+                <span className="text-caption font-bold opacity-75 uppercase tracking-tighter truncate">
                   Mamadas
                 </span>
-                <span className="text-[11px] font-extrabold truncate">
+                <span className="text-xs font-extrabold truncate">
                   {dailySummary.breastfeedingSessions}x
                 </span>
               </div>
@@ -615,10 +615,10 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
             >
               <Shirt className={`w-3.5 h-3.5 shrink-0 ${selectedFilter === 'fralda' ? 'text-teal-200' : 'text-teal-400'}`} />
               <div className="flex flex-col text-left min-w-0 leading-tight">
-                <span className="text-[9px] font-bold opacity-75 uppercase tracking-tighter truncate">
+                <span className="text-caption font-bold opacity-75 uppercase tracking-tighter truncate">
                   Fraldas
                 </span>
-                <span className="text-[11px] font-extrabold truncate">
+                <span className="text-xs font-extrabold truncate">
                   {dailySummary.diaperChanges}x
                 </span>
               </div>

@@ -206,11 +206,11 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                 <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                   Editar Atividade
                 </h2>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-accent)]">
+                <span className="text-caption font-extrabold uppercase tracking-wider text-[var(--color-accent)]">
                   · {activity.type}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Ajuste os dados e horários do registro
               </p>
             </div>
@@ -229,7 +229,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
         <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
           {/* Title */}
           <div>
-            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
+            <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Título da atividade
             </label>
             <input
@@ -243,7 +243,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {/* Subtitle */}
           <div>
-            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
+            <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Subtítulo / Descrição rápida
             </label>
             <input
@@ -258,7 +258,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           {/* Date & Time Grid */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+              <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
                 <Calendar className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Data</span>
               </label>
@@ -272,7 +272,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+              <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
                 <Clock className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Horário</span>
               </label>
@@ -289,7 +289,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           {/* Period & Assignee */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
+              <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
                 Período
               </label>
               <select
@@ -304,7 +304,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
+              <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
                 <User className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>Responsável</span>
               </label>
@@ -399,7 +399,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {/* Notes */}
           <div>
-            <label className="block text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
+            <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1">
               Observações / Notas
             </label>
             <textarea

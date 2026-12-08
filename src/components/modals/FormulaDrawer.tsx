@@ -122,7 +122,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
               <span>1. Quanto você ofertou?</span>
-              <span className="text-[10px] text-[var(--color-text-secondary)] font-normal">(ofertado)</span>
+              <span className="text-xs text-[var(--color-text-secondary)] font-normal">(ofertado)</span>
             </label>
             <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-[var(--color-accent-subtle)] px-2 py-0.5 rounded-lg border border-[var(--color-accent-subtle-border)]">
               {offeredMl} ml
@@ -144,7 +144,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                 {offeredMl}
               </span>
               <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
-              <span className="block text-[10px] text-[var(--color-card-text)]/70">volume preparado</span>
+              <span className="block text-xs text-[var(--color-card-text)]/70">volume preparado</span>
             </div>
 
             <button
@@ -172,7 +172,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                   }`}
                 >
                   <span className="text-xs font-extrabold">{vol}</span>
-                  <span className="text-[9px] opacity-75">ml</span>
+                  <span className="text-xs opacity-75">ml</span>
                 </button>
               );
             })}
@@ -184,7 +184,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-[var(--color-accent)] flex items-center gap-1.5">
               <span>2. Quanto sobrou na mamadeira?</span>
-              <span className="text-[10px] text-[var(--color-text-secondary)] font-normal">(sobra)</span>
+              <span className="text-xs text-[var(--color-text-secondary)] font-normal">(sobra)</span>
             </label>
             <span className="text-xs font-bold text-[var(--color-text-primary)] font-mono bg-[var(--color-accent)]/15 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
               {safeLeftover} ml
@@ -206,7 +206,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                 {safeLeftover}
               </span>
               <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
-              <span className="block text-[10px] text-[var(--color-card-text)]/70">
+              <span className="block text-xs text-[var(--color-card-text)]/70">
                 {safeLeftover === 0 ? 'Nada sobrou (tomou tudo!)' : 'restante descartado / guardado'}
               </span>
             </div>
@@ -250,7 +250,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                 <Milk className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] text-[var(--color-card-text)]/70 uppercase tracking-wider font-bold block">
+                <span className="text-caption text-[var(--color-card-text)]/70 uppercase tracking-wider font-bold block">
                   Total consumido pelo bebê
                 </span>
                 <span className="text-base font-extrabold text-[var(--color-card-text)]">
@@ -285,7 +285,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/70 pt-0.5">
+          <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/70 pt-0.5">
             <span>Ofertado: <b className="text-[var(--color-card-text)]">{offeredMl} ml</b></span>
             <span>Sobrou: <b className="text-[var(--color-card-text)]">{safeLeftover} ml</b></span>
             <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl} ml</b></span>

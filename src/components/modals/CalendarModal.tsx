@@ -157,7 +157,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                 Selecionar Data
               </h2>
-              <p className="text-[11px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Navegue pelos dias para ver o histórico
               </p>
             </div>
@@ -235,7 +235,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         {/* Day of Week Headers */}
         <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
           {WEEK_DAY_LABELS.map((w) => (
-            <span key={w} className="text-[10px] font-bold text-[var(--color-text-secondary)] py-1 uppercase">
+            <span key={w} className="text-caption font-bold text-[var(--color-text-secondary)] py-1 uppercase">
               {w}
             </span>
           ))}
@@ -282,7 +282,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         </div>
 
         {/* Legend */}
-        <div className="mt-4 pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-[11px] text-[var(--color-text-secondary)]">
+        <div className="mt-4 pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
           <div className="flex items-center space-x-1.5">
             <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]"></span>
             <span>Dias com registros</span>
@@ -308,7 +308,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                 <Smartphone className="w-4 h-4 text-[var(--color-success)] shrink-0" />
                 <span className="text-left">Sincronizar com Agenda do Celular</span>
               </div>
-              <span className="text-[10px] text-[var(--color-accent)] font-semibold">
+              <span className="text-xs text-[var(--color-accent)] font-semibold">
                 Google • Outlook • Android
               </span>
             </button>

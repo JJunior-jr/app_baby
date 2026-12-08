@@ -215,7 +215,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       {/* Time Cards: Início -> Fim */}
       <section className="flex items-center gap-3">
         <div className="flex-1 bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)]">
-          <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
+          <span className="text-xs font-semibold opacity-75 flex items-center gap-1.5 mb-1">
             <Clock className="w-3 h-3" />
             <span>Início</span>
           </span>
@@ -230,7 +230,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
         </div>
 
         <div className={`flex-1 bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)] ${isInProgress ? 'opacity-65' : ''}`}>
-          <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
+          <span className="text-xs font-semibold opacity-75 flex items-center gap-1.5 mb-1">
             <Clock className="w-3 h-3" />
             <span>Fim</span>
           </span>
@@ -290,7 +290,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
                 }`}
               >
                 <Icon className={`w-5 h-5 ${isSelected ? iconColor : 'opacity-70'}`} />
-                <span className={`text-[11px] font-semibold ${isSelected ? 'font-bold' : ''}`}>
+                <span className={`text-xs font-semibold ${isSelected ? 'font-bold' : ''}`}>
                   {label}
                 </span>
               </button>
@@ -325,12 +325,12 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
                   Ruído Branco & Playlist
                 </span>
                 {isPlayingWhiteNoise && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold uppercase shrink-0">
+                  <span className="text-caption px-1.5 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold uppercase shrink-0">
                     Tocando
                   </span>
                 )}
               </div>
-              <p className="text-[11px] opacity-75 truncate mt-0.5">
+              <p className="text-xs opacity-75 truncate mt-0.5">
                 {isPlayingWhiteNoise
                   ? `${currentTrack.name} · Toque para ajustar`
                   : 'Escolha entre 6 ruídos calmantes para o sono'}

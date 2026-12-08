@@ -295,7 +295,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
           <button
             type="button"
             onClick={() => setCenterDisplayMode('24h')}
-            className={`px-3 py-1 rounded-lg text-[10.5px] font-extrabold transition cursor-pointer ${
+            className={`px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${
               centerDisplayMode === '24h'
                 ? 'bg-[var(--color-accent)]/90 text-[var(--color-card-text)] shadow-xs'
                 : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
@@ -306,7 +306,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
           <button
             type="button"
             onClick={() => setCenterDisplayMode('mamadeira')}
-            className={`px-3 py-1 rounded-lg text-[10.5px] font-extrabold transition cursor-pointer ${
+            className={`px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${
               centerDisplayMode === 'mamadeira'
                 ? 'bg-[var(--color-accent)]/90 text-[var(--color-card-text)] shadow-xs'
                 : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
@@ -417,7 +417,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 onClick={() => setCenterDisplayMode('mamadeira')}
                 title="Toque para ver os mLs"
               >
-                <span className="text-[10px] text-[var(--color-accent)] font-bold uppercase tracking-wider mb-0.5">
+                <span className="text-caption text-[var(--color-accent)] font-bold uppercase tracking-wider mb-0.5">
                   no peito (24h)
                 </span>
                 <span
@@ -429,7 +429,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                 >
                   {hoursInt.toString().padStart(2, '0')}h {minsInt.toString().padStart(2, '0')}m
                 </span>
-                <span className="text-[9.5px] text-[var(--color-text-secondary)] font-medium mt-0.5">
+                <span className="text-xs text-[var(--color-text-secondary)] font-medium mt-0.5">
                   {progressPercent.toFixed(1)}% do dia
                 </span>
               </div>
@@ -458,7 +458,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                       e.stopPropagation();
                       handleAdjustBottle24hMl(-30);
                     }}
-                    className="w-3.5 h-3.5 rounded-full bg-[var(--color-secondary)]/90 hover:bg-[var(--color-secondary)] text-[var(--color-accent)] font-extrabold text-[9px] flex items-center justify-center border border-[var(--color-border)]/80 active:scale-90 cursor-pointer shrink-0 shadow-xs"
+                    className="w-3.5 h-3.5 rounded-full bg-[var(--color-secondary)]/90 hover:bg-[var(--color-secondary)] text-[var(--color-accent)] font-extrabold text-xs flex items-center justify-center border border-[var(--color-border)]/80 active:scale-90 cursor-pointer shrink-0 shadow-xs"
                     title="-30ml"
                   >
                     -
@@ -479,7 +479,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                       e.stopPropagation();
                       handleAdjustBottle24hMl(30);
                     }}
-                    className="w-3.5 h-3.5 rounded-full bg-[var(--color-secondary)]/90 hover:bg-[var(--color-secondary)] text-[var(--color-accent)] font-extrabold text-[9px] flex items-center justify-center border border-[var(--color-border)]/80 active:scale-90 cursor-pointer shrink-0 shadow-xs"
+                    className="w-3.5 h-3.5 rounded-full bg-[var(--color-secondary)]/90 hover:bg-[var(--color-secondary)] text-[var(--color-accent)] font-extrabold text-xs flex items-center justify-center border border-[var(--color-border)]/80 active:scale-90 cursor-pointer shrink-0 shadow-xs"
                     title="+30ml"
                   >
                     +
@@ -499,7 +499,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
           {activeSide ? (
             <div
               className={`flex items-center space-x-1.5 text-xs font-bold text-[var(--color-accent)] animate-pulse bg-[var(--color-accent)]/40 px-3 ${
-                isControlsExpanded ? 'py-0.5 text-[11px]' : 'py-1 text-xs'
+                isControlsExpanded ? 'py-0.5 text-xs' : 'py-1 text-xs'
               } rounded-full border border-[var(--color-accent)]/30`}
             >
               <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
@@ -508,7 +508,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
           ) : currentSessionSeconds > 0 ? (
             <span
               className={`font-semibold text-[var(--color-card-text)] bg-[var(--color-secondary)] px-3 ${
-                isControlsExpanded ? 'py-0.5 text-[11px]' : 'py-1 text-xs'
+                isControlsExpanded ? 'py-0.5 text-xs' : 'py-1 text-xs'
               } rounded-full border border-[var(--color-border)]`}
             >
               Mamada em pausa ({formatTime(currentSessionSeconds)})
@@ -516,7 +516,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
           ) : (
             <span
               className={`font-medium text-[var(--color-card-text)] bg-[var(--color-secondary)]/90 px-3 ${
-                isControlsExpanded ? 'py-0.5 text-[11px]' : 'py-1 text-xs'
+                isControlsExpanded ? 'py-0.5 text-xs' : 'py-1 text-xs'
               } rounded-full border border-[var(--color-border)]`}
             >
               Toque em um peito para mamar
@@ -525,7 +525,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
 
           {/* Side Breakdown tag */}
           <div
-            className={`flex items-center space-x-2 text-[11px] text-[var(--color-text-secondary)] font-medium ${
+            className={`flex items-center space-x-2 text-xs text-[var(--color-text-secondary)] font-medium ${
               isControlsExpanded ? 'mt-0.5' : 'mt-1.5'
             }`}
           >
@@ -570,7 +570,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                     ? `Mamando no ${activeSide === 'left' ? 'Esquerdo' : 'Direito'} (${formatTime(activeSide === 'left' ? leftSeconds : rightSeconds)})`
                     : 'Controles de Mamada'}
                 </span>
-                <span className="text-[10px] opacity-75 font-normal">
+                <span className="text-xs opacity-75 font-normal">
                   · Expandir
                 </span>
                 <ChevronUp className="w-3.5 h-3.5 text-[var(--color-accent)] group-hover:translate-y-[-1px] transition-transform" />
@@ -599,11 +599,11 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                   ) : (
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" />
                   )}
-                  <span className="text-[10px] font-bold text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] uppercase tracking-wider transition-colors">
+                  <span className="text-caption font-bold text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] uppercase tracking-wider transition-colors">
                     Controles de Mamada
                   </span>
                 </div>
-                <div className="flex items-center space-x-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
+                <div className="flex items-center space-x-1 px-1.5 py-0.5 rounded-md text-xs font-medium text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
                   <span>Retrair</span>
                   <ChevronDown className="w-3 h-3 text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] group-hover:translate-y-[1px] transition-all" />
                 </div>
@@ -646,7 +646,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
 
                   {/* Status */}
                   <span
-                    className={`text-[9.5px] font-medium transition-colors w-full text-center whitespace-nowrap leading-tight tracking-tight ${
+                    className={`text-xs font-medium transition-colors w-full text-center whitespace-nowrap leading-tight tracking-tight ${
                       activeSide === 'left'
                         ? 'text-[var(--color-accent)] font-bold'
                         : 'opacity-75'
@@ -691,7 +691,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
 
                   {/* Status */}
                   <span
-                    className={`text-[9.5px] font-medium transition-colors w-full text-center whitespace-nowrap leading-tight tracking-tight ${
+                    className={`text-xs font-medium transition-colors w-full text-center whitespace-nowrap leading-tight tracking-tight ${
                       activeSide === 'right'
                         ? 'text-[var(--color-accent)] font-bold'
                         : 'opacity-75'
@@ -781,7 +781,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                       <Milk className="w-4 h-4 text-teal-400" />
                       <div>
                         <h4 className="text-xs font-bold">Mamadeira / Fórmula</h4>
-                        <p className="text-[10px] opacity-80">Escolha o volume ou insira detalhes</p>
+                        <p className="text-xs opacity-80">Escolha o volume ou insira detalhes</p>
                       </div>
                     </div>
                   </div>
@@ -791,10 +791,10 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                     {/* Column 1: Ofertado */}
                     <div className="flex flex-col">
                       <div className="flex items-center justify-between mb-1 px-0.5">
-                        <span className="text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider">
+                        <span className="text-caption font-bold text-[var(--color-accent)] uppercase tracking-wider">
                           Ofertado:
                         </span>
-                        <span className="text-[11px] font-mono font-extrabold">
+                        <span className="text-xs font-mono font-extrabold">
                           {quickOffered}ml
                         </span>
                       </div>
@@ -823,10 +823,10 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                     {/* Column 2: Sobrou */}
                     <div className="flex flex-col">
                       <div className="flex items-center justify-between mb-1 px-0.5">
-                        <span className="text-[10px] font-bold text-[var(--color-warning)] uppercase tracking-wider">
+                        <span className="text-caption font-bold text-[var(--color-warning)] uppercase tracking-wider">
                           Sobrou:
                         </span>
-                        <span className="text-[11px] font-mono font-extrabold">
+                        <span className="text-xs font-mono font-extrabold">
                           {quickLeftover}ml
                         </span>
                       </div>
@@ -876,7 +876,7 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
                       setIsFormulaPopoverOpen(false);
                       onOpenFormulaDrawer();
                     }}
-                    className="w-full py-1.5 px-2 rounded-lg bg-[var(--color-dominant)]/15 hover:bg-[var(--color-dominant)]/25 text-[var(--color-card-text)] text-[11px] font-semibold flex items-center justify-center space-x-1.5 border border-[var(--color-border)] active:scale-95 transition cursor-pointer"
+                    className="w-full py-1.5 px-2 rounded-lg bg-[var(--color-dominant)]/15 hover:bg-[var(--color-dominant)]/25 text-[var(--color-card-text)] text-xs font-semibold flex items-center justify-center space-x-1.5 border border-[var(--color-border)] active:scale-95 transition cursor-pointer"
                   >
                     <Sliders className="w-3 h-3 text-[var(--color-accent)]" />
                     <span>Inserir informações detalhadas</span>

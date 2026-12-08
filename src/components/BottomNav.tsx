@@ -120,7 +120,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
             {/* Label */}
             <span
-              className={`relative z-10 text-[10.5px] tracking-tight leading-none transition-all duration-200 ${
+              className={`relative z-10 text-xs tracking-tight leading-none transition-all duration-200 ${
                 isActive
                   ? 'font-bold text-[var(--color-card-text)]'
                   : 'font-medium text-[var(--color-card-text)]/65 group-hover:text-[var(--color-card-text)]'

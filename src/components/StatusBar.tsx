@@ -43,15 +43,15 @@ export const StatusBar: React.FC<StatusBarProps> = ({
       {/* Left side: Time and app notification glyphs */}
       <div className="flex items-center space-x-2">
         <span className="font-bold text-[13.5px] text-[var(--color-card-text)] tracking-tight">{displayTime}</span>
-        <div className="flex items-center space-x-1.5 opacity-80 text-[10px]">
+        <div className="flex items-center space-x-1.5 opacity-80 text-xs">
           <Bell className="w-3 h-3 text-[var(--color-card-text)]/80" />
           <Mail className="w-3 h-3 text-[var(--color-card-text)]/80" />
-          <span className="font-bold text-[9px] px-0.5 border border-[var(--color-border)] rounded-sm leading-none">M</span>
+          <span className="font-bold text-xs px-0.5 border border-[var(--color-border)] rounded-sm leading-none">M</span>
         </div>
       </div>
 
       {/* Right side: Sync Status, VoLTE, Wi-Fi, Cellular, Battery */}
-      <div className="flex items-center space-x-2 text-[11px] opacity-90">
+      <div className="flex items-center space-x-2 text-xs opacity-90">
         {onOpenOfflineSync && (
           <button
             type="button"
@@ -65,11 +65,11 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             }
             className={`touch-target flex items-center space-x-1 px-1.5 py-0.5 rounded transition cursor-pointer active:scale-95 ${
               syncStatus.isSyncing
-                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-[9px] font-bold'
+                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-xs font-bold'
                 : !syncStatus.isOnline
-                ? 'bg-[var(--color-warning)]/20 text-[var(--color-warning)] border border-[var(--color-warning)]/30 text-[9px] font-bold'
+                ? 'bg-[var(--color-warning)]/20 text-[var(--color-warning)] border border-[var(--color-warning)]/30 text-xs font-bold'
                 : syncStatus.pendingCount > 0
-                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-[9px] font-bold'
+                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-xs font-bold'
                 : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]'
             }`}
           >
@@ -91,7 +91,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
                 <span className="leading-none">Auto-Sync ({syncStatus.pendingCount})</span>
               </>
             ) : (
-              <span className="flex items-center gap-1 text-[10px] text-[var(--color-accent)] font-bold px-1.5 py-0.5 rounded bg-[var(--color-accent)]/40 border border-[var(--color-accent)]/30">
+              <span className="flex items-center gap-1 text-xs text-[var(--color-accent)] font-bold px-1.5 py-0.5 rounded bg-[var(--color-accent)]/40 border border-[var(--color-accent)]/30">
                 <Zap className="w-2.5 h-2.5 fill-current" />
                 <span>Offline Plus</span>
               </span>
@@ -107,7 +107,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
           )
         )}
 
-        <span className="text-[9px] font-bold border border-[var(--color-border)]/80 px-1 py-0.2 rounded leading-none">
+        <span className="text-xs font-bold border border-[var(--color-border)]/80 px-1 py-0.2 rounded leading-none">
           VoLTE1
         </span>
         <div className="flex items-end space-x-[1.5px] h-3">

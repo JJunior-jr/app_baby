@@ -70,7 +70,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-warning)]">
             <Moon className="w-4 h-4" />
-            <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Sono</span>
+            <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Sono</span>
           </div>
           <p className="text-lg font-extrabold text-[var(--color-card-text)] tabular-nums">
             {sleepHours}h {String(sleepMins).padStart(2, '0')}m
@@ -80,7 +80,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
             <Baby className="w-4 h-4" />
-            <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Mamadas</span>
+            <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Mamadas</span>
           </div>
           <p className="text-lg font-extrabold text-[var(--color-card-text)] tabular-nums">
             {dailySummary.breastfeedingSessions}x
@@ -90,7 +90,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
             <Shirt className="w-4 h-4" />
-            <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Fraldas</span>
+            <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Fraldas</span>
           </div>
           <p className="text-lg font-extrabold text-[var(--color-card-text)] tabular-nums">
             {dailySummary.diaperChanges}x
@@ -183,7 +183,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[var(--color-card-text)] truncate">{act.title}</p>
-                    <p className="text-[11px] text-[var(--color-card-text)]/70 truncate">
+                    <p className="text-xs text-[var(--color-card-text)]/70 truncate">
                       {act.subtitle || act.period} · {act.dateStr}
                     </p>
                   </div>

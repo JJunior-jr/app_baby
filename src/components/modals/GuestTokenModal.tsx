@@ -110,7 +110,7 @@ export const GuestTokenModal: React.FC<GuestTokenModalProps> = ({
                     <p className="text-xs font-bold text-[var(--color-card-text)] truncate">
                       {tok.label} · <span className="font-mono text-[var(--color-accent)]">{tok.code}</span>
                     </p>
-                    <p className="text-[11px] text-[var(--color-card-text)]/70 truncate mt-0.5">
+                    <p className="text-xs text-[var(--color-card-text)]/70 truncate mt-0.5">
                       {getScopeSummary(tok)}
                     </p>
                   </div>

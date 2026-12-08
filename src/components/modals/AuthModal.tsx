@@ -93,7 +93,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
             <div>
               <h1 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">Autenticação JWT</h1>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">Segurança de tokens e dados do usuário</p>
+              <p className="text-xs text-[var(--color-text-secondary)]">Segurança de tokens e dados do usuário</p>
             </div>
           </div>
           <button
@@ -128,7 +128,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
                     </div>
                     <span className="text-xs text-[var(--color-card-text)]/70 block">{currentUser?.email || 'jacsonsajr.study@gmail.com'}</span>
-                    <span className="text-[11px] text-[var(--color-accent)] font-medium mt-0.5 block">
+                    <span className="text-xs text-[var(--color-accent)] font-medium mt-0.5 block">
                       Bebê: {currentUser?.babyName || 'John'} · Role: {currentUser?.role || 'admin_parent'}
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <span>{copied ? 'Copiado!' : 'Copiar'}</span>
                   </button>
                 </div>
-                <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-card-text)]/90 break-all select-all max-h-24 overflow-y-auto">
+                <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-card-text)]/90 break-all select-all max-h-24 overflow-y-auto">
                   {currentToken || 'Nenhum token ativo'}
                 </div>
               </section>
@@ -169,7 +169,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <section className="space-y-2">
                   <span className="text-xs font-bold text-[var(--color-text-secondary)]">Payload Decodificado (Claims):</span>
                   <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-success)]">
-                    <pre className="overflow-x-auto whitespace-pre-wrap text-[11px]">
+                    <pre className="overflow-x-auto whitespace-pre-wrap text-xs">
                       {JSON.stringify(parsedToken.payload, null, 2)}
                     </pre>
                   </div>
@@ -185,9 +185,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 }}
               >
                 <span className="font-bold text-[var(--color-card-text)] block">Proteção de Rotas com FastAPI:</span>
-                <p className="text-[11px] text-[var(--color-card-text)]/75">
+                <p className="text-xs text-[var(--color-card-text)]/75">
                   Todas as requisições de atividades e agendamentos incluem automaticamente o header{' '}
-                  <code className="bg-[var(--color-dominant)] px-1 py-0.5 rounded text-[var(--color-accent)] font-mono text-[10px]">
+                  <code className="bg-[var(--color-dominant)] px-1 py-0.5 rounded text-[var(--color-accent)] font-mono text-xs">
                     Authorization: Bearer &lt;token&gt;
                   </code>
                   , garantindo isolamento total por usuário e bebê.

@@ -74,7 +74,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <span className="block text-[11px] text-[var(--color-card-text)]/70 leading-tight">Quando aconteceu</span>
+            <span className="block text-xs text-[var(--color-card-text)]/70 leading-tight">Quando aconteceu</span>
             <span className="block text-sm font-semibold text-[var(--color-card-text)] mt-0.5">Hoje · Agora</span>
           </div>
         </div>

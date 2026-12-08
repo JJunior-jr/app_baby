@@ -105,11 +105,11 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Central de Opiniões & Sugestões</span>
-                <span className="text-[var(--color-success)] text-[10px] font-bold">
+                <span className="text-[var(--color-success)] text-xs font-bold">
                   ({analytics.total} avaliaç{analytics.total === 1 ? 'ão' : 'ões'})
                 </span>
               </h2>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Dados coletados com base nas interações de uso na plataforma
               </p>
             </div>
@@ -149,7 +149,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
             {/* Quick counters grid */}
             <div className="grid grid-cols-4 gap-2 pt-1">
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
-                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
+                <div className="text-xs text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <ThumbsUp className="w-3 h-3 text-[var(--color-success)]" />
                   <span>Elogios</span>
                 </div>
@@ -157,7 +157,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
               </div>
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
-                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
+                <div className="text-xs text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <Lightbulb className="w-3 h-3 text-[var(--color-warning)]" />
                   <span>Melhorias</span>
                 </div>
@@ -165,7 +165,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
               </div>
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
-                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
+                <div className="text-xs text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <Sparkles className="w-3 h-3 text-[var(--color-accent)]" />
                   <span>Ideias</span>
                 </div>
@@ -173,7 +173,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
               </div>
 
               <div className="p-2 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-center">
-                <div className="text-[10px] text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
+                <div className="text-xs text-[var(--color-text-secondary)] font-medium flex items-center justify-center gap-1">
                   <AlertCircle className="w-3 h-3 text-[var(--color-danger)]" />
                   <span>Bugs</span>
                 </div>
@@ -240,7 +240,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                         </div>
 
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider ${
+                          className={`text-caption font-bold uppercase tracking-wider ${
                             item.category === 'elogio'
                               ? 'text-[var(--color-success)]'
                               : item.category === 'melhoria'
@@ -253,7 +253,7 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                           · {item.category}
                         </span>
 
-                        <span className="text-[10px] text-[var(--color-card-text)]/70">
+                        <span className="text-xs text-[var(--color-card-text)]/70">
                           em <strong>{featureLabel}</strong>
                         </span>
                       </div>
@@ -268,11 +268,11 @@ export const FeedbackManagementModal: React.FC<FeedbackManagementModalProps> = (
                       </button>
                     </div>
 
-                    <p className="text-[11.5px] text-[var(--color-card-text)] leading-relaxed">
+                    <p className="text-xs text-[var(--color-card-text)] leading-relaxed">
                       "{item.comment}"
                     </p>
 
-                    <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/70 pt-1 border-t border-[var(--color-border)]">
+                    <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/70 pt-1 border-t border-[var(--color-border)]">
                       <span>Por {item.userName || 'Usuário'}</span>
                       <span className="flex items-center gap-1 font-mono">
                         <Clock className="w-3 h-3" />

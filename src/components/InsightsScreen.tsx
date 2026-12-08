@@ -52,7 +52,7 @@ export const InsightsScreen: React.FC = () => {
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Sono Diário</span>
           </div>
           <div className="text-2xl font-black text-[var(--color-card-text)] font-mono tracking-tight">14h 20m</div>
-          <span className="text-[10.5px] text-[var(--color-success)] font-semibold block">
+          <span className="text-xs text-[var(--color-success)] font-semibold block">
             +45m vs. semana anterior
           </span>
         </div>
@@ -64,7 +64,7 @@ export const InsightsScreen: React.FC = () => {
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Mamadas / dia</span>
           </div>
           <div className="text-2xl font-black text-[var(--color-card-text)] font-mono tracking-tight">6 a 7x</div>
-          <span className="text-[10.5px] text-[var(--color-accent)] font-semibold block">
+          <span className="text-xs text-[var(--color-accent)] font-semibold block">
             Média de 18min por mamada
           </span>
         </div>
@@ -92,7 +92,7 @@ export const InsightsScreen: React.FC = () => {
             const heightPercent = Math.round((bar.val / 16) * 100);
             return (
               <div key={bar.day} className="flex flex-col items-center space-y-2">
-                <span className="text-[10.5px] text-[var(--color-card-text)]/75 font-mono font-semibold">{bar.val}h</span>
+                <span className="text-xs text-[var(--color-card-text)]/75 font-mono font-semibold">{bar.val}h</span>
                 <div className="w-7 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-t-xl h-24 flex items-end overflow-hidden p-0.5">
                   <div
                     className={`w-full rounded-t-lg transition-all ${
@@ -103,7 +103,7 @@ export const InsightsScreen: React.FC = () => {
                     style={{ height: `${heightPercent}%` }}
                   />
                 </div>
-                <span className={`text-[11px] font-bold ${i === 5 ? 'text-[var(--color-accent)]' : 'text-[var(--color-card-text)]/75'}`}>
+                <span className={`text-xs font-bold ${i === 5 ? 'text-[var(--color-accent)]' : 'text-[var(--color-card-text)]/75'}`}>
                   {bar.day}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export const InsightsScreen: React.FC = () => {
             <span className="text-xs font-bold text-[var(--color-warning)]">Consistência da Rotina</span>
           </div>
           <div className="text-xl font-black text-[var(--color-card-text)] font-mono tracking-tight">88% de pontualidade</div>
-          <p className="text-[11px] text-[var(--color-card-text)]/75">
+          <p className="text-xs text-[var(--color-card-text)]/75">
             O ritmo do sono e alimentação está se consolidando!
           </p>
         </div>

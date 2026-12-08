@@ -34,7 +34,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
         <button
           type="button"
           onClick={() => onSelectMode('sono')}
-          className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
+          className={`px-2 py-0.5 rounded-lg text-xs flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'sono'
               ? 'font-bold shadow-xs'
               : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
@@ -58,7 +58,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
         <button
           type="button"
           onClick={() => onSelectMode('amamentacao')}
-          className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
+          className={`px-2 py-0.5 rounded-lg text-xs flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'amamentacao'
               ? 'font-bold shadow-xs'
               : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'
@@ -78,7 +78,7 @@ export const FloatingGaugeSelector: React.FC<FloatingGaugeSelectorProps> = ({
         <button
           type="button"
           onClick={() => onSelectMode('fralda')}
-          className={`px-2 py-0.5 rounded-lg text-[11px] flex items-center gap-1 transition-all cursor-pointer ${
+          className={`px-2 py-0.5 rounded-lg text-xs flex items-center gap-1 transition-all cursor-pointer ${
             currentMode === 'fralda'
               ? 'font-bold shadow-xs'
               : 'font-medium text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)]'

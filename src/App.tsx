@@ -162,7 +162,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={exitGuestMode}
-                className="px-2.5 py-1 rounded-lg bg-[var(--color-dominant)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[11px] font-semibold text-[var(--color-text-primary)] flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-2.5 py-1 rounded-lg bg-[var(--color-dominant)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-primary)] flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <LogOut className="w-3 h-3" />
                 <span>Sair</span>
