@@ -37,8 +37,8 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
               <div
                 className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.googleConnected
-                    ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
-                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'
+                    ? 'border-[var(--color-accent)] bg-[var(--color-secondary)] ring-1 ring-[var(--color-accent)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -92,7 +92,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
               <div
                 className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.microsoftConnected
-                    ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
+                    ? 'border-[var(--color-accent)] bg-[var(--color-secondary)] ring-1 ring-[var(--color-accent)]'
                     : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
                 }`}
               >
@@ -146,8 +146,8 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
               <div
                 className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.androidConnected
-                    ? 'border-[var(--color-success)]/60 bg-[var(--color-success)]/20'
-                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'
+                    ? 'border-[var(--color-success)] bg-[var(--color-secondary)] ring-1 ring-[var(--color-success)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">

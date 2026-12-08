@@ -113,8 +113,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           <Baby className="w-7 h-7" />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-[var(--color-card-text)] leading-tight">Amamentação</h3>
-          <p className="text-xs text-[var(--color-card-text)]/80 mt-0.5">Como foi a nutrição do John?</p>
+          <h3 className="text-xl font-bold tracking-tight text-[var(--color-text-primary)] leading-tight">Amamentação</h3>
+          <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">Como foi a nutrição do John?</p>
         </div>
       </section>
 
@@ -240,7 +240,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           </section>
 
           {/* Total Duration Card */}
-          <section className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] rounded-[var(--app-card-radius)] px-4 py-3 flex items-center justify-between">
+          <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] px-4 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
               <Clock className="w-4 h-4 text-[var(--color-accent)]" />
               <span className="text-sm font-semibold text-[var(--color-card-text)]/80">Tempo Total</span>
@@ -414,7 +414,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
 
       {/* Observations via AntD TextArea */}
       <section className="space-y-2.5 pt-1">
-        <h4 className="text-sm font-semibold text-[var(--color-card-text)]/80">Observações (opcional)</h4>
+        <h4 className="text-sm font-semibold text-[var(--color-text-secondary)]">Observações (opcional)</h4>
         <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-2">
           <TextArea
             value={notes}
