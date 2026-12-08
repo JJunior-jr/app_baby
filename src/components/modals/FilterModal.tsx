@@ -65,7 +65,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-all">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-dominant)]/75 backdrop-blur-xs transition-all">
       <div className="absolute inset-0" onClick={onClose} />
 
       <section

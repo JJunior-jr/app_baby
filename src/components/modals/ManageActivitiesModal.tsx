@@ -107,7 +107,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
     if (name.includes('Comeu') || icon === 'utensils') return <Utensils className="w-5 h-5 text-purple-300" />;
     if (name.includes('Fralda') || icon === 'shirt') return <Shirt className="w-5 h-5 text-teal-300" />;
     if (name.includes('Sono') || icon === 'moon') return <Moon className="w-5 h-5 text-indigo-300" />;
-    if (name.includes('Tommy') || icon === 'target') return <Target className="w-5 h-5 text-purple-300" />;
+    if (name.includes('Tommy') || icon === 'target') return <Target className="w-5 h-5 text-[var(--color-accent)]" />;
     return <Smile className="w-5 h-5 text-purple-300" />;
   };
 
@@ -217,7 +217,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   ).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -263,14 +263,14 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
               <BellRing className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
               <span className="truncate">{feedbackToast}</span>
             </div>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
           </div>
         )}
 
         {/* Guidance Banner */}
         <div className="px-5 pt-3 shrink-0">
           <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-2xl p-3 flex items-start space-x-2.5">
-            <div className="w-7 h-7 rounded-xl bg-black/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
+            <div className="w-7 h-7 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="text-[11px] opacity-90 leading-relaxed">
@@ -305,7 +305,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     onClick={() => setExpandedId(isExpanded ? null : act.id)}
                   >
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shrink-0 border ${
-                      isEnabled ? 'bg-black/25 border-[var(--color-accent)]' : 'bg-black/15 border-[var(--color-border)]'
+                      isEnabled ? 'bg-[var(--color-dominant)]/25 border-[var(--color-accent)]' : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)]'
                     }`}>
                       {renderIcon(act.name, act.icon)}
                     </div>
@@ -319,14 +319,14 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             PADRÃO
                           </span>
                         ) : (
-                          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-purple-900/30 text-purple-300 shrink-0">
+                          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
                             PERSONALIZADA
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 mt-0.5 text-xs min-w-0">
                         {isEnabled ? (
-                          <span className="text-emerald-400 font-bold flex items-center gap-1 truncate">
+                          <span className="text-[var(--color-success)] font-bold flex items-center gap-1 truncate">
                             <BellRing className="w-3 h-3 shrink-0" />
                             <span className="truncate">A cada {formatMinutesHuman(currentMinutes)}</span>
                           </span>
@@ -346,7 +346,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                         type="button"
                         onClick={() => onDeleteActivity(act.id)}
                         title="Excluir atividade"
-                        className="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 rounded-xl transition shrink-0 cursor-pointer"
+                        className="p-1.5 text-[var(--color-danger)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30 rounded-xl transition shrink-0 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4 stroke-[2]" />
                       </button>
@@ -360,11 +360,11 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       onClick={() => handleToggle(act)}
                       title={isEnabled ? 'Desativar lembretes' : 'Ativar lembretes'}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        isEnabled ? 'bg-[var(--color-accent)]' : 'bg-slate-600'
+                        isEnabled ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-secondary)]'
                       }`}
                     >
                       <span
-                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[var(--color-secondary)] shadow ring-0 transition duration-200 ease-in-out ${
                           isEnabled ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
@@ -407,7 +407,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             <span className="text-xs">{preset.label}</span>
                             {isRecommended && (
                               <span className={`text-[8.5px] font-extrabold tracking-tight ${
-                                isSelected ? 'opacity-90' : 'text-amber-400'
+                                isSelected ? 'opacity-90' : 'text-[var(--color-warning)]'
                               }`}>
                                 ★ Recomendado
                               </span>
@@ -487,10 +487,10 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     )}
 
                     {/* Pediatric Objective / Purpose Callout */}
-                    <div className="bg-black/15 border border-[var(--color-border)] rounded-xl p-2.5 flex items-start space-x-2">
-                      <HelpCircle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <div className="bg-[var(--color-dominant)]/15 border border-[var(--color-border)] rounded-xl p-2.5 flex items-start space-x-2">
+                      <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning)] shrink-0 mt-0.5" />
                       <div className="text-[10.5px] opacity-85 leading-snug">
-                        <span className="font-bold text-amber-300">Objetivo da notificação: </span>
+                        <span className="font-bold text-[var(--color-warning)]">Objetivo da notificação: </span>
                         {reminderConfig.objectiveExplanation ||
                           'Garante acompanhamento regular dos horários e mantém a rotina previsível para a criança.'}
                       </div>
@@ -501,7 +501,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTestAlert(act)}
-                        className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] hover:bg-black/25 border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
                       >
                         <Bell className="w-3.5 h-3.5" />
                         <span>Testar notificação de {act.name}</span>

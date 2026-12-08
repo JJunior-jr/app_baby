@@ -95,7 +95,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm transition-all p-0 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-sm transition-all p-0 sm:p-4">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -115,7 +115,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
             <div className="relative w-10 h-10 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-xl text-[var(--color-accent)]">
               <span>🌧️</span>
               {isPlaying && (
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--color-danger)] animate-ping" />
               )}
             </div>
             <div>
@@ -124,7 +124,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-1.5"
               >
                 <span>Playlist de Ruído Branco</span>
-                <Sparkles className="w-4 h-4 text-amber-400" />
+                <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
               </h2>
               <p className="text-[11px] text-[var(--color-text-secondary)] font-medium">
                 Escolha o som calmante ideal para o bebê dormir
@@ -153,8 +153,8 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                     {currentTrack.name}
                   </span>
                   {isPlaying && (
-                    <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-bold tracking-wider uppercase flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold tracking-wider uppercase flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse" />
                       Tocando
                     </span>
                   )}
@@ -181,8 +181,8 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 onClick={() => handleTogglePlay()}
                 className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center space-x-1.5 transition active:scale-95 cursor-pointer shadow-md ${
                   isPlaying
-                    ? 'bg-rose-500 text-white hover:bg-rose-600'
-                    : 'bg-teal-500 text-slate-950 hover:bg-teal-400 font-extrabold'
+                    ? 'bg-[var(--color-danger)] text-[var(--color-card-text)] hover:bg-[var(--color-danger)]'
+                    : 'bg-[var(--color-accent)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-accent)] font-extrabold'
                 }`}
               >
                 {isPlaying ? (
@@ -217,7 +217,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 <Smartphone className="w-3.5 h-3.5 shrink-0 text-[var(--color-accent)]" />
                 <span className="font-semibold">Segundo plano & Tela de bloqueio ativo</span>
               </div>
-              <span className="text-[10px] text-emerald-400 font-bold">
+              <span className="text-[10px] text-[var(--color-success)] font-bold">
                 ● Media Session
               </span>
             </div>
@@ -230,7 +230,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 title={volume === 0 ? 'Ativar som' : 'Silenciar'}
               >
                 {volume === 0 ? (
-                  <VolumeX className="w-4 h-4 text-rose-400" />
+                  <VolumeX className="w-4 h-4 text-[var(--color-danger)]" />
                 ) : volume < 0.5 ? (
                   <Volume1 className="w-4 h-4 text-[var(--color-card-text)]/80" />
                 ) : (
@@ -255,10 +255,10 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
             {/* Timer Pills */}
             <div className="flex items-center justify-between gap-1.5 pt-1">
               <div className="flex items-center space-x-1 text-[var(--color-card-text)]/75 text-[10.5px]">
-                <Clock className="w-3 h-3 text-amber-400" />
+                <Clock className="w-3 h-3 text-[var(--color-warning)]" />
                 <span>Timer:</span>
                 {remainingSeconds !== null && (
-                  <span className="text-amber-400 font-mono font-bold">
+                  <span className="text-[var(--color-warning)] font-mono font-bold">
                     ({formatRemainingTime(remainingSeconds)})
                   </span>
                 )}
@@ -273,7 +273,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                       onClick={() => handleSelectTimer(opt.minutes)}
                       className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer active:scale-95 ${
                         isSelected
-                          ? 'bg-amber-400 text-slate-950 font-extrabold shadow-xs'
+                          ? 'bg-[var(--color-warning)] text-[var(--color-card-text)]/80 font-extrabold shadow-xs'
                           : 'bg-[var(--color-dominant)]/60 hover:bg-[var(--color-dominant)] text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] border border-[var(--color-border)]'
                       }`}
                     >
@@ -305,7 +305,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 onClick={() => handleTogglePlay(track.id)}
                 className={`p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.98] ${
                   isSelected
-                    ? `${track.bgColor} ${track.accentBorder} shadow-md ring-1 ring-[var(--color-accent)]/40 text-white`
+                    ? `${track.bgColor} ${track.accentBorder} shadow-md ring-1 ring-[var(--color-accent)]/40 text-[var(--color-card-text)]`
                     : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-card-text)]'
                 }`}
               >
@@ -314,7 +314,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                   <div
                     className={`w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 border transition-all ${
                       isSelected
-                        ? 'bg-white/15 border-white/30 shadow-md scale-105'
+                        ? 'bg-[var(--color-secondary)]/15 border-[var(--color-border)]/30 shadow-md scale-105'
                         : 'bg-[var(--color-dominant)]/50 border-[var(--color-border)]'
                     }`}
                   >
@@ -326,7 +326,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                     <div className="flex items-center gap-2">
                       <h3
                         className={`text-xs font-bold leading-tight truncate ${
-                          isSelected ? 'text-white' : 'text-[var(--color-card-text)]'
+                          isSelected ? 'text-[var(--color-card-text)]' : 'text-[var(--color-card-text)]'
                         }`}
                       >
                         {track.name}
@@ -334,7 +334,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                       <span
                         className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
                           isSelected
-                            ? 'bg-white/15 text-white'
+                            ? 'bg-[var(--color-secondary)]/15 text-[var(--color-card-text)]'
                             : 'bg-[var(--color-dominant)]/50 text-[var(--color-card-text)]/70'
                         }`}
                       >
@@ -343,7 +343,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                     </div>
                     <p
                       className={`text-[10.5px] mt-0.5 leading-snug line-clamp-1 ${
-                        isSelected ? 'text-white/75' : 'text-[var(--color-card-text)]/70'
+                        isSelected ? 'text-[var(--color-card-text)]/75' : 'text-[var(--color-card-text)]/70'
                       }`}
                     >
                       {track.description}
@@ -354,13 +354,13 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 {/* Right Action / Visualizer */}
                 <div className="flex items-center space-x-2 shrink-0">
                   {isCurrentPlaying ? (
-                    <div className="flex items-end space-x-0.5 h-4 px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40">
-                      <span className="w-1 h-3 bg-emerald-400 rounded-full animate-pulse" />
-                      <span className="w-1 h-4 bg-emerald-400 rounded-full animate-pulse [animation-delay:150ms]" />
-                      <span className="w-1 h-2 bg-emerald-400 rounded-full animate-pulse [animation-delay:300ms]" />
+                    <div className="flex items-end space-x-0.5 h-4 px-2 py-0.5 rounded-lg bg-[var(--color-success)]/20 border border-[var(--color-success)]/40">
+                      <span className="w-1 h-3 bg-[var(--color-success)] rounded-full animate-pulse" />
+                      <span className="w-1 h-4 bg-[var(--color-success)] rounded-full animate-pulse [animation-delay:150ms]" />
+                      <span className="w-1 h-2 bg-[var(--color-success)] rounded-full animate-pulse [animation-delay:300ms]" />
                     </div>
                   ) : isSelected ? (
-                    <div className="w-7 h-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                    <div className="w-7 h-7 rounded-full bg-[var(--color-secondary)]/10 border border-[var(--color-border)]/20 flex items-center justify-center text-[var(--color-card-text)]">
                       <Play className="w-3 h-3 fill-current translate-x-0.5" />
                     </div>
                   ) : (

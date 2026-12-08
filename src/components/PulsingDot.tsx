@@ -10,24 +10,24 @@ interface PulsingDotProps {
 
 const COLOR_MAP: Record<DotColor, { ping: string; core: string }> = {
   teal: {
-    ping: 'bg-teal-300',
-    core: 'bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.95)]',
+    ping: 'bg-[var(--color-accent)]',
+    core: 'bg-[var(--color-accent)] shadow-[0_0_8px_rgba(45,212,191,0.95)]',
   },
   emerald: {
-    ping: 'bg-emerald-300',
-    core: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]',
+    ping: 'bg-[var(--color-success)]',
+    core: 'bg-[var(--color-success)] shadow-[0_0_8px_rgba(52,211,153,0.95)]',
   },
   rose: {
-    ping: 'bg-rose-300',
-    core: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.95)]',
+    ping: 'bg-[var(--color-danger)]',
+    core: 'bg-[var(--color-danger)] shadow-[0_0_8px_rgba(251,113,133,0.95)]',
   },
   pink: {
-    ping: 'bg-pink-300',
-    core: 'bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.95)]',
+    ping: 'bg-[var(--color-accent)]',
+    core: 'bg-[var(--color-accent)] shadow-[0_0_8px_rgba(244,114,182,0.95)]',
   },
   purple: {
-    ping: 'bg-purple-300',
-    core: 'bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.95)]',
+    ping: 'bg-[var(--color-accent)]',
+    core: 'bg-[var(--color-accent)] shadow-[0_0_8px_rgba(192,132,252,0.95)]',
   },
 };
 

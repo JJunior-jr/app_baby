@@ -54,7 +54,7 @@ export const GuestTokenModal: React.FC<GuestTokenModalProps> = ({
       onClose={onClose}
       title="Acessar com Token"
       subtitle="Digite o código enviado pela mãe ou pelo pai"
-      headerIcon={<KeyRound className="w-5 h-5 text-blue-400" />}
+      headerIcon={<KeyRound className="w-5 h-5 text-[var(--color-accent)]" />}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
@@ -73,8 +73,8 @@ export const GuestTokenModal: React.FC<GuestTokenModalProps> = ({
             className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl px-4 py-3.5 text-base font-mono font-bold tracking-widest text-[var(--color-card-text)] uppercase placeholder:text-[var(--color-card-text)]/50 placeholder:tracking-normal placeholder:font-sans focus:outline-none focus:border-[var(--color-accent)]"
           />
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-400">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 p-3 rounded-xl bg-[var(--color-danger)]/15 border border-[var(--color-danger)]/40 text-xs text-[var(--color-danger)]">
+              <AlertCircle className="w-4 h-4 text-[var(--color-danger)] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}

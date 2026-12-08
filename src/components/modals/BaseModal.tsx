@@ -43,7 +43,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/75 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto"
     >
       {/* Click outside backdrop */}
       <div
@@ -94,7 +94,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
         {/* Modal Actions Footer */}
         {footer && (
           <footer
-            className="p-5 pt-2 pb-5 border-t border-white/10 shrink-0 transition-colors"
+            className="p-5 pt-2 pb-5 border-t border-[var(--color-border)]/10 shrink-0 transition-colors"
             style={{
               backgroundColor: 'var(--color-dominant)',
               borderColor: 'var(--color-border)',

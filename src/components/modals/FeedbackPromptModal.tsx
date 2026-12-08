@@ -84,7 +84,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       <div className="absolute inset-0" onClick={handleSnooze} />
 
       <section
@@ -137,7 +137,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
         {/* Content */}
         {isSuccess ? (
           <div className="p-8 text-center flex flex-col items-center justify-center space-y-3">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center animate-bounce">
+            <div className="w-14 h-14 rounded-full bg-[var(--color-success)]/20 text-[var(--color-success)] border border-[var(--color-success)]/30 flex items-center justify-center animate-bounce">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-base font-extrabold text-[var(--color-text-primary)]">Obrigado pelo seu feedback!</h3>
@@ -155,7 +155,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                 style={{ borderColor: 'var(--color-border)' }}
               >
                 <div className="flex items-center space-x-1.5 text-[var(--color-card-text)] font-bold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
                   <span>{triggerContext.headline}</span>
                 </div>
                 <p className="text-[11px] text-[var(--color-card-text)]/75 leading-snug">
@@ -185,7 +185,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                       <Star
                         className={`w-7 h-7 transition-colors ${
                           isFilled
-                            ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]'
+                            ? 'text-[var(--color-warning)] fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]'
                             : 'text-[var(--color-text-secondary)]/40'
                         }`}
                       />
@@ -207,10 +207,10 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
               <label className="text-xs font-bold text-[var(--color-text-primary)] block">Tipo de Opinião</label>
               <div className="grid grid-cols-4 gap-1.5">
                 {[
-                  { id: 'elogio', label: 'Elogio', icon: ThumbsUp, color: 'text-emerald-400' },
-                  { id: 'melhoria', label: 'Melhoria', icon: Lightbulb, color: 'text-amber-400' },
-                  { id: 'sugestao', label: 'Sugestão', icon: Sparkles, color: 'text-purple-400' },
-                  { id: 'bug', label: 'Problema', icon: AlertCircle, color: 'text-rose-400' },
+                  { id: 'elogio', label: 'Elogio', icon: ThumbsUp, color: 'text-[var(--color-success)]' },
+                  { id: 'melhoria', label: 'Melhoria', icon: Lightbulb, color: 'text-[var(--color-warning)]' },
+                  { id: 'sugestao', label: 'Sugestão', icon: Sparkles, color: 'text-[var(--color-accent)]' },
+                  { id: 'bug', label: 'Problema', icon: AlertCircle, color: 'text-[var(--color-danger)]' },
                 ].map((item) => {
                   const isSelected = category === item.id;
                   const Icon = item.icon;

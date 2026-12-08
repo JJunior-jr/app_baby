@@ -66,7 +66,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
     >
       {/* Activity Heading */}
       <section className="flex items-center gap-3.5 pt-1">
-        <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+        <div className="w-12 h-12 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success)]">
           <Sparkles className="w-6 h-6" />
         </div>
         <div>
@@ -78,7 +78,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       {/* Timestamp Card */}
       <section className="bg-[var(--color-secondary)] rounded-xl p-4 flex items-center justify-between border border-[var(--color-border)]">
         <div className="flex items-center gap-3.5">
-          <div className="text-emerald-400">
+          <div className="text-[var(--color-success)]">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
@@ -133,7 +133,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
                 style={{ backgroundColor: col.id }}
               >
                 {stoolColor === col.id && (
-                  <Check className="w-5 h-5 text-white stroke-[2.5]" />
+                  <Check className="w-5 h-5 text-[var(--color-card-text)] stroke-[2.5]" />
                 )}
               </button>
             ))}

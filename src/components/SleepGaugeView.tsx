@@ -230,7 +230,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             exit={{ opacity: 0, y: -8 }}
             className="absolute top-14 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md border border-[var(--color-border)] text-xs text-[var(--color-card-text)] font-semibold shadow-xl flex items-center gap-2 max-w-[92%]"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
             <span>{soundFeedback}</span>
           </motion.div>
         )}
@@ -375,7 +375,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
           onClick={onOpenSleepModal}
           className="mt-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer"
         >
-          <Info className="w-3.5 h-3.5 text-pink-300" />
+          <Info className="w-3.5 h-3.5 text-[var(--color-accent)]" />
           <span>
             {isSleeping
               ? isDaytime ? 'Detalhes da Soneca' : 'Detalhes do Sono'
@@ -403,10 +403,10 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             }
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isSleeping
-                ? 'bg-teal-600 hover:bg-teal-500 border-teal-400 text-white'
+                ? 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
                 : isDaytime
-                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-amber-300'
-                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-indigo-300'
+                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-warning)]'
+                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
             }`}
           >
             {/* Sun or Moon icon */}
@@ -431,8 +431,8 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             }
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isNursingActive
-                ? 'bg-pink-700/80 hover:bg-pink-600 border-pink-400 text-white'
-                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-pink-300'
+                ? 'bg-[var(--color-accent)]/80 hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
             }`}
           >
             <Baby className={`w-5 h-5 ${isNursingActive ? 'text-white' : 'text-pink-300'}`} />
@@ -444,7 +444,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onOpenFormulaDrawer}
             title="Registrar Mamadeira"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-cyan-300 transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Milk className="w-5 h-5 text-cyan-300" />
           </button>
@@ -454,7 +454,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onSwitchToDiaperGauge || onOpenDiaperModal}
             title="Ir para Medidor de Fralda"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-teal-300 transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Droplets className="w-5 h-5 text-teal-300" />
           </button>
@@ -470,8 +470,8 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             }
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isPlayingSound
-                ? 'bg-rose-700 text-white border-rose-500'
-                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-pink-300'
+                ? 'bg-[var(--color-danger)] text-[var(--color-card-text)] border-[var(--color-danger)]'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
             }`}
           >
             <CloudRain className="w-5 h-5 stroke-[2]" />

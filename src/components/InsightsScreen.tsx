@@ -47,24 +47,24 @@ export const InsightsScreen: React.FC = () => {
       <div className="grid grid-cols-2 gap-3">
         {/* Sleep stats */}
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <div className="flex items-center space-x-2 text-amber-400">
+          <div className="flex items-center space-x-2 text-[var(--color-warning)]">
             <Moon className="w-4 h-4 fill-current text-amber-400" />
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Sono Diário</span>
           </div>
           <div className="text-2xl font-black text-[var(--color-card-text)] font-mono tracking-tight">14h 20m</div>
-          <span className="text-[10.5px] text-emerald-400 font-semibold block">
+          <span className="text-[10.5px] text-[var(--color-success)] font-semibold block">
             +45m vs. semana anterior
           </span>
         </div>
 
         {/* Feeding stats */}
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <div className="flex items-center space-x-2 text-pink-400">
+          <div className="flex items-center space-x-2 text-[var(--color-accent)]">
             <Baby className="w-4 h-4 text-purple-400" />
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Mamadas / dia</span>
           </div>
           <div className="text-2xl font-black text-[var(--color-card-text)] font-mono tracking-tight">6 a 7x</div>
-          <span className="text-[10.5px] text-purple-400 font-semibold block">
+          <span className="text-[10.5px] text-[var(--color-accent)] font-semibold block">
             Média de 18min por mamada
           </span>
         </div>
@@ -74,7 +74,7 @@ export const InsightsScreen: React.FC = () => {
       <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-3 shadow-sm">
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <TrendingUp className="w-4 h-4 text-[var(--color-success)]" />
             <span>Horas de Sono por Dia</span>
           </span>
           <span className="text-xs text-[var(--color-card-text)]/70 font-medium">Meta: 14h</span>
@@ -98,7 +98,7 @@ export const InsightsScreen: React.FC = () => {
                     className={`w-full rounded-t-lg transition-all ${
                       i === 5
                         ? 'bg-[var(--color-accent)]'
-                        : 'bg-purple-500'
+                        : 'bg-[var(--color-accent)]'
                     }`}
                     style={{ height: `${heightPercent}%` }}
                   />
@@ -115,16 +115,16 @@ export const InsightsScreen: React.FC = () => {
       {/* Routine Score Card */}
       <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 flex items-center justify-between shadow-sm">
         <div className="space-y-1">
-          <div className="flex items-center space-x-1.5 text-amber-400">
-            <Award className="w-4 h-4 text-amber-400" />
-            <span className="text-xs font-bold text-amber-400">Consistência da Rotina</span>
+          <div className="flex items-center space-x-1.5 text-[var(--color-warning)]">
+            <Award className="w-4 h-4 text-[var(--color-warning)]" />
+            <span className="text-xs font-bold text-[var(--color-warning)]">Consistência da Rotina</span>
           </div>
           <div className="text-xl font-black text-[var(--color-card-text)] font-mono tracking-tight">88% de pontualidade</div>
           <p className="text-[11px] text-[var(--color-card-text)]/75">
             O ritmo do sono e alimentação está se consolidando!
           </p>
         </div>
-        <div className="w-12 h-12 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-amber-400 shrink-0">
+        <div className="w-12 h-12 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-warning)] shrink-0">
           <Sparkles className="w-6 h-6" />
         </div>
       </section>

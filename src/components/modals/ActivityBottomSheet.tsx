@@ -16,7 +16,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs transition-all">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-dominant)]/75 backdrop-blur-xs transition-all">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -56,9 +56,9 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('sono');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-amber-400/35 hover:border-amber-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-warning)]/35 hover:border-[var(--color-warning)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-amber-400 group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-warning)] group-hover:scale-105 transition-transform">
               <Moon className="w-8 h-8 fill-current drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
@@ -72,9 +72,9 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('amamentacao');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-purple-400/35 hover:border-purple-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-purple-400 group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
               <Baby className="w-8 h-8 drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
@@ -88,9 +88,9 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('fralda');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-teal-400/35 hover:border-teal-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-teal-400 group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
               <svg className="w-8 h-8 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
                 <circle cx="9" cy="6" r="2.2"></circle>
                 <path d="M6 11h6v4H6z"></path>
@@ -111,9 +111,9 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('comeu');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-rose-400/35 hover:border-rose-400/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-danger)]/35 hover:border-[var(--color-danger)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-rose-400 group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-danger)] group-hover:scale-105 transition-transform">
               <Utensils className="w-8 h-8 drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">

@@ -39,14 +39,14 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   const displayTime = overrideTimeStr || liveTime;
 
   return (
-    <header className="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-gray-200 select-none tracking-tight z-30">
+    <header className="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-[var(--color-card-text)]/80 select-none tracking-tight z-30">
       {/* Left side: Time and app notification glyphs */}
       <div className="flex items-center space-x-2">
-        <span className="font-bold text-[13.5px] text-white tracking-tight">{displayTime}</span>
+        <span className="font-bold text-[13.5px] text-[var(--color-card-text)] tracking-tight">{displayTime}</span>
         <div className="flex items-center space-x-1.5 opacity-80 text-[10px]">
-          <Bell className="w-3 h-3 text-gray-300" />
-          <Mail className="w-3 h-3 text-gray-300" />
-          <span className="font-bold text-[9px] px-0.5 border border-gray-400 rounded-sm leading-none">M</span>
+          <Bell className="w-3 h-3 text-[var(--color-card-text)]/80" />
+          <Mail className="w-3 h-3 text-[var(--color-card-text)]/80" />
+          <span className="font-bold text-[9px] px-0.5 border border-[var(--color-border)] rounded-sm leading-none">M</span>
         </div>
       </div>
 
@@ -65,33 +65,33 @@ export const StatusBar: React.FC<StatusBarProps> = ({
             }
             className={`flex items-center space-x-1 px-1.5 py-0.5 rounded transition cursor-pointer active:scale-95 ${
               syncStatus.isSyncing
-                ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[9px] font-bold'
+                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-[9px] font-bold'
                 : !syncStatus.isOnline
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[9px] font-bold'
+                ? 'bg-[var(--color-warning)]/20 text-[var(--color-warning)] border border-[var(--color-warning)]/30 text-[9px] font-bold'
                 : syncStatus.pendingCount > 0
-                ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[9px] font-bold'
-                : 'text-gray-400 hover:text-white'
+                ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-[9px] font-bold'
+                : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]'
             }`}
           >
             {syncStatus.isSyncing ? (
               <>
-                <RefreshCw className="w-2.5 h-2.5 animate-spin text-blue-300" />
+                <RefreshCw className="w-2.5 h-2.5 animate-spin text-[var(--color-accent)]" />
                 <span className="leading-none">Auto-Sync</span>
               </>
             ) : !syncStatus.isOnline ? (
               <>
-                <WifiOff className="w-2.5 h-2.5 text-amber-300" />
+                <WifiOff className="w-2.5 h-2.5 text-[var(--color-warning)]" />
                 <span className="leading-none">
                   Offline Plus{syncStatus.pendingCount > 0 ? ` (${syncStatus.pendingCount})` : ''}
                 </span>
               </>
             ) : syncStatus.pendingCount > 0 ? (
               <>
-                <RefreshCw className="w-2.5 h-2.5 text-purple-300 animate-spin" />
+                <RefreshCw className="w-2.5 h-2.5 text-[var(--color-accent)] animate-spin" />
                 <span className="leading-none">Auto-Sync ({syncStatus.pendingCount})</span>
               </>
             ) : (
-              <span className="flex items-center gap-1 text-[10px] text-purple-300 font-bold px-1.5 py-0.5 rounded bg-purple-950/40 border border-purple-500/30">
+              <span className="flex items-center gap-1 text-[10px] text-[var(--color-accent)] font-bold px-1.5 py-0.5 rounded bg-[var(--color-accent)]/40 border border-[var(--color-accent)]/30">
                 <Zap className="w-2.5 h-2.5 fill-current" />
                 <span>Offline Plus</span>
               </span>
@@ -101,29 +101,29 @@ export const StatusBar: React.FC<StatusBarProps> = ({
 
         {!onOpenOfflineSync && (
           syncStatus.isOnline ? (
-            <Wifi className="w-3.5 h-3.5 text-gray-300" />
+            <Wifi className="w-3.5 h-3.5 text-[var(--color-card-text)]/80" />
           ) : (
-            <WifiOff className="w-3.5 h-3.5 text-amber-400" />
+            <WifiOff className="w-3.5 h-3.5 text-[var(--color-warning)]" />
           )
         )}
 
-        <span className="text-[9px] font-bold border border-gray-400/80 px-1 py-0.2 rounded leading-none">
+        <span className="text-[9px] font-bold border border-[var(--color-border)]/80 px-1 py-0.2 rounded leading-none">
           VoLTE1
         </span>
         <div className="flex items-end space-x-[1.5px] h-3">
-          <span className="w-[2px] h-1 bg-white rounded-xs"></span>
-          <span className="w-[2px] h-1.5 bg-white rounded-xs"></span>
-          <span className="w-[2px] h-2 bg-white rounded-xs"></span>
-          <span className="w-[2px] h-2.5 bg-white rounded-xs"></span>
+          <span className="w-[2px] h-1 bg-[var(--color-secondary)] rounded-xs"></span>
+          <span className="w-[2px] h-1.5 bg-[var(--color-secondary)] rounded-xs"></span>
+          <span className="w-[2px] h-2 bg-[var(--color-secondary)] rounded-xs"></span>
+          <span className="w-[2px] h-2.5 bg-[var(--color-secondary)] rounded-xs"></span>
         </div>
         <div className="flex items-center space-x-1">
           <span className="text-[12px] font-medium">{batteryLevel}%</span>
-          <div className="w-5 h-2.5 border border-gray-300 rounded-[2px] p-[1px] flex items-center relative">
+          <div className="w-5 h-2.5 border border-[var(--color-border)] rounded-[2px] p-[1px] flex items-center relative">
             <div
-              className="bg-gray-200 h-full rounded-[1px]"
+              className="bg-[var(--color-secondary)] h-full rounded-[1px]"
               style={{ width: `${batteryLevel}%` }}
             ></div>
-            <div className="absolute -right-1 top-0.5 w-[2px] h-1.5 bg-gray-300 rounded-r-xs"></div>
+            <div className="absolute -right-1 top-0.5 w-[2px] h-1.5 bg-[var(--color-secondary)] rounded-r-xs"></div>
           </div>
         </div>
       </div>

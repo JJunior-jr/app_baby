@@ -108,12 +108,12 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
     >
       {/* Activity Heading */}
       <section className="flex items-center space-x-3.5 pt-1">
-        <div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-purple-400">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--color-secondary)]/80 border border-[var(--color-border)]/60 flex items-center justify-center text-[var(--color-accent)]">
           <Baby className="w-7 h-7" />
         </div>
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-white leading-tight">Amamentação</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Como foi a nutrição do John?</p>
+          <h3 className="text-xl font-bold tracking-tight text-[var(--color-card-text)] leading-tight">Amamentação</h3>
+          <p className="text-xs text-[var(--color-card-text)]/80 mt-0.5">Como foi a nutrição do John?</p>
         </div>
       </section>
 
@@ -144,8 +144,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         <>
           <section className="pt-1 space-y-3">
             <div className="flex justify-between items-center px-4">
-              <span className="text-xs font-bold text-purple-300 tracking-wide">Lado Esquerdo</span>
-              <span className="text-xs font-bold text-purple-300 tracking-wide">Lado Direito</span>
+              <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">Lado Esquerdo</span>
+              <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">Lado Direito</span>
             </div>
 
             <div className="flex justify-between items-center px-2">
@@ -155,8 +155,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 onClick={() => setActiveSide(activeSide === 'left' ? null : 'left')}
                 className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer ${
                   activeSide === 'left'
-                    ? 'bg-purple-600 text-white ring-4 ring-purple-300 shadow-xl scale-105 animate-pulse'
-                    : 'bg-slate-800 border-2 border-slate-700 text-gray-200 hover:border-purple-500'
+                    ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] ring-4 ring-purple-300 shadow-xl scale-105 animate-pulse'
+                    : 'bg-[var(--color-secondary)] border-2 border-[var(--color-border)] text-[var(--color-card-text)]/80 hover:border-[var(--color-accent)]'
                 }`}
               >
                 <span className="text-3xl font-black font-mono tracking-tight">{leftMinutes}</span>
@@ -174,7 +174,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   setRightMinutes(temp);
                 }}
                 title="Alternar minutos de lado"
-                className="text-slate-400 hover:text-purple-300 transition p-2 cursor-pointer"
+                className="text-[var(--color-card-text)]/80 hover:text-[var(--color-accent)] transition p-2 cursor-pointer"
               >
                 <ArrowLeftRight className="w-5 h-5 stroke-[2.2]" />
               </button>
@@ -185,8 +185,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 onClick={() => setActiveSide(activeSide === 'right' ? null : 'right')}
                 className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer ${
                   activeSide === 'right'
-                    ? 'bg-purple-600 text-white ring-4 ring-purple-300 shadow-xl scale-105 animate-pulse'
-                    : 'bg-slate-800 border-2 border-slate-700 text-gray-200 hover:border-purple-500'
+                    ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] ring-4 ring-purple-300 shadow-xl scale-105 animate-pulse'
+                    : 'bg-[var(--color-secondary)] border-2 border-[var(--color-border)] text-[var(--color-card-text)]/80 hover:border-[var(--color-accent)]'
                 }`}
               >
                 <span className="text-3xl font-black font-mono tracking-tight">{rightMinutes}</span>
@@ -202,14 +202,14 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 <Button
                   size="small"
                   onClick={() => setLeftMinutes((prev) => Math.max(0, prev - 1))}
-                  className="rounded-xl bg-slate-800 border-slate-700 text-purple-300 hover:bg-purple-600 cursor-pointer"
+                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
                 >
                   -
                 </Button>
                 <Button
                   size="small"
                   onClick={() => setLeftMinutes((prev) => prev + 1)}
-                  className="rounded-xl bg-slate-800 border-slate-700 text-purple-300 hover:bg-purple-600 cursor-pointer"
+                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
                 >
                   +
                 </Button>
@@ -219,14 +219,14 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 <Button
                   size="small"
                   onClick={() => setRightMinutes((prev) => Math.max(0, prev - 1))}
-                  className="rounded-xl bg-slate-800 border-slate-700 text-purple-300 hover:bg-purple-600 cursor-pointer"
+                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
                 >
                   -
                 </Button>
                 <Button
                   size="small"
                   onClick={() => setRightMinutes((prev) => prev + 1)}
-                  className="rounded-xl bg-slate-800 border-slate-700 text-purple-300 hover:bg-purple-600 cursor-pointer"
+                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
                 >
                   +
                 </Button>
@@ -235,12 +235,12 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           </section>
 
           {/* Total Duration Card */}
-          <section className="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 flex items-center justify-between">
+          <section className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] rounded-2xl px-4 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
-              <Clock className="w-4 h-4 text-purple-400" />
-              <span className="text-sm font-semibold text-gray-200">Tempo Total</span>
+              <Clock className="w-4 h-4 text-[var(--color-accent)]" />
+              <span className="text-sm font-semibold text-[var(--color-card-text)]/80">Tempo Total</span>
             </div>
-            <span className="text-base font-black text-white tracking-tight">{leftMinutes + rightMinutes} min</span>
+            <span className="text-base font-black text-[var(--color-card-text)] tracking-tight">{leftMinutes + rightMinutes} min</span>
           </section>
         </>
       ) : (
@@ -266,32 +266,32 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           />
 
           {/* SECTION 1: Quanto você ofertou */}
-          <div className="bg-slate-900/90 rounded-2xl border border-slate-700/80 p-3 space-y-2">
+          <div className="bg-[var(--color-secondary)]/90 rounded-2xl border border-[var(--color-border)]/80 p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-purple-200">
+              <label className="text-xs font-bold text-[var(--color-accent)]">
                 1. Quanto você ofertou?
               </label>
-              <span className="text-xs font-bold text-white font-mono bg-purple-900/50 px-2 py-0.5 rounded-lg border border-purple-500/30">
+              <span className="text-xs font-bold text-[var(--color-card-text)] font-mono bg-[var(--color-accent)]/50 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
                 {offeredMl} ml
               </span>
             </div>
 
-            <div className="flex items-center justify-between bg-slate-800/80 rounded-xl p-2.5">
+            <div className="flex items-center justify-between bg-[var(--color-secondary)]/80 rounded-xl p-2.5">
               <Button
                 size="small"
                 onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
-                className="bg-slate-700 text-purple-300 border-none cursor-pointer"
+                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
               </Button>
               <div className="text-center">
-                <span className="text-2xl font-black text-white font-mono">{offeredMl}</span>
-                <span className="text-xs font-bold text-purple-300 ml-1">ml</span>
+                <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{offeredMl}</span>
+                <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
               </div>
               <Button
                 size="small"
                 onClick={() => setOfferedMl((prev) => prev + 10)}
-                className="bg-slate-700 text-purple-300 border-none cursor-pointer"
+                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
               </Button>
@@ -305,8 +305,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   onClick={() => setOfferedMl(vol)}
                   className={`py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                     offeredMl === vol
-                      ? 'bg-purple-600 text-white'
-                      : 'bg-slate-800 text-gray-300 hover:bg-slate-700'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-card-text)]'
+                      : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary)]'
                   }`}
                 >
                   {vol}ml
@@ -316,35 +316,35 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           </div>
 
           {/* SECTION 2: Quanto sobrou na mamadeira */}
-          <div className="bg-slate-900/90 rounded-2xl border border-teal-500/30 p-3 space-y-2">
+          <div className="bg-[var(--color-secondary)]/90 rounded-2xl border border-[var(--color-accent)]/30 p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-teal-200">
+              <label className="text-xs font-bold text-[var(--color-accent)]">
                 2. Quanto sobrou na mamadeira?
               </label>
-              <span className="text-xs font-bold text-white font-mono bg-teal-900/50 px-2 py-0.5 rounded-lg border border-teal-500/30">
+              <span className="text-xs font-bold text-[var(--color-card-text)] font-mono bg-[var(--color-accent)]/50 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
                 {safeLeftover} ml
               </span>
             </div>
 
-            <div className="flex items-center justify-between bg-slate-800/80 rounded-xl p-2.5">
+            <div className="flex items-center justify-between bg-[var(--color-secondary)]/80 rounded-xl p-2.5">
               <Button
                 size="small"
                 onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-                className="bg-slate-700 text-teal-300 border-none cursor-pointer"
+                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
               >
                 <Minus className="w-4 h-4" />
               </Button>
               <div className="text-center">
-                <span className="text-2xl font-black text-white font-mono">{safeLeftover}</span>
-                <span className="text-xs font-bold text-teal-300 ml-1">ml</span>
-                <span className="block text-[9.5px] text-gray-400">
+                <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{safeLeftover}</span>
+                <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
+                <span className="block text-[9.5px] text-[var(--color-card-text)]/80">
                   {safeLeftover === 0 ? 'Tomou tudo!' : 'sobra'}
                 </span>
               </div>
               <Button
                 size="small"
                 onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-                className="bg-slate-700 text-teal-300 border-none cursor-pointer"
+                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
               </Button>
@@ -358,8 +358,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   onClick={() => setLeftoverMl(vol)}
                   className={`py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                     safeLeftover === vol
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-slate-800 text-gray-300 hover:bg-slate-700'
+                      ? 'bg-[var(--color-accent)] text-[var(--color-card-text)]'
+                      : 'bg-[var(--color-secondary)] text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary)]'
                   }`}
                 >
                   {vol === 0 ? '0 (Tudo)' : `${vol}ml`}
@@ -369,32 +369,32 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           </div>
 
           {/* Real-time Calculation Summary */}
-          <div className="bg-purple-950/40 border border-purple-500/40 rounded-2xl p-3 space-y-2">
+          <div className="bg-[var(--color-accent)]/40 border border-[var(--color-accent)]/40 rounded-2xl p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
                 <span>🍼 Ingerido pelo bebê:</span>
-                <span className="text-purple-300 font-extrabold text-sm font-mono">{consumedMl} ml</span>
-                <span className="text-purple-200 text-xs">({consumedPercentage}%)</span>
+                <span className="text-[var(--color-accent)] font-extrabold text-sm font-mono">{consumedMl} ml</span>
+                <span className="text-[var(--color-accent)] text-xs">({consumedPercentage}%)</span>
               </span>
               {safeLeftover === 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold flex items-center gap-1">
+                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] text-[10px] font-bold flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   100%
                 </span>
               )}
             </div>
 
-            <div className="w-full bg-black/40 h-2 rounded-full overflow-hidden border border-white/10">
+            <div className="w-full bg-[var(--color-dominant)]/40 h-2 rounded-full overflow-hidden border border-[var(--color-border)]/10">
               <div
-                className="h-full bg-purple-500 transition-all duration-300"
+                className="h-full bg-[var(--color-accent)] transition-all duration-300"
                 style={{ width: `${Math.min(100, consumedPercentage)}%` }}
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-gray-400">
-              <span>Ofertado: <b className="text-gray-200">{offeredMl}ml</b></span>
-              <span>Sobrou: <b className="text-gray-200">{safeLeftover}ml</b></span>
-              <span>Bebido: <b className="text-emerald-300">{consumedMl}ml</b></span>
+            <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/80">
+              <span>Ofertado: <b className="text-[var(--color-card-text)]/80">{offeredMl}ml</b></span>
+              <span>Sobrou: <b className="text-[var(--color-card-text)]/80">{safeLeftover}ml</b></span>
+              <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl}ml</b></span>
             </div>
           </div>
         </section>
@@ -402,8 +402,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
 
       {/* Observations via AntD TextArea */}
       <section className="space-y-2.5 pt-1">
-        <h4 className="text-sm font-semibold text-gray-200">Observações (opcional)</h4>
-        <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-2">
+        <h4 className="text-sm font-semibold text-[var(--color-card-text)]/80">Observações (opcional)</h4>
+        <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] rounded-2xl p-2">
           <TextArea
             value={notes}
             onChange={(val) => setNotes(val)}

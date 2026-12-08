@@ -22,28 +22,28 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
           title: 'Aparência · Cores 60/30/10',
           subtitle: 'Paletas de cores e distribuição harmônica',
           icon: Palette,
-          color: 'text-purple-300',
+          color: 'text-[var(--color-accent)]',
         };
       case 'typography':
         return {
           title: 'Aparência · Tipografia',
           subtitle: 'Escolha a família de fontes do aplicativo',
           icon: Type,
-          color: 'text-blue-300',
+          color: 'text-[var(--color-accent)]',
         };
       case 'shapes':
         return {
           title: 'Aparência · Formas & Brilho',
           subtitle: 'Ajuste o arredondamento dos cantos e brilho',
           icon: Box,
-          color: 'text-amber-300',
+          color: 'text-[var(--color-warning)]',
         };
       default:
         return {
           title: 'Aparência',
           subtitle: 'Personalize a estética do aplicativo',
           icon: Palette,
-          color: 'text-purple-300',
+          color: 'text-[var(--color-accent)]',
         };
     }
   };
@@ -52,7 +52,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
   const Icon = header.icon;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[var(--color-dominant)]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-[480px] bg-[var(--color-dominant)] rounded-t-[32px] sm:rounded-3xl pt-3 pb-6 px-5 z-10 shadow-2xl border-t sm:border border-[var(--color-border)] max-h-[90vh] flex flex-col no-scrollbar animate-in slide-in-from-bottom-6 duration-200 text-[var(--color-text-primary)]">
         {/* Mobile handle indicator */}
         <div className="w-12 h-1.5 bg-[var(--color-border)] rounded-full mx-auto mb-3 shrink-0 sm:hidden" />

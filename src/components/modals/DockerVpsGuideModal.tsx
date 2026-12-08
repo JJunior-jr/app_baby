@@ -83,7 +83,7 @@ def health_check():
 `;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -179,30 +179,30 @@ def health_check():
                 }}
               >
                 <span className="font-bold text-[var(--color-card-text)] flex items-center space-x-2">
-                  <Server className="w-4 h-4 text-emerald-400" />
+                  <Server className="w-4 h-4 text-[var(--color-success)]" />
                   <span>Como rodar na sua VPS (Ubuntu / Debian):</span>
                 </span>
                 <ol className="list-decimal list-inside space-y-1 text-[var(--color-card-text)]/80 text-[11.5px] leading-relaxed">
                   <li>Instale o Docker e Docker Compose na VPS:</li>
-                  <div className="bg-[var(--color-dominant)] p-2.5 rounded-xl font-mono text-[10.5px] text-emerald-400 select-all my-1.5 flex justify-between items-center border border-[var(--color-border)]">
+                  <div className="bg-[var(--color-dominant)] p-2.5 rounded-xl font-mono text-[10.5px] text-[var(--color-success)] select-all my-1.5 flex justify-between items-center border border-[var(--color-border)]">
                     <code>sudo apt update &amp;&amp; sudo apt install docker-compose-plugin -y</code>
                     <button
                       type="button"
                       onClick={() => handleCopy('sudo apt update && sudo apt install docker-compose-plugin -y', 'apt')}
                       className="ml-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
                     >
-                      {copiedKey === 'apt' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === 'apt' ? <Check className="w-3.5 h-3.5 text-[var(--color-success)]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                   <li>Copie os arquivos do projeto e inicie em background:</li>
-                  <div className="bg-[var(--color-dominant)] p-2.5 rounded-xl font-mono text-[10.5px] text-emerald-400 select-all my-1.5 flex justify-between items-center border border-[var(--color-border)]">
+                  <div className="bg-[var(--color-dominant)] p-2.5 rounded-xl font-mono text-[10.5px] text-[var(--color-success)] select-all my-1.5 flex justify-between items-center border border-[var(--color-border)]">
                     <code>docker compose up -d --build</code>
                     <button
                       type="button"
                       onClick={() => handleCopy('docker compose up -d --build', 'up')}
                       className="ml-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
                     >
-                      {copiedKey === 'up' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedKey === 'up' ? <Check className="w-3.5 h-3.5 text-[var(--color-success)]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </ol>
@@ -212,13 +212,13 @@ def health_check():
               <section className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--color-text-primary)] flex items-center space-x-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                    <Terminal className="w-3.5 h-3.5 text-[var(--color-success)]" />
                     <span>docker-compose.yml</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopy(dockerComposeCode, 'compose')}
-                    className="text-emerald-400 text-[11px] flex items-center space-x-1 hover:underline cursor-pointer"
+                    className="text-[var(--color-success)] text-[11px] flex items-center space-x-1 hover:underline cursor-pointer"
                   >
                     {copiedKey === 'compose' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedKey === 'compose' ? 'Copiado' : 'Copiar'}</span>
@@ -242,7 +242,7 @@ def health_check():
               >
                 <span className="font-bold text-[var(--color-card-text)] block">Arquivos Python inclusos no projeto:</span>
                 <p className="text-[var(--color-card-text)]/80 text-[11.5px] leading-relaxed">
-                  Criamos a pasta <code className="bg-[var(--color-dominant)] px-1.5 py-0.5 rounded text-purple-400 font-mono">/backend</code> com:
+                  Criamos a pasta <code className="bg-[var(--color-dominant)] px-1.5 py-0.5 rounded text-[var(--color-accent)] font-mono">/backend</code> com:
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-[var(--color-card-text)]/80 text-[11px]">
                   <li><code>main.py</code>: Entrypoint FastAPI com CORS e routers</li>
@@ -260,7 +260,7 @@ def health_check():
                   <button
                     type="button"
                     onClick={() => handleCopy(fastapiMainCode, 'fastapi')}
-                    className="text-emerald-400 text-[11px] flex items-center space-x-1 hover:underline cursor-pointer"
+                    className="text-[var(--color-success)] text-[11px] flex items-center space-x-1 hover:underline cursor-pointer"
                   >
                     {copiedKey === 'fastapi' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     <span>Copiar</span>
@@ -287,7 +287,7 @@ def health_check():
                   }}
                 >
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success)] font-mono font-bold text-[10px]">
                       POST
                     </span>
                     <code className="text-[var(--color-card-text)] font-mono">/api/auth/token</code>
@@ -304,7 +304,7 @@ def health_check():
                   }}
                 >
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-accent)]/20 text-[var(--color-accent)] font-mono font-bold text-[10px]">
                       GET
                     </span>
                     <code className="text-[var(--color-card-text)] font-mono">/api/activities?date=2026-08-19</code>
@@ -321,7 +321,7 @@ def health_check():
                   }}
                 >
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success)] font-mono font-bold text-[10px]">
                       POST
                     </span>
                     <code className="text-[var(--color-card-text)] font-mono">/api/activities</code>
@@ -338,7 +338,7 @@ def health_check():
                   }}
                 >
                   <div className="flex items-center space-x-2">
-                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-mono font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-danger)]/20 text-[var(--color-danger)] font-mono font-bold text-[10px]">
                       DELETE
                     </span>
                     <code className="text-[var(--color-card-text)] font-mono">/api/activities/&#123;id&#125;</code>

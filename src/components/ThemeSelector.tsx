@@ -147,9 +147,9 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     <div className="space-y-4">
       {/* Toast */}
       {toastMessage && (
-        <div className="p-2.5 rounded-xl bg-purple-600 text-white text-xs font-semibold shadow-md border border-purple-400/40 flex items-center justify-between animate-in fade-in slide-in-from-top-1">
+        <div className="p-2.5 rounded-xl bg-[var(--color-accent)] text-[var(--color-card-text)] text-xs font-semibold shadow-md border border-[var(--color-accent)]/40 flex items-center justify-between animate-in fade-in slide-in-from-top-1">
           <span className="flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-emerald-300" />
+            <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
             {toastMessage}
           </span>
         </div>
@@ -174,31 +174,31 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
       {activeTab === 'colors' && (
         <div className="space-y-4 animate-in fade-in duration-150">
           {/* Explanatory Rule Banner 60/30/10 */}
-          <div className="p-3 rounded-2xl bg-[#151728] border border-purple-500/20 text-xs text-gray-300 space-y-2">
-            <div className="flex items-center justify-between text-purple-300 font-bold">
+          <div className="p-3 rounded-2xl bg-[#151728] border border-[var(--color-accent)]/20 text-xs text-[var(--color-card-text)]/80 space-y-2">
+            <div className="flex items-center justify-between text-[var(--color-accent)] font-bold">
               <div className="flex items-center space-x-2">
                 <Palette className="w-4 h-4" />
                 <span>Harmonia 60 / 30 / 10 & Escolha Livre</span>
               </div>
-              <span className="text-[10px] text-gray-400 font-normal">
+              <span className="text-[10px] text-[var(--color-card-text)]/80 font-normal">
                 {palettes.length} grupos
               </span>
             </div>
-            <p className="text-[11px] text-gray-400 leading-relaxed">
+            <p className="text-[11px] text-[var(--color-card-text)]/80 leading-relaxed">
               Você pode ativar qualquer grupo e <strong>escolher qual cor do grupo fica no 60% (Fundo), 30% (Cards) e 10% (CTA)</strong>:
             </p>
             <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-              <div className="p-2 rounded-xl bg-[#0c0d16] border border-white/10 gooey-card-hover cursor-default">
-                <span className="block text-[11px] font-black text-white">60%</span>
-                <span className="block text-[9.5px] text-gray-400 font-medium">Fundo Dominante</span>
+              <div className="p-2 rounded-xl bg-[#0c0d16] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
+                <span className="block text-[11px] font-black text-[var(--color-card-text)]">60%</span>
+                <span className="block text-[9.5px] text-[var(--color-card-text)]/80 font-medium">Fundo Dominante</span>
               </div>
-              <div className="p-2 rounded-xl bg-[#1c1f38] border border-white/10 gooey-card-hover cursor-default">
-                <span className="block text-[11px] font-black text-purple-200">30%</span>
-                <span className="block text-[9.5px] text-gray-400 font-medium">Cards & Estrutura</span>
+              <div className="p-2 rounded-xl bg-[#1c1f38] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
+                <span className="block text-[11px] font-black text-[var(--color-accent)]">30%</span>
+                <span className="block text-[9.5px] text-[var(--color-card-text)]/80 font-medium">Cards & Estrutura</span>
               </div>
-              <div className="p-2 rounded-xl bg-purple-600/30 border border-purple-500/50 gooey-card-hover cursor-default">
-                <span className="block text-[11px] font-black text-purple-300">10%</span>
-                <span className="block text-[9.5px] text-purple-200 font-medium">Botões / CTA</span>
+              <div className="p-2 rounded-xl bg-[var(--color-accent)]/30 border border-[var(--color-accent)]/50 gooey-card-hover cursor-default">
+                <span className="block text-[11px] font-black text-[var(--color-accent)]">10%</span>
+                <span className="block text-[9.5px] text-[var(--color-accent)] font-medium">Botões / CTA</span>
               </div>
             </div>
           </div>
@@ -207,8 +207,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs px-1">
               <div className="flex items-center space-x-2">
-                <span className="font-bold text-gray-200">Grupos de Cores</span>
-                <span className="text-[10px] text-gray-400 font-normal">({palettes.length})</span>
+                <span className="font-bold text-[var(--color-card-text)]/80">Grupos de Cores</span>
+                <span className="text-[10px] text-[var(--color-card-text)]/80 font-normal">({palettes.length})</span>
               </div>
               <button
                 type="button"
@@ -216,9 +216,9 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                   const anyExpanded = palettes.some((p) => isCardExpanded(p.id));
                   handleToggleAll(!anyExpanded);
                 }}
-                className="text-[10.5px] font-medium text-gray-300 hover:text-white flex items-center gap-1 cursor-pointer transition px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 gooey-btn"
+                className="text-[10.5px] font-medium text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] flex items-center gap-1 cursor-pointer transition px-2.5 py-1 rounded-lg bg-[var(--color-secondary)]/5 hover:bg-[var(--color-secondary)]/10 gooey-btn"
               >
-                <Layers className="w-3 h-3 text-purple-400" />
+                <Layers className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>{palettes.some((p) => isCardExpanded(p.id)) ? 'Recolher todos' : 'Expandir todos'}</span>
               </button>
             </div>
@@ -234,16 +234,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     key={p.id}
                     className={`w-full p-3 rounded-2xl border transition-all text-left relative overflow-hidden gooey-card-hover ${
                       isSelected
-                        ? 'border-gray-700 bg-[#161a30]'
-                        : 'border-gray-800/80 bg-[#0f1120] hover:border-gray-700'
+                        ? 'border-[var(--color-border)] bg-[#161a30]'
+                        : 'border-[var(--color-border)]/80 bg-[#0f1120] hover:border-[var(--color-border)]'
                     }`}
                   >
                     {/* Header row: Name, status, activate button, and retract/expand toggle */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center space-x-2 min-w-0">
-                        <span className="text-xs font-bold text-white truncate">{p.name}</span>
+                        <span className="text-xs font-bold text-[var(--color-card-text)] truncate">{p.name}</span>
                         {isSelected && (
-                          <Check className="w-3.5 h-3.5 text-purple-400 shrink-0" title="Ativa" />
+                          <Check className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" title="Ativa" />
                         )}
                       </div>
 
@@ -255,7 +255,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                               e.stopPropagation();
                               handleSelectPalette(p);
                             }}
-                            className="px-2 py-1 rounded-lg bg-[#222744] hover:bg-[#2d345b] text-[10px] font-bold text-white transition cursor-pointer gooey-btn"
+                            className="px-2 py-1 rounded-lg bg-[#222744] hover:bg-[#2d345b] text-[10px] font-bold text-[var(--color-card-text)] transition cursor-pointer gooey-btn"
                           >
                             Ativar
                           </button>
@@ -265,12 +265,12 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleCardExpanded(p.id)}
-                          className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition cursor-pointer gooey-btn"
+                          className="p-1 rounded-lg text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary)]/10 transition cursor-pointer gooey-btn"
                           title={isExpanded ? 'Retrair' : 'Expandir'}
                         >
                           <ChevronDown
                             className={`w-4 h-4 transition-transform duration-200 ${
-                              isExpanded ? 'rotate-180 text-gray-200' : 'text-gray-400'
+                              isExpanded ? 'rotate-180 text-[var(--color-card-text)]/80' : 'text-[var(--color-card-text)]/80'
                             }`}
                           />
                         </button>
@@ -280,7 +280,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 {/* Compact Mini Preview Bar (Clicking expands/retracts) */}
                 <div
                   onClick={() => toggleCardExpanded(p.id)}
-                  className="w-full h-2.5 rounded-full overflow-hidden flex border border-white/10 mt-2 cursor-pointer transition hover:opacity-90"
+                  className="w-full h-2.5 rounded-full overflow-hidden flex border border-[var(--color-border)]/10 mt-2 cursor-pointer transition hover:opacity-90"
                   title="Clique para expandir/retrair opções deste grupo"
                 >
                   <div
@@ -299,26 +299,26 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
 
                 {/* EXPANDED CONTENT: 60/30/10 Proportional Visual Bar, Swatches, Role Selection & Preview */}
                 {isExpanded && (
-                  <div className="mt-3 pt-2.5 border-t border-white/10 space-y-3 animate-in fade-in duration-150">
+                  <div className="mt-3 pt-2.5 border-t border-[var(--color-border)]/10 space-y-3 animate-in fade-in duration-150">
                     {/* 60 / 30 / 10 Proportional Visual Bar with percentages and codes */}
-                    <div className="w-full h-4 rounded-lg overflow-hidden flex border border-white/10 shadow-inner">
+                    <div className="w-full h-4 rounded-lg overflow-hidden flex border border-[var(--color-border)]/10 shadow-inner">
                       <div
                         style={{ width: '60%', backgroundColor: p.dominant }}
-                        className="flex items-center justify-center text-[8.5px] font-bold text-white/90 drop-shadow-xs truncate px-1"
+                        className="flex items-center justify-center text-[8.5px] font-bold text-[var(--color-card-text)]/90 drop-shadow-xs truncate px-1"
                         title={`60% Fundo: ${p.dominant}`}
                       >
                         60% Fundo
                       </div>
                       <div
                         style={{ width: '30%', backgroundColor: p.secondary }}
-                        className="flex items-center justify-center text-[8.5px] font-bold text-white/90 drop-shadow-xs truncate px-1"
+                        className="flex items-center justify-center text-[8.5px] font-bold text-[var(--color-card-text)]/90 drop-shadow-xs truncate px-1"
                         title={`30% Cards: ${p.secondary}`}
                       >
                         30% Cards
                       </div>
                       <div
                         style={{ width: '10%', backgroundColor: p.accent }}
-                        className="flex items-center justify-center text-[8.5px] font-bold text-white drop-shadow-xs"
+                        className="flex items-center justify-center text-[8.5px] font-bold text-[var(--color-card-text)] drop-shadow-xs"
                         title={`10% CTA: ${p.accent}`}
                       >
                         10%
@@ -331,17 +331,17 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                         {p.colors.map((c, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center space-x-1 px-1.5 py-0.5 rounded-lg bg-black/40 border border-white/5"
+                            className="flex items-center space-x-1 px-1.5 py-0.5 rounded-lg bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5"
                             title={`${c.name} (${c.hex})`}
                           >
                             <span
-                              className="w-3.5 h-3.5 rounded-full border border-white/20 shrink-0"
+                              className="w-3.5 h-3.5 rounded-full border border-[var(--color-border)]/20 shrink-0"
                               style={{ backgroundColor: c.hex }}
                             />
-                            <span className="text-[8.5px] text-gray-300 font-medium truncate max-w-[70px]">
+                            <span className="text-[8.5px] text-[var(--color-card-text)]/80 font-medium truncate max-w-[70px]">
                               {c.name}
                             </span>
-                            <span className="text-[8px] text-gray-400 font-mono">
+                            <span className="text-[8px] text-[var(--color-card-text)]/80 font-mono">
                               {c.hex}
                             </span>
                           </div>
@@ -350,15 +350,15 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     )}
 
                     {/* ESCOLHA QUAL COR SERÁ 60%, 30% E 10% DESTE GRUPO */}
-                    <div className="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/10 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10.5px] font-bold text-gray-200">
+                        <span className="text-[10.5px] font-bold text-[var(--color-card-text)]/80">
                           Funções das cores neste grupo:
                         </span>
                         <button
                           type="button"
                           onClick={(e) => handleResetGroup(p.id, e)}
-                          className="text-[9.5px] text-gray-400 hover:text-white flex items-center gap-1 cursor-pointer transition"
+                          className="text-[9.5px] text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] flex items-center gap-1 cursor-pointer transition"
                           title="Voltar às cores originais do grupo"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
@@ -369,14 +369,14 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                       {/* SLOT 1: 60% Fundo Dominante */}
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-[10px]">
-                          <span className="font-bold text-white flex items-center gap-1">
+                          <span className="font-bold text-[var(--color-card-text)] flex items-center gap-1">
                             <span
-                              className="w-2.5 h-2.5 rounded-full border border-white/30"
+                              className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/30"
                               style={{ backgroundColor: p.dominant }}
                             />
                             60% Fundo:
                           </span>
-                          <span className="font-mono text-purple-300 font-semibold text-[9px]">{p.dominant}</span>
+                          <span className="font-mono text-[var(--color-accent)] font-semibold text-[9px]">{p.dominant}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -388,16 +388,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                 onClick={() => handleAssignRole(p, 'dominant', c.hex)}
                                 className={`flex items-center space-x-1 px-1.5 py-0.5 rounded-lg border text-[9px] cursor-pointer transition ${
                                   isRoleActive
-                                    ? 'border-purple-400 bg-purple-950/60 text-white font-bold ring-1 ring-purple-400'
-                                    : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
+                                    ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/60 text-[var(--color-card-text)] font-bold ring-1 ring-purple-400'
+                                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5 text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary)]/10'
                                 }`}
                               >
                                 <span
-                                  className="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"
+                                  className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/20 shrink-0"
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-emerald-400" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
                               </button>
                             );
                           })}
@@ -405,16 +405,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                       </div>
 
                       {/* SLOT 2: 30% Cards / Estrutura */}
-                      <div className="space-y-1 pt-1 border-t border-white/5">
+                      <div className="space-y-1 pt-1 border-t border-[var(--color-border)]/5">
                         <div className="flex items-center justify-between text-[10px]">
-                          <span className="font-bold text-white flex items-center gap-1">
+                          <span className="font-bold text-[var(--color-card-text)] flex items-center gap-1">
                             <span
-                              className="w-2.5 h-2.5 rounded-full border border-white/30"
+                              className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/30"
                               style={{ backgroundColor: p.secondary }}
                             />
                             30% Cards & Estrutura:
                           </span>
-                          <span className="font-mono text-purple-300 font-semibold text-[9px]">{p.secondary}</span>
+                          <span className="font-mono text-[var(--color-accent)] font-semibold text-[9px]">{p.secondary}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -426,16 +426,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                 onClick={() => handleAssignRole(p, 'secondary', c.hex)}
                                 className={`flex items-center space-x-1 px-1.5 py-0.5 rounded-lg border text-[9px] cursor-pointer transition ${
                                   isRoleActive
-                                    ? 'border-purple-400 bg-purple-950/60 text-white font-bold ring-1 ring-purple-400'
-                                    : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
+                                    ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/60 text-[var(--color-card-text)] font-bold ring-1 ring-purple-400'
+                                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5 text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary)]/10'
                                 }`}
                               >
                                 <span
-                                  className="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"
+                                  className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/20 shrink-0"
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-emerald-400" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
                               </button>
                             );
                           })}
@@ -443,16 +443,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                       </div>
 
                       {/* SLOT 3: 10% CTA / Botão de Ação */}
-                      <div className="space-y-1 pt-1 border-t border-white/5">
+                      <div className="space-y-1 pt-1 border-t border-[var(--color-border)]/5">
                         <div className="flex items-center justify-between text-[10px]">
-                          <span className="font-bold text-white flex items-center gap-1">
+                          <span className="font-bold text-[var(--color-card-text)] flex items-center gap-1">
                             <span
-                              className="w-2.5 h-2.5 rounded-full border border-white/30"
+                              className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/30"
                               style={{ backgroundColor: p.accent }}
                             />
                             10% Botão / CTA:
                           </span>
-                          <span className="font-mono text-purple-300 font-semibold text-[9px]">{p.accent}</span>
+                          <span className="font-mono text-[var(--color-accent)] font-semibold text-[9px]">{p.accent}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -464,16 +464,16 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                 onClick={() => handleAssignRole(p, 'accent', c.hex)}
                                 className={`flex items-center space-x-1 px-1.5 py-0.5 rounded-lg border text-[9px] cursor-pointer transition ${
                                   isRoleActive
-                                    ? 'border-purple-400 bg-purple-950/60 text-white font-bold ring-1 ring-purple-400'
-                                    : 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
+                                    ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/60 text-[var(--color-card-text)] font-bold ring-1 ring-purple-400'
+                                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5 text-[var(--color-card-text)]/80 hover:bg-[var(--color-secondary)]/10'
                                 }`}
                               >
                                 <span
-                                  className="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"
+                                  className="w-2.5 h-2.5 rounded-full border border-[var(--color-border)]/20 shrink-0"
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-emerald-400" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
                               </button>
                             );
                           })}
@@ -517,7 +517,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectPalette(p)}
-                        className="w-full py-1.5 rounded-xl text-white font-bold text-[11px] bg-purple-600 hover:bg-purple-500 transition shadow cursor-pointer gooey-btn"
+                        className="w-full py-1.5 rounded-xl text-[var(--color-card-text)] font-bold text-[11px] bg-[var(--color-accent)] hover:bg-[var(--color-accent)] transition shadow cursor-pointer gooey-btn"
                       >
                         Aplicar Esta Paleta no Aplicativo
                       </button>
@@ -545,18 +545,18 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
             }}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--color-accent)] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Fonte Ativa: {currentFont.name}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 text-[10px] font-bold border border-purple-500/30">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/15 text-[var(--color-accent)] text-[10px] font-bold border border-[var(--color-accent)]/30">
                 {currentFont.category}
               </span>
             </div>
 
             <div className="pt-1">
-              <div className="text-2xl font-black tracking-tight text-white">05h 15m</div>
-              <div className="text-xs font-semibold text-gray-300 mt-0.5">
+              <div className="text-2xl font-black tracking-tight text-[var(--color-card-text)]">05h 15m</div>
+              <div className="text-xs font-semibold text-[var(--color-card-text)]/80 mt-0.5">
                 DESDE A ÚLTIMA ATIVIDADE · BABY JOHN
               </div>
             </div>
@@ -571,7 +571,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
               >
                 Registrar Agora
               </span>
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] text-[var(--color-card-text)]/80">
                 Aa Bb Cc Dd Ee Ff · 1234567890
               </span>
             </div>
@@ -579,7 +579,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
 
           {/* Lista de Fontes Selecionáveis */}
           <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-0.5 no-scrollbar">
-            <span className="text-xs font-bold text-gray-300 block px-1">
+            <span className="text-xs font-bold text-[var(--color-card-text)]/80 block px-1">
               Escolha a Família Tipográfica do App:
             </span>
 
@@ -592,46 +592,46 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                   onClick={() => handleSelectFont(font)}
                   className={`w-full p-3.5 rounded-2xl border transition-all text-left cursor-pointer relative gooey-card-hover ${
                     isSelected
-                      ? 'border-purple-500 bg-[#161a30] shadow-[0_4px_16px_rgba(124,58,237,0.2)]'
-                      : 'border-gray-800/80 bg-[#0f1120] hover:border-gray-700'
+                      ? 'border-[var(--color-accent)] bg-[#161a30] shadow-[0_4px_16px_rgba(124,58,237,0.2)]'
+                      : 'border-[var(--color-border)]/80 bg-[#0f1120] hover:border-[var(--color-border)]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center space-x-2">
                       <span
-                        className="text-sm font-bold text-white"
+                        className="text-sm font-bold text-[var(--color-card-text)]"
                         style={{ fontFamily: font.family }}
                       >
                         {font.name}
                       </span>
-                      <span className="text-[10px] font-medium text-gray-400">
+                      <span className="text-[10px] font-medium text-[var(--color-card-text)]/80">
                         · {font.category}
                       </span>
                     </div>
 
                     {isSelected ? (
-                      <span className="text-[11px] font-extrabold text-purple-300 flex items-center gap-1">
+                      <span className="text-[11px] font-extrabold text-[var(--color-accent)] flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" />
                         Em uso
                       </span>
                     ) : (
-                      <span className="text-[11px] text-gray-400 font-semibold hover:text-white transition">
+                      <span className="text-[11px] text-[var(--color-card-text)]/80 font-semibold hover:text-[var(--color-card-text)] transition">
                         Selecionar
                       </span>
                     )}
                   </div>
 
-                  <p className="text-[11px] text-gray-400 mb-2 leading-relaxed">
+                  <p className="text-[11px] text-[var(--color-card-text)]/80 mb-2 leading-relaxed">
                     {font.description}
                   </p>
 
                   {/* Amostra visual com a fonte real aplicada */}
                   <div
-                    className="p-2.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs"
+                    className="p-2.5 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-xs"
                     style={{ fontFamily: font.family }}
                   >
-                    <span className="text-white font-bold">{font.sample}</span>
-                    <span className="text-purple-300 text-[11px] font-semibold">13:35 (BR)</span>
+                    <span className="text-[var(--color-card-text)] font-bold">{font.sample}</span>
+                    <span className="text-[var(--color-accent)] text-[11px] font-semibold">13:35 (BR)</span>
                   </div>
                 </div>
               );
@@ -644,13 +644,13 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
       {activeTab === 'shapes' && (
         <div className="space-y-4 animate-in fade-in duration-150">
           {/* Seletor 1: Arredondamento dos Cantos (Border Radius) */}
-          <div className="p-3.5 rounded-2xl bg-[#131526] border border-gray-800 space-y-3">
+          <div className="p-3.5 rounded-2xl bg-[#131526] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Box className="w-4 h-4 text-purple-400" />
+              <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
+                <Box className="w-4 h-4 text-[var(--color-accent)]" />
                 Arredondamento dos Cantos (Cards & Botões)
               </span>
-              <span className="text-[10px] text-purple-300 font-mono font-bold">
+              <span className="text-[10px] text-[var(--color-accent)] font-mono font-bold">
                 {currentRadius.name}
               </span>
             </div>
@@ -665,34 +665,34 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     onClick={() => handleSelectRadius(opt)}
                     className={`p-2.5 border text-center transition cursor-pointer flex flex-col items-center justify-between gooey-card-hover gooey-btn ${
                       isSelected
-                        ? 'border-purple-500 bg-purple-950/40 text-white shadow-md'
-                        : 'border-gray-800 bg-[#0d0f1e] text-gray-300 hover:border-gray-700'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/40 text-[var(--color-card-text)] shadow-md'
+                        : 'border-[var(--color-border)] bg-[#0d0f1e] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
                     }`}
                     style={{ borderRadius: opt.cardRadius }}
                   >
                     <div
-                      className="w-10 h-6 border-2 border-purple-400/80 mb-1.5 transition-all"
+                      className="w-10 h-6 border-2 border-[var(--color-accent)]/80 mb-1.5 transition-all"
                       style={{ borderRadius: opt.cardRadius }}
                     />
                     <span className="text-[10px] font-bold block">{opt.name.split(' ')[0]}</span>
-                    <span className="text-[8.5px] text-gray-400 block">{opt.cardRadius}</span>
+                    <span className="text-[8.5px] text-[var(--color-card-text)]/80 block">{opt.cardRadius}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="text-[10.5px] text-gray-400 leading-relaxed">
+            <p className="text-[10.5px] text-[var(--color-card-text)]/80 leading-relaxed">
               {currentRadius.description}
             </p>
           </div>
 
           {/* Seletor 2: Intensidade do Brilho Neon (Glow dos Arcos) */}
-          <div className="p-3.5 rounded-2xl bg-[#131526] border border-gray-800 space-y-3">
+          <div className="p-3.5 rounded-2xl bg-[#131526] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <SunMedium className="w-4 h-4 text-amber-400" />
+              <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
+                <SunMedium className="w-4 h-4 text-[var(--color-warning)]" />
                 Intensidade de Brilho dos Medidores (Glow)
               </span>
-              <span className="text-[10px] text-amber-300 font-mono font-bold">
+              <span className="text-[10px] text-[var(--color-warning)] font-mono font-bold">
                 {currentGlow.name}
               </span>
             </div>
@@ -707,32 +707,32 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     onClick={() => handleSelectGlow(glow)}
                     className={`p-2.5 rounded-xl border text-center transition cursor-pointer flex flex-col items-center justify-between gooey-card-hover gooey-btn ${
                       isSelected
-                        ? 'border-amber-500 bg-amber-950/30 text-white shadow-md'
-                        : 'border-gray-800 bg-[#0d0f1e] text-gray-300 hover:border-gray-700'
+                        ? 'border-[var(--color-warning)] bg-[var(--color-warning)]/30 text-[var(--color-card-text)] shadow-md'
+                        : 'border-[var(--color-border)] bg-[#0d0f1e] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
                     }`}
                   >
                     {/* Visual Glow Demonstration */}
                     <div className="w-8 h-8 flex items-center justify-center my-1">
                       <div
-                        className="w-6 h-6 rounded-full border-2 border-amber-400 transition-all duration-300"
+                        className="w-6 h-6 rounded-full border-2 border-[var(--color-warning)] transition-all duration-300"
                         style={{ filter: glow.filter }}
                       />
                     </div>
                     <span className="text-[10px] font-bold block">{glow.name.split(' ')[0]}</span>
-                    <span className="text-[8.5px] text-gray-400 block">{glow.intensity}</span>
+                    <span className="text-[8.5px] text-[var(--color-card-text)]/80 block">{glow.intensity}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="text-[10.5px] text-gray-400 leading-relaxed">
+            <p className="text-[10.5px] text-[var(--color-card-text)]/80 leading-relaxed">
               {currentGlow.description}
             </p>
           </div>
 
           {/* Preview Completo ao Vivo */}
-          <div className="p-3 rounded-2xl bg-black/40 border border-white/10 space-y-2 gooey-card-hover">
-            <span className="text-[11px] font-bold text-gray-300 flex items-center gap-1">
-              <Layers className="w-3.5 h-3.5 text-purple-400" />
+          <div className="p-3 rounded-2xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/10 space-y-2 gooey-card-hover">
+            <span className="text-[11px] font-bold text-[var(--color-card-text)]/80 flex items-center gap-1">
+              <Layers className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               Prévia do Layout Customizado
             </span>
             <div
@@ -745,8 +745,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
               }}
             >
               <div>
-                <div className="text-sm font-bold text-white">Cartão Dinâmico</div>
-                <div className="text-[10px] text-gray-400">
+                <div className="text-sm font-bold text-[var(--color-card-text)]">Cartão Dinâmico</div>
+                <div className="text-[10px] text-[var(--color-card-text)]/80">
                   Cantos: {currentRadius.cardRadius} · Fonte: {currentFont.name}
                 </div>
               </div>

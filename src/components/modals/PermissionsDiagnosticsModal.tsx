@@ -83,7 +83,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
       <div className="absolute inset-0" onClick={onClose} />
 
       <section
@@ -136,7 +136,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
         {/* Toast feedback */}
         {testFeedback && (
           <div className="mx-5 mt-2.5 p-2.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
             <span>{testFeedback}</span>
           </div>
         )}
@@ -153,10 +153,10 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
           >
             <div className="flex items-center justify-between text-[var(--color-card-text)] font-bold">
               <span className="flex items-center gap-1.5">
-                <Smartphone className="w-4 h-4 text-emerald-400" />
+                <Smartphone className="w-4 h-4 text-[var(--color-success)]" />
                 <span>Dispositivo Móvel Diagnosticado</span>
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] text-emerald-400 font-mono">
+              <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] text-[var(--color-success)] font-mono">
                 {diagnostics?.isOnline ? 'Online 🟢' : 'Offline 🟡'}
               </span>
             </div>
@@ -193,14 +193,14 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                     <div className="flex items-center space-x-2.5 flex-1 min-w-0">
                       <div className="w-8 h-8 rounded-xl bg-[var(--color-dominant)] flex items-center justify-center shrink-0 border border-[var(--color-border)]">
                         {item.id === 'notifications' && (
-                          <Bell className="w-4 h-4 text-amber-400" />
+                          <Bell className="w-4 h-4 text-[var(--color-warning)]" />
                         )}
-                        {item.id === 'audio' && <Volume2 className="w-4 h-4 text-cyan-400" />}
+                        {item.id === 'audio' && <Volume2 className="w-4 h-4 text-[var(--color-accent)]" />}
                         {item.id === 'vibration' && (
-                          <Smartphone className="w-4 h-4 text-purple-400" />
+                          <Smartphone className="w-4 h-4 text-[var(--color-accent)]" />
                         )}
                         {item.id === 'calendar' && (
-                          <Calendar className="w-4 h-4 text-emerald-400" />
+                          <Calendar className="w-4 h-4 text-[var(--color-success)]" />
                         )}
                       </div>
 
@@ -208,15 +208,15 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-[var(--color-card-text)] truncate">{item.title}</span>
                           {isGranted ? (
-                            <span className="text-[10px] text-emerald-400 font-bold">
+                            <span className="text-[10px] text-[var(--color-success)] font-bold">
                               ● Ativo
                             </span>
                           ) : isDenied ? (
-                            <span className="text-[10px] text-red-400 font-bold">
+                            <span className="text-[10px] text-[var(--color-danger)] font-bold">
                               ● Bloqueado
                             </span>
                           ) : (
-                            <span className="text-[10px] text-amber-400 font-bold">
+                            <span className="text-[10px] text-[var(--color-warning)] font-bold">
                               ● Pendente
                             </span>
                           )}
@@ -241,7 +241,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <button
                           type="button"
                           onClick={handleTestSound}
-                          className="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
                         >
                           <Play className="w-2.5 h-2.5 fill-current" />
                           <span>Ouvir</span>
@@ -252,7 +252,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <button
                           type="button"
                           onClick={handleTestVibration}
-                          className="px-2.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-400 border border-purple-500/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
                         >
                           <Play className="w-2.5 h-2.5 fill-current" />
                           <span>Vibrar</span>
@@ -266,7 +266,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                             onClose();
                             if (onOpenCalendarSync) onOpenCalendarSync();
                           }}
-                          className="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 font-bold text-[11px] transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 text-[var(--color-success)] border border-[var(--color-success)]/30 font-bold text-[11px] transition cursor-pointer"
                         >
                           Acessar
                         </button>
@@ -296,7 +296,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
             >
               <div className="flex items-center space-x-2.5">
                 <div className="w-8 h-8 rounded-xl bg-[var(--color-dominant)] flex items-center justify-center shrink-0 border border-[var(--color-border)]">
-                  <Database className="w-4 h-4 text-emerald-400" />
+                  <Database className="w-4 h-4 text-[var(--color-success)]" />
                 </div>
                 <div>
                   <h4 className="font-bold text-[var(--color-card-text)]">Armazenamento Offline Imediato</h4>
@@ -305,7 +305,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] text-emerald-400 font-bold">
+              <span className="text-[10px] text-[var(--color-success)] font-bold">
                 ● 100% Pronto
               </span>
             </div>
@@ -321,7 +321,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
                   <div className="w-8 h-8 rounded-xl bg-[var(--color-dominant)] flex items-center justify-center shrink-0 border border-[var(--color-border)]">
-                    <BatteryCharging className="w-4 h-4 text-amber-400" />
+                    <BatteryCharging className="w-4 h-4 text-[var(--color-warning)]" />
                   </div>
                   <div>
                     <h4 className="font-bold text-[var(--color-card-text)]">Ajuste de Bateria em Segundo Plano</h4>

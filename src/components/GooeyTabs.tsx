@@ -90,7 +90,7 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
                 }}
               >
                 {/* Molten liquid sheen highlight */}
-                <div className="absolute top-0 inset-x-2 h-1/2 bg-white/10 rounded-t-lg pointer-events-none" />
+                <div className="absolute top-0 inset-x-2 h-1/2 bg-[var(--color-secondary)]/10 rounded-t-lg pointer-events-none" />
               </motion.div>
             );
           })}
@@ -120,7 +120,7 @@ export const GooeyTabs: React.FC<GooeyTabsProps> = ({
               }`}
             >
               {/* Subtle hover droplet feedback */}
-              <div className="absolute inset-0 rounded-xl bg-white/0 group-hover:bg-white/5 transition-colors pointer-events-none" />
+              <div className="absolute inset-0 rounded-xl bg-[var(--color-secondary)]/0 group-hover:bg-[var(--color-secondary)]/5 transition-colors pointer-events-none" />
 
               {Icon && (
                 <Icon
