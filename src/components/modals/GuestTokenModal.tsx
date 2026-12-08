@@ -3,6 +3,7 @@ import { KeyRound, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 import { BaseModal } from './BaseModal';
 import { ShareToken } from '../../types';
 import { SHARE_SCOPES } from '../../services/sharingService';
+import { Button } from '../ui';
 
 interface GuestTokenModalProps {
   isOpen: boolean;
@@ -84,13 +85,12 @@ export const GuestTokenModal: React.FC<GuestTokenModalProps> = ({
           )}
         </div>
 
-        <button
-          type="submit"
-          className="w-full min-h-[48px] rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition shadow-md"
+        <Button variant="primary" size="md"
+          type="submit" fullWidth
         >
           <span>Entrar como Convidado</span>
           <ArrowRight className="w-4 h-4" />
-        </button>
+        </Button>
 
         {activeDemoTokens.length > 0 && (
           <div className="pt-2 border-t border-[var(--color-border)] space-y-2.5">
