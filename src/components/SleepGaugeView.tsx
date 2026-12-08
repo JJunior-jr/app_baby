@@ -373,7 +373,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
         <button
           type="button"
           onClick={onOpenSleepModal}
-          className="mt-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer"
+          className="touch-target mt-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer"
         >
           <Info className="w-3.5 h-3.5 text-[var(--color-accent)]" />
           <span>

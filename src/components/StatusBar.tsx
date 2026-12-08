@@ -63,7 +63,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
                 ? 'Online: Banco de dados conectado'
                 : 'Modo Offline: Registros salvos no celular'
             }
-            className={`flex items-center space-x-1 px-1.5 py-0.5 rounded transition cursor-pointer active:scale-95 ${
+            className={`touch-target flex items-center space-x-1 px-1.5 py-0.5 rounded transition cursor-pointer active:scale-95 ${
               syncStatus.isSyncing
                 ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 text-[9px] font-bold'
                 : !syncStatus.isOnline

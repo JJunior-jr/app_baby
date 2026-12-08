@@ -119,7 +119,8 @@ export interface AppState {
   loadData: () => Promise<void>;
   saveBreastfeeding: (data: any) => Promise<void>;
   saveFormula: (data: any, notes?: string) => Promise<void>;
-  saveDiaper: (data: any) => Promise<void>;
+  /** Retorna o id da atividade criada. */
+  saveDiaper: (data: any) => Promise<string>;
   saveSleep: (data: any) => Promise<void>;
   saveMeal: (data: any) => Promise<void>;
   quickTrack: (
@@ -528,6 +529,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'fralda');
+    return newAct.id;
   },
 
   // Save Sleep

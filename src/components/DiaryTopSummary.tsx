@@ -315,7 +315,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? 'Expandir resumo' : 'Recolher resumo'}
-          className="p-1 rounded-lg text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)] transition active:scale-95 cursor-pointer"
+          className="touch-target p-1 rounded-lg text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)] transition active:scale-95 cursor-pointer"
         >
           {isCollapsed ? (
             <ChevronDown className="w-4 h-4 text-[var(--color-accent)]" />

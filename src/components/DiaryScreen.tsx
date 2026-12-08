@@ -198,7 +198,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
         <button
           type="button"
           onClick={onOpenFilterModal}
-          className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
+          className={`flex items-center space-x-1.5 px-3.5 py-2 min-h-[36px] touch-target rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
             selectedFilter !== 'all'
               ? 'border border-[var(--color-border)]/30 shadow-sm'
               : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-border-hover)]'
@@ -217,7 +217,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
         <button
           type="button"
           onClick={() => setIsCalendarModalOpen(true)}
-          className="flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-border-hover)] transition cursor-pointer shadow-sm"
+          className="flex items-center space-x-1.5 px-3.5 py-2 min-h-[36px] touch-target rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-border-hover)] transition cursor-pointer shadow-sm"
         >
           <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
           <span>{formattedDateLabel}</span>
@@ -227,7 +227,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           <button
             type="button"
             onClick={onOpenSharing}
-            className="flex items-center space-x-1.5 px-3 py-1.8 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-accent)] transition cursor-pointer shadow-sm ml-auto"
+            className="flex items-center space-x-1.5 px-3 py-2 min-h-[36px] touch-target rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-accent)] transition cursor-pointer shadow-sm ml-auto"
           >
             <Share2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
             <span>Compartilhar</span>
@@ -451,7 +451,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                                   type="button"
                                   onClick={() => setActiveMenuId(activeMenuId === act.id ? null : act.id)}
                                   aria-label="Mais opções"
-                                  className="p-1.5 opacity-75 hover:opacity-100 rounded-lg transition hover:bg-[var(--color-dominant)]/15 active:scale-95 cursor-pointer"
+                                  className="touch-target p-1.5 opacity-75 hover:opacity-100 rounded-lg transition hover:bg-[var(--color-dominant)]/15 active:scale-95 cursor-pointer"
                                 >
                                   <MoreVertical className="w-4 h-4" />
                                 </button>
@@ -563,7 +563,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('sono')}
               title={selectedFilter === 'sono' ? 'Remover filtro de sono' : 'Filtrar histórico por sono'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
+              className={`flex-1 min-w-0 min-h-[44px] py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'sono'
                   ? 'bg-[var(--color-warning)]/25 border-[var(--color-warning)] text-[var(--color-warning)] ring-2 ring-amber-400/40 shadow-md'
                   : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-[var(--color-dominant)]/25'
@@ -585,7 +585,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('amamentacao')}
               title={selectedFilter === 'amamentacao' ? 'Remover filtro de amamentação' : 'Filtrar histórico por mamadas'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
+              className={`flex-1 min-w-0 min-h-[44px] py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'amamentacao'
                   ? 'bg-[var(--color-accent)]/25 border-[var(--color-accent)] text-[var(--color-accent)] ring-2 ring-purple-400/40 shadow-md'
                   : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-[var(--color-dominant)]/25'
@@ -607,7 +607,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={() => handleToggleFilter('fralda')}
               title={selectedFilter === 'fralda' ? 'Remover filtro de fraldas' : 'Filtrar histórico por fraldas'}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
+              className={`flex-1 min-w-0 min-h-[44px] py-1.5 px-2 rounded-xl flex items-center justify-center space-x-1.5 border transition active:scale-95 cursor-pointer ${
                 selectedFilter === 'fralda'
                   ? 'bg-[var(--color-accent)]/25 border-[var(--color-accent)] text-[var(--color-accent)] ring-2 ring-teal-400/40 shadow-md'
                   : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)] text-[var(--color-card-text)] hover:bg-[var(--color-dominant)]/25'
@@ -631,7 +631,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
               type="button"
               onClick={onOpenActivitySheet}
               aria-label="Registrar nova atividade"
-              className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0 ml-0.5 cursor-pointer"
+              className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0 ml-0.5 cursor-pointer"
               style={{ backgroundColor: 'var(--color-accent)', color: 'var(--color-accent-text)' }}
             >
               <Plus className="w-5 h-5 stroke-[2.8]" />

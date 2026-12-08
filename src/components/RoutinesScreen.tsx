@@ -289,7 +289,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setFilterPeriod(tab.id)}
-            className={`flex items-center space-x-1.5 px-3.5 py-1.8 rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
+            className={`flex items-center space-x-1.5 px-3.5 py-2 min-h-[36px] touch-target rounded-xl text-xs font-semibold transition shrink-0 cursor-pointer ${
               filterPeriod === tab.id
                 ? 'border border-[var(--color-border)]/30 shadow-sm'
                 : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-border-hover)]'
