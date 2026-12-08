@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ActivityItem, ActivityType } from '../../types';
+import { NumberField } from '../NumberField';
 
 interface EditActivityModalProps {
   isOpen: boolean;
@@ -56,6 +57,8 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
     120
   );
 
+  const [invalidFields, setInvalidFields] = useState<Record<string, boolean>>({});
+  const hasInvalidField = Object.values(invalidFields).some(Boolean);
   const [durationMinutes, setDurationMinutes] = useState<number>(
     activity.durationMinutes ?? 45
   );
@@ -106,6 +109,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (hasInvalidField) return;
 
     const updatedDetails = {
       ...(activity.details || {}),
@@ -321,13 +325,15 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
               </span>
               <div className="flex items-center gap-3">
                 <label className="text-xs opacity-85 font-medium">Quantidade (ml):</label>
-                <input
-                  type="number"
+                <NumberField
+                  aria-label="Quantidade em ml"
                   value={formulaMl}
-                  onChange={(e) => setFormulaMl(Number(e.target.value))}
+                  onValueChange={setFormulaMl}
+                  onValidityChange={(ok) => setInvalidFields((f) => ({ ...f, formulaMl: !ok }))}
                   min={0}
                   max={500}
-                  step={5}
+                  label="a quantidade"
+                  unit="ml"
                   className="w-24 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl px-3 py-1.5 text-xs text-[var(--color-text-primary)]"
                 />
               </div>
@@ -341,12 +347,16 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
               </span>
               <div className="flex items-center justify-between">
                 <label className="text-xs opacity-85 font-medium">Duração (minutos):</label>
-                <input
-                  type="number"
+                <NumberField
+                  aria-label="Duração em minutos"
                   value={durationMinutes}
-                  onChange={(e) => setDurationMinutes(Number(e.target.value))}
+                  onValueChange={setDurationMinutes}
+                  onValidityChange={(ok) => setInvalidFields((f) => ({ ...f, durationMinutes: !ok }))}
                   min={1}
                   max={720}
+                  integer
+                  label="a duração"
+                  unit="minutos"
                   className="w-24 bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl px-3 py-1.5 text-xs text-[var(--color-text-primary)]"
                 />
               </div>
@@ -411,7 +421,8 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
             </button>
             <button
               type="submit"
-              className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center justify-center space-x-1.5 cursor-pointer"
+              disabled={hasInvalidField}
+              className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
             >
               <Save className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Salvar alterações</span>

@@ -64,6 +64,10 @@ export const GuestTokenModal: React.FC<GuestTokenModalProps> = ({
           <input
             id="guest-token-input"
             type="text"
+            autoCapitalize="characters"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             value={code}
             onChange={(e) => {
               setCode(e.target.value.toUpperCase());

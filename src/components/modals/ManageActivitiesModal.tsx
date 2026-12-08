@@ -39,6 +39,7 @@ import {
 } from '../../services/reminders';
 import { showToast as showGlobalToast } from '../../services/toastStore';
 import { ConfirmFromRequest, ConfirmRequest } from './ConfirmDialog';
+import { NumberField } from '../NumberField';
 
 interface ManageActivitiesModalProps {
   isOpen: boolean;
@@ -442,14 +443,16 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                         </div>
 
                         <div className="flex items-center space-x-2">
-                          <input
+                          <NumberField
                             id={`custom-min-${act.id}`}
-                            type="number"
-                            min="5"
-                            max="1440"
-                            step="5"
+                            aria-label="Intervalo do lembrete em minutos"
+                            min={5}
+                            max={1440}
+                            integer
+                            label="o intervalo"
+                            unit="minutos"
                             value={reminderConfig.customMinutes || 60}
-                            onChange={(e) => handleCustomMinutesChange(act, parseInt(e.target.value, 10) || 0)}
+                            onValueChange={(m) => handleCustomMinutesChange(act, m)}
                             className="w-24 px-3 py-2 rounded-lg bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                           />
                           <span className="text-xs opacity-85 font-semibold">minutos</span>

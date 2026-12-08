@@ -32,16 +32,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    const { user } = authService.login(email, password);
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) return;
+    const { user } = authService.login(cleanEmail, password);
     onUserChange(user);
     setMode('status');
   };
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !name) return;
-    const { user } = authService.register(name, email, babyName);
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = name.trim();
+    if (!cleanEmail || !cleanName) return;
+    const { user } = authService.register(cleanName, cleanEmail, babyName.trim());
     onUserChange(user);
     setMode('status');
   };
@@ -235,6 +238,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-text-secondary)] block mb-1.5">E-mail</label>
                 <input
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -247,6 +254,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-text-secondary)] block mb-1.5">Senha</label>
                 <input
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -306,6 +314,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-text-secondary)] block mb-1">E-mail</label>
                 <input
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}

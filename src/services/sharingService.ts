@@ -512,7 +512,7 @@ export const sharingService = {
     rawCode: string,
     ownerContext?: { ownerName?: string; babyName?: string }
   ): { valid: boolean; error?: string; session?: GuestAccessSession } {
-    const normalized = rawCode.trim().toUpperCase();
+    const normalized = rawCode.trim().toUpperCase().replace(/[\s_]+/g, '-');
     if (!normalized) {
       return { valid: false, error: 'Digite um token de acesso válido.' };
     }
