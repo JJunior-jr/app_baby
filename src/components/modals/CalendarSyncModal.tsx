@@ -29,6 +29,9 @@ import {
   getBrazilDateString,
 } from '../../services/brazilTime';
 import { showToast as showGlobalToast } from '../../services/toastStore';
+import { ProvidersTab } from './calendar-sync/ProvidersTab';
+import { EventsTab } from './calendar-sync/EventsTab';
+import { PreferencesTab } from './calendar-sync/PreferencesTab';
 
 interface CalendarSyncModalProps {
   isOpen: boolean;
@@ -316,371 +319,30 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
         {/* Content Body */}
         <div className="flex-1 min-h-0 p-5 overflow-y-auto space-y-4 no-scrollbar">
           {activeTab === 'providers' && (
-            <div className="space-y-3.5 animate-in fade-in">
-              {/* Introduction Banner */}
-              <div
-                className="p-3.5 rounded-2xl border text-xs space-y-1.5"
-                style={{
-                  backgroundColor: 'var(--color-secondary)',
-                  borderColor: 'var(--color-border)',
-                }}
-              >
-                <div className="flex items-center space-x-2 text-[var(--color-card-text)] font-bold">
-                  <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
-                  <span>Sincronize com a sua rotina no smartphone</span>
-                </div>
-                <p className="text-xs text-[var(--color-card-text)]/80 leading-relaxed">
-                  Receba alertas pontuais no seu relógio ou telefone para as janelas de sono,
-                  mamadas, banho relaxante e consultas médicas.
-                </p>
-              </div>
-
-              {/* PROVIDER 1: Google Calendar */}
-              <div
-                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
-                  settings.googleConnected
-                    ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
-                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[var(--color-secondary)] flex items-center justify-center shadow-sm">
-                      {/* Google G / Calendar colored visual */}
-                      <span className="text-sm font-black text-[var(--color-accent)]">G</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-xs font-bold text-[var(--color-card-text)]">Google Calendar</h3>
-                        {settings.googleConnected && (
-                          <span className="text-[var(--color-accent)] text-xs font-semibold">
-                            ● Conectado
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[var(--color-card-text)]/80">Google Agenda no Android e Web</p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleToggleProvider('google')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      settings.googleConnected
-                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30'
-                        : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
-                    }`}
-                  >
-                    {settings.googleConnected ? 'Desconectar' : 'Conectar'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--color-border)]/5 text-[var(--color-card-text)]/80">
-                  <span className="text-xs text-[var(--color-card-text)]/80">
-                    Sincronização direta via Web Intent & Link Oficial
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenSingleEvent(routineEvents[0], 'google')}
-                    className="text-[var(--color-accent)] hover:text-[var(--color-accent)] flex items-center gap-1 font-semibold cursor-pointer"
-                  >
-                    <span>Testar no Google</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-
-              {/* PROVIDER 2: Microsoft Outlook / Office 365 */}
-              <div
-                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
-                  settings.microsoftConnected
-                    ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
-                    : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[var(--color-accent)] flex items-center justify-center shadow-sm">
-                      <span className="text-xs font-black text-[var(--color-card-text)]">O</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-xs font-bold text-[var(--color-card-text)]">Microsoft Outlook</h3>
-                        {settings.microsoftConnected && (
-                          <span className="text-[var(--color-accent)] text-xs font-semibold">
-                            ● Conectado
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[var(--color-card-text)]/70">Outlook, Hotmail & Office 365</p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleToggleProvider('microsoft')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      settings.microsoftConnected
-                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30'
-                        : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
-                    }`}
-                  >
-                    {settings.microsoftConnected ? 'Desconectar' : 'Conectar'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--color-border)] text-[var(--color-card-text)]/75">
-                  <span className="text-xs text-[var(--color-card-text)]/70">
-                    Deeplink com suporte a Outlook Desktop e Web
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenSingleEvent(routineEvents[0], 'microsoft')}
-                    className="text-[var(--color-accent)] hover:text-[var(--color-accent)] flex items-center gap-1 font-semibold cursor-pointer"
-                  >
-                    <span>Testar no Outlook</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-
-              {/* PROVIDER 3: Android / Celular Nativo (.ICS) */}
-              <div
-                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
-                  settings.androidConnected
-                    ? 'border-[var(--color-success)]/60 bg-[var(--color-success)]/20'
-                    : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[var(--color-success)] flex items-center justify-center shadow-sm">
-                      <Smartphone className="w-4 h-4 text-[var(--color-text-primary)] stroke-[2.5]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-xs font-bold text-[var(--color-card-text)]">
-                          Calendário Nativo do Android / iOS
-                        </h3>
-                        {settings.androidConnected && (
-                          <span className="text-[var(--color-success)] text-xs font-semibold">
-                            ● Pronto
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-[var(--color-card-text)]/80">
-                        Samsung Calendar, Xiaomi, Apple Calendar (.ics)
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleExportAllToAndroid}
-                    disabled={isExporting}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-card-text)] shadow transition cursor-pointer flex items-center gap-1"
-                  >
-                    <Download className="w-3 h-3" />
-                    <span>{isExporting ? 'Exportando...' : 'Abrir no Celular'}</span>
-                  </button>
-                </div>
-
-                <p className="text-xs text-[var(--color-card-text)]/80 mb-2 leading-relaxed">
-                  Exporta todos os horários da rotina com alarmes configurados para 15 min antes,
-                  direto para o aplicativo de agenda nativo do seu smartphone.
-                </p>
-
-                <div className="p-2 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-xs text-[var(--color-success)]">
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-success)]" />
-                    Formato universal padrão RFC 5545 compatível com qualquer celular
-                  </span>
-                </div>
-              </div>
-            </div>
+            <ProvidersTab
+              settings={settings}
+              isExporting={isExporting}
+              routineEvents={routineEvents}
+              handleToggleProvider={handleToggleProvider}
+              handleExportAllToAndroid={handleExportAllToAndroid}
+              handleOpenSingleEvent={handleOpenSingleEvent}
+            />
           )}
 
           {activeTab === 'events' && (
-            <div className="space-y-3 animate-in fade-in">
-              <div className="flex items-center justify-between text-xs px-1">
-                <span className="font-bold text-[var(--color-card-text)]/80">
-                  Eventos da Rotina prontos para Envio
-                </span>
-                <button
-                  type="button"
-                  onClick={handleExportAllToAndroid}
-                  className="text-[var(--color-success)] hover:text-[var(--color-success)] text-xs font-bold flex items-center gap-1 cursor-pointer"
-                >
-                  <Download className="w-3 h-3" />
-                  <span>Sincronizar Todos (.ics)</span>
-                </button>
-              </div>
-
-              {/* Lista dos eventos */}
-              <div className="space-y-2">
-                {routineEvents.map((ev) => (
-                  <div
-                    key={ev.id}
-                    className="p-3 rounded-2xl border text-left flex flex-col justify-between gap-2"
-                    style={{
-                      backgroundColor: 'var(--color-secondary)',
-                      borderColor: 'var(--color-border)',
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[var(--color-card-text)]">{ev.title}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/40 text-xs font-mono text-[var(--color-accent)] border border-[var(--color-border)]/5">
-                          {ev.startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} -{' '}
-                          {ev.endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[var(--color-card-text)]/80 mt-1">{ev.description}</p>
-                    </div>
-
-                    {/* Botões rápidos por evento */}
-                    <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[var(--color-border)]/5">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenSingleEvent(ev, 'google')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
-                        title="Enviar para Google Calendar"
-                      >
-                        <span>Google</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenSingleEvent(ev, 'microsoft')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
-                        title="Enviar para Microsoft Outlook"
-                      >
-                        <span>Outlook</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenSingleEvent(ev, 'android')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-success)]/30 hover:bg-[var(--color-success)]/50 text-[var(--color-success)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
-                        title="Abrir no Calendário do Android"
-                      >
-                        <span>Android (.ics)</span>
-                        <Download className="w-2.5 h-2.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <EventsTab
+              routineEvents={routineEvents}
+              handleExportAllToAndroid={handleExportAllToAndroid}
+              handleOpenSingleEvent={handleOpenSingleEvent}
+            />
           )}
 
           {activeTab === 'preferences' && (
-            <div className="space-y-4 animate-in fade-in text-xs">
-              {/* Categorias para sincronizar */}
-              <div
-                className="p-3.5 rounded-2xl border space-y-2.5"
-                style={{
-                  backgroundColor: 'var(--color-secondary)',
-                  borderColor: 'var(--color-border)',
-                }}
-              >
-                <span className="font-bold text-[var(--color-card-text)] block">
-                  Quais itens da rotina você deseja na sua agenda?
-                </span>
-
-                <div className="space-y-2">
-                  <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
-                      <span>😴</span>
-                      <span>Janelas de Sono & Sonecas</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={settings.syncCategories.sleep}
-                      onChange={() => handleToggleCategory('sleep')}
-                      className="w-4 h-4 accent-purple-600 rounded cursor-pointer"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
-                      <span>🍼</span>
-                      <span>Mamadas & Horários de Refeição</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={settings.syncCategories.feed}
-                      onChange={() => handleToggleCategory('feed')}
-                      className="w-4 h-4 accent-purple-600 rounded cursor-pointer"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
-                      <span>🛁</span>
-                      <span>Ritual de Banho & Relaxamento</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={settings.syncCategories.bath}
-                      onChange={() => handleToggleCategory('bath')}
-                      className="w-4 h-4 accent-purple-600 rounded cursor-pointer"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
-                      <span>🩺</span>
-                      <span>Consultas Pediátricas & Vacinas</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={settings.syncCategories.appointments}
-                      onChange={() => handleToggleCategory('appointments')}
-                      className="w-4 h-4 accent-purple-600 rounded cursor-pointer"
-                    />
-                  </label>
-                </div>
-              </div>
-
-              {/* Alarme prévio no celular */}
-              <div
-                className="p-3.5 rounded-2xl border space-y-2.5"
-                style={{
-                  backgroundColor: 'var(--color-secondary)',
-                  borderColor: 'var(--color-border)',
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--color-card-text)]">Alarme prévio no celular:</span>
-                  <span className="text-[var(--color-accent)] font-bold">
-                    {settings.reminderMinutesBefore === 0
-                      ? 'No momento exato'
-                      : `${settings.reminderMinutesBefore} minutos antes`}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-4 gap-1.5 text-center">
-                  {[0, 10, 15, 30].map((mins) => {
-                    const isSelected = settings.reminderMinutesBefore === mins;
-                    return (
-                      <button
-                        key={mins}
-                        type="button"
-                        onClick={() => handleSetReminderMinutes(mins)}
-                        className={`py-1.5 rounded-xl font-bold text-xs transition cursor-pointer ${
-                          isSelected
-                            ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
-                            : 'bg-[var(--color-dominant)]/30 text-[var(--color-card-text)]/80 hover:bg-[var(--color-dominant)]/50 border border-[var(--color-border)]/5'
-                        }`}
-                      >
-                        {mins === 0 ? 'Na hora' : `${mins}m antes`}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <PreferencesTab
+              settings={settings}
+              handleToggleCategory={handleToggleCategory}
+              handleSetReminderMinutes={handleSetReminderMinutes}
+            />
           )}
         </div>
 

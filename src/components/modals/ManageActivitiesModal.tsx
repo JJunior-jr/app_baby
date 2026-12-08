@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+  ChevronDown,
   ArrowLeft,
   Plus,
   Trash2,
@@ -293,8 +294,18 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                 <div className="p-3.5 flex items-center justify-between gap-2.5">
                   {/* Left info with min-w-0 so text truncation doesn't push the toggle out */}
                   <div
-                    className="flex items-center space-x-3 cursor-pointer flex-1 min-w-0 select-none"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isEnabled ? isExpanded : undefined}
+                    aria-controls={`intervalo-${act.id}`}
+                    className="flex items-center space-x-3 cursor-pointer flex-1 min-w-0 select-none rounded-xl focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
                     onClick={() => setExpandedId(isExpanded ? null : act.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setExpandedId(isExpanded ? null : act.id);
+                      }
+                    }}
                   >
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-colors shrink-0 border ${
                       isEnabled ? 'bg-[var(--color-dominant)]/25 border-[var(--color-accent)]' : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)]'
@@ -307,11 +318,11 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           {act.name}
                         </h3>
                         {act.isDefault ? (
-                          <span className="text-xs font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
+                          <span className="text-caption font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
                             PADRÃO
                           </span>
                         ) : (
-                          <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
+                          <span className="text-caption font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
                             PERSONALIZADA
                           </span>
                         )}
@@ -321,6 +332,10 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           <span className="text-[var(--color-success)] font-bold flex items-center gap-1 truncate">
                             <BellRing className="w-3 h-3 shrink-0" />
                             <span className="truncate">A cada {formatMinutesHuman(currentMinutes)}</span>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`w-3.5 h-3.5 shrink-0 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                            />
                           </span>
                         ) : (
                           <span className="opacity-70 font-normal truncate">
@@ -372,8 +387,8 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                 </div>
 
                 {/* Expanded Section: Visible when toggle is ON or expanded */}
-                {isEnabled && (
-                  <div className="px-3.5 pb-3.5 pt-1 border-t border-[var(--color-border)] space-y-3">
+                {isEnabled && isExpanded && (
+                  <div id={`intervalo-${act.id}`} className="px-3.5 pb-3.5 pt-1 border-t border-[var(--color-border)] space-y-3">
                     
                     {/* Header of Interval Section */}
                     <div className="flex items-center justify-between text-xs pt-1">

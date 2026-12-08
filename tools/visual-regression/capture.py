@@ -1,6 +1,6 @@
 """Captura telas do app com relógio congelado e animações desligadas.
 Uso: python3 capture.py <porta> <pasta_saida>"""
-import sys, os, datetime
+import sys, os, re, datetime
 from playwright.sync_api import sync_playwright
 FIXED = datetime.datetime(2026, 12, 7, 21, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
 NOANIM = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}"
@@ -33,6 +33,8 @@ def screens(pg):
     yield "notificacoes", lambda: menu("Notificações")
     yield "tema-cores", lambda: menu("Cores 60/30/10")
     yield "calendario", lambda: menu("Calendário")
+    yield "calendario-rotina", lambda: (menu("Calendário"), pg.wait_for_timeout(500), pg.get_by_role("button", name=re.compile(r"^Rotina")).first.click())
+    yield "calendario-alarmes", lambda: (menu("Calendário"), pg.wait_for_timeout(500), pg.get_by_role("button", name=re.compile(r"^Alarmes")).first.click())
     yield "lembretes", lambda: (lista(), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
 if __name__ == '__main__':
     port, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
