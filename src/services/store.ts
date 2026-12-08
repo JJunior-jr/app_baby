@@ -117,12 +117,12 @@ export interface AppState {
 
   // Data Handlers
   loadData: () => Promise<void>;
-  saveBreastfeeding: (data: any) => Promise<void>;
-  saveFormula: (data: any, notes?: string) => Promise<void>;
-  /** Retorna o id da atividade criada. */
-  saveDiaper: (data: any) => Promise<string>;
-  saveSleep: (data: any) => Promise<void>;
-  saveMeal: (data: any) => Promise<void>;
+  /** As ações save* retornam o id da atividade criada (undefined se falhar). */
+  saveBreastfeeding: (data: any) => Promise<string | undefined>;
+  saveFormula: (data: any, notes?: string) => Promise<string | undefined>;
+  saveDiaper: (data: any) => Promise<string | undefined>;
+  saveSleep: (data: any) => Promise<string | undefined>;
+  saveMeal: (data: any) => Promise<string | undefined>;
   quickTrack: (
     type: 'sleep' | 'diaper_xixi' | 'diaper_coco' | 'custom',
     customName?: string
@@ -136,6 +136,37 @@ export interface AppState {
     featureType?: string
   ) => void;
   initStore: () => () => void;
+}
+
+/**
+ * Envolve as ações de registro: confirma o sucesso com "Desfazer" e, em caso de falha,
+ * informa o erro com "Tentar de novo" (Limiar de Doherty e Regra do Pico-Fim).
+ */
+function guardedSave<A extends unknown[]>(
+  fn: (...args: A) => Promise<string>
+): (...args: A) => Promise<string | undefined> {
+  const run = async (...args: A): Promise<string | undefined> => {
+    try {
+      const id = await fn(...args);
+      const act = useAppStore.getState().activities.find((a) => a.id === id);
+      showToast(`Registrado: ${act?.title ?? 'atividade'}`, {
+        tone: 'success',
+        actionLabel: 'Desfazer',
+        onAction: () => void useAppStore.getState().deleteActivity(id),
+      });
+      return id;
+    } catch (err) {
+      console.error('Falha ao salvar registro:', err);
+      showToast('Não foi possível salvar o registro.', {
+        tone: 'error',
+        actionLabel: 'Tentar de novo',
+        durationMs: 8000,
+        onAction: () => void run(...args),
+      });
+      return undefined;
+    }
+  };
+  return run;
 }
 
 // Exclusões adiadas: o item some da tela na hora e só é apagado após o prazo de "Desfazer".
@@ -397,7 +428,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   // Save Breastfeeding
-  saveBreastfeeding: async (data: any) => {
+  saveBreastfeeding: guardedSave(async (data: any) => {
     const now = new Date();
     const dateStr = getBrazilDateString(now);
     const timeStr = getBrazilTimeString(now);
@@ -451,10 +482,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'amamentacao');
-  },
+    return newAct.id;
+  }),
 
   // Save Formula
-  saveFormula: async (data: any, notes?: string) => {
+  saveFormula: guardedSave(async (data: any, notes?: string) => {
     const now = new Date();
     const dateStr = getBrazilDateString(now);
     const timeStr = getBrazilTimeString(now);
@@ -498,10 +530,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'amamentacao');
-  },
+    return newAct.id;
+  }),
 
   // Save Diaper
-  saveDiaper: async (data: any) => {
+  saveDiaper: guardedSave(async (data: any) => {
     const now = new Date();
     const dateStr = getBrazilDateString(now);
     const timeStr = getBrazilTimeString(now);
@@ -530,10 +563,10 @@ export const useAppStore = create<AppState>((set, get) => ({
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'fralda');
     return newAct.id;
-  },
+  }),
 
   // Save Sleep
-  saveSleep: async (data: any) => {
+  saveSleep: guardedSave(async (data: any) => {
     const now = new Date();
     const dateStr = getBrazilDateString(now);
     const timeStr = getBrazilTimeString(now);
@@ -559,10 +592,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'sono');
-  },
+    return newAct.id;
+  }),
 
   // Save Meal
-  saveMeal: async (data: any) => {
+  saveMeal: guardedSave(async (data: any) => {
     const now = new Date();
     const dateStr = getBrazilDateString(now);
     const timeStr = getBrazilTimeString(now);
@@ -587,7 +621,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     await get().loadData();
     get().checkForFeedbackPrompt('activity', 'comeu');
-  },
+    return newAct.id;
+  }),
 
   // Quick Track
   quickTrack: async (type, customName) => {
