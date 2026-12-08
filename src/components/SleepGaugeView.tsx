@@ -321,7 +321,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
               <span className="text-[40px] sm:text-[44px] font-black tracking-tight text-[var(--color-text-primary)] leading-none font-mono">
                 {displayMode === 'clock' ? currentTimeStr : formatTimer(sleepSeconds)}
               </span>
-              <span className="block text-[9.5px] text-[var(--color-accent)] font-bold uppercase tracking-wider font-mono mt-1">
+              <span className="block text-caption text-[var(--color-accent)] font-bold uppercase tracking-wider font-mono mt-1">
                 {displayMode === 'clock' ? 'horário (BR)' : 'cronômetro'}
               </span>
             </div>

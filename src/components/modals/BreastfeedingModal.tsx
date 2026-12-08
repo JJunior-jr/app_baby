@@ -149,7 +149,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 }`}
               >
                 <span className="text-3xl font-black font-mono tracking-tight">{leftMinutes}</span>
-                <span className="text-[11px] font-bold opacity-80 mt-0.5">
+                <span className="text-xs font-bold opacity-80 mt-0.5">
                   {activeSide === 'left' ? 'Amamentando ●' : 'min (tocar)'}
                 </span>
               </button>
@@ -179,7 +179,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 }`}
               >
                 <span className="text-3xl font-black font-mono tracking-tight">{rightMinutes}</span>
-                <span className="text-[11px] font-bold opacity-80 mt-0.5">
+                <span className="text-xs font-bold opacity-80 mt-0.5">
                   {activeSide === 'right' ? 'Amamentando ●' : 'min (tocar)'}
                 </span>
               </button>
@@ -333,7 +333,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{safeLeftover}</span>
                 <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
-                <span className="block text-[9.5px] text-[var(--color-card-text)]/80">
+                <span className="block text-xs text-[var(--color-card-text)]/80">
                   {safeLeftover === 0 ? 'Tomou tudo!' : 'sobra'}
                 </span>
               </div>
@@ -374,7 +374,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                 <span className="text-[var(--color-accent)] text-xs">({consumedPercentage}%)</span>
               </span>
               {safeLeftover === 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] text-[10px] font-bold flex items-center gap-1">
+                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] text-xs font-bold flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   100%
                 </span>
@@ -388,7 +388,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
               />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-[var(--color-card-text)]/80">
+            <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/80">
               <span>Ofertado: <b className="text-[var(--color-card-text)]/80">{offeredMl}ml</b></span>
               <span>Sobrou: <b className="text-[var(--color-card-text)]/80">{safeLeftover}ml</b></span>
               <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl}ml</b></span>

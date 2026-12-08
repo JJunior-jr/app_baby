@@ -305,7 +305,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             Resumo & Status do Bebê
           </span>
           {/* Live pulsing dot */}
-          <span className="inline-flex items-center text-[10px] font-bold text-[var(--color-success)]">
+          <span className="inline-flex items-center text-xs font-bold text-[var(--color-success)]">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse mr-1.5 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             Ao Vivo
           </span>
@@ -333,7 +333,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             {/* Live Timer 1: Tempo sem mamar */}
             <div className="relative overflow-hidden rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm">
               <div className="flex items-center justify-between mb-1.5 relative z-10">
-                <span className="text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
+                <span className="text-caption font-bold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
                   <Baby className="w-3 h-3 text-purple-400" />
                   Sem mamar
                 </span>
@@ -344,12 +344,12 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                 <span className="text-lg font-black text-[var(--color-text-primary)] tracking-tight">
                   {liveDynamicMetrics.timeWithoutFeeding.formatted}
                 </span>
-                <span className="text-[10.5px] font-semibold text-[var(--color-text-secondary)]">
+                <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                   atrás
                 </span>
               </div>
 
-              <div className="mt-1 flex items-center text-[10px] text-[var(--color-text-secondary)] relative z-10">
+              <div className="mt-1 flex items-center text-xs text-[var(--color-text-secondary)] relative z-10">
                 <Clock className="w-2.5 h-2.5 mr-1 text-[var(--color-accent)] shrink-0" />
                 <span className="truncate">
                   Última às{' '}
@@ -364,7 +364,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             <div className="relative overflow-hidden rounded-xl p-2.5 flex flex-col justify-between border border-[var(--color-border)] bg-[var(--color-dominant)] shadow-sm">
               <div className="flex items-center justify-between mb-1.5">
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
+                  className={`text-caption font-bold uppercase tracking-wider flex items-center gap-1 ${
                     liveDynamicMetrics.liveSleepStatus.isSleeping
                       ? 'text-[var(--color-accent)]'
                       : 'text-[var(--color-warning)]'
@@ -392,14 +392,14 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                 <span className="text-lg font-black text-[var(--color-text-primary)] font-mono tracking-tight">
                   {liveDynamicMetrics.liveSleepStatus.formattedTime}
                 </span>
-                <span className="text-[10.5px] font-semibold text-[var(--color-text-secondary)]">
+                <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                   {liveDynamicMetrics.liveSleepStatus.isSleeping
                     ? 'de sono'
                     : 'ativo'}
                 </span>
               </div>
 
-              <div className="mt-1 flex items-center text-[10px] text-[var(--color-text-secondary)]">
+              <div className="mt-1 flex items-center text-xs text-[var(--color-text-secondary)]">
                 <Timer className="w-2.5 h-2.5 mr-1 text-[var(--color-text-secondary)] shrink-0" />
                 <span className="truncate">
                   {liveDynamicMetrics.liveSleepStatus.isSleeping
@@ -422,12 +422,12 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                   <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
                     <Droplets className="w-3 h-3 text-cyan-400" />
                   </div>
-                  <span className="text-[10.5px] font-bold text-[var(--color-card-text)]">
+                  <span className="text-xs font-bold text-[var(--color-card-text)] whitespace-nowrap truncate">
                     Alimentação
                   </span>
                 </div>
                 {nutritionMetrics.totalOfferedMl > 0 && (
-                  <span className="text-[10px] font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md">
+                  <span className="text-caption font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
                     {nutritionMetrics.percentage}%
                   </span>
                 )}
@@ -435,16 +435,16 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
 
               <div className="space-y-1 relative z-10">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[var(--color-card-text)]/75 text-[10px]">Ofertado:</span>
-                  <span className="font-extrabold text-[var(--color-card-text)]">
+                  <span className="text-[var(--color-card-text)]/75 text-xs">Ofertado:</span>
+                  <span className="font-extrabold text-[var(--color-card-text)] whitespace-nowrap shrink-0 text-right">
                     {nutritionMetrics.totalOfferedMl > 0
                       ? `${nutritionMetrics.totalOfferedMl} ml`
                       : '0 ml'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[var(--color-card-text)]/75 text-[10px]">Consumido:</span>
-                  <span className="font-extrabold text-[var(--color-accent)]">
+                  <span className="text-[var(--color-card-text)]/75 text-xs">Consumido:</span>
+                  <span className="font-extrabold text-[var(--color-accent)] whitespace-nowrap shrink-0 text-right">
                     {nutritionMetrics.totalConsumedMl > 0
                       ? `${nutritionMetrics.totalConsumedMl} ml`
                       : '0 ml'}
@@ -468,7 +468,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
 
               {/* Extra note if peito */}
               {nutritionMetrics.breastfeedCount > 0 && (
-                <div className="mt-1.5 text-[9px] text-[var(--color-accent)] font-medium truncate relative z-10">
+                <div className="mt-1.5 text-xs text-[var(--color-accent)] font-medium truncate relative z-10">
                   + {nutritionMetrics.breastfeedCount}x peito (
                   {nutritionMetrics.breastMinutes} min)
                 </div>
@@ -482,31 +482,31 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                   <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-warning)]">
                     <Moon className="w-3 h-3 text-amber-400" />
                   </div>
-                  <span className="text-[10.5px] font-bold text-[var(--color-card-text)]">
+                  <span className="text-xs font-bold text-[var(--color-card-text)] whitespace-nowrap truncate">
                     Sono & Vigília
                   </span>
                 </div>
-                <span className="text-[10px] font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md">
+                <span className="text-caption font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
                   24h
                 </span>
               </div>
 
               <div className="space-y-1 relative z-10">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[var(--color-card-text)]/75 text-[10px] flex items-center gap-1">
+                  <span className="text-[var(--color-card-text)]/75 text-xs flex items-center gap-1 min-w-0">
                     <Moon className="w-2.5 h-2.5 text-amber-400" />
                     Sono Total:
                   </span>
-                  <span className="font-extrabold text-[var(--color-warning)]">
+                  <span className="font-extrabold text-[var(--color-warning)] whitespace-nowrap shrink-0 text-right">
                     {sleepMetrics.sleepFormatted}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[var(--color-card-text)]/75 text-[10px] flex items-center gap-1">
+                  <span className="text-[var(--color-card-text)]/75 text-xs flex items-center gap-1 min-w-0">
                     <Sun className="w-2.5 h-2.5 text-emerald-400" />
                     Acordado Total:
                   </span>
-                  <span className="font-extrabold text-[var(--color-success)]">
+                  <span className="font-extrabold text-[var(--color-success)] whitespace-nowrap shrink-0 text-right">
                     {sleepMetrics.awakeFormatted}
                   </span>
                 </div>
@@ -526,9 +526,9 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                 />
               </div>
 
-              <div className="mt-1.5 flex justify-between text-[9px] text-[var(--color-card-text)]/75 relative z-10">
-                <span>{sleepMetrics.sleepPercent}% sono</span>
-                <span>{sleepMetrics.awakePercent}% acordado</span>
+              <div className="mt-1.5 flex flex-wrap justify-between gap-x-2 text-xs text-[var(--color-card-text)]/75 relative z-10">
+                <span className="whitespace-nowrap">{sleepMetrics.sleepPercent}% sono</span>
+                <span className="whitespace-nowrap">{sleepMetrics.awakePercent}% acordado</span>
               </div>
             </div>
           </div>

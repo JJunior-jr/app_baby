@@ -67,7 +67,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
               <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight">
                 {header.title}
               </h2>
-              <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">{header.subtitle}</p>
+              <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">{header.subtitle}</p>
             </div>
           </div>
 

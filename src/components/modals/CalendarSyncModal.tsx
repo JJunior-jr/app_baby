@@ -196,11 +196,11 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Integração de Calendário</span>
-                <span className="text-[var(--color-success)] text-[9px] font-black uppercase tracking-wider">
+                <span className="text-[var(--color-success)] text-caption font-black uppercase tracking-wider">
                   Celular
                 </span>
               </h2>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Google Agenda, Microsoft Outlook & Calendário do Celular
               </p>
             </div>
@@ -236,7 +236,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                     }
                   : undefined
               }
-              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-[11px] ${
+              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-xs ${
                 activeTab === 'providers' ? 'shadow' : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]/80'
               }`}
             >
@@ -254,7 +254,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                     }
                   : undefined
               }
-              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-[11px] ${
+              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-xs ${
                 activeTab === 'events' ? 'shadow' : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]/80'
               }`}
             >
@@ -272,7 +272,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                     }
                   : undefined
               }
-              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-[11px] ${
+              className={`py-1.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer text-xs ${
                 activeTab === 'preferences' ? 'shadow' : 'text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)]/80'
               }`}
             >
@@ -289,13 +289,13 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
               <Clock className="w-3.5 h-3.5 text-[var(--color-success)]" />
             </div>
             <div>
-              <div className="font-bold text-[11px] text-[var(--color-card-text)] flex items-center gap-1.5 leading-tight">
+              <div className="font-bold text-xs text-[var(--color-card-text)] flex items-center gap-1.5 leading-tight">
                 <span>Relógio & Calendário Sincronizados</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[var(--color-success)]/15 text-[var(--color-success)] border border-[var(--color-success)]/40 font-mono font-bold">
+                <span className="text-xs px-1.5 py-0.2 rounded-full bg-[var(--color-success)]/15 text-[var(--color-success)] border border-[var(--color-success)]/40 font-mono font-bold">
                   {getBrazilTimeString()}
                 </span>
               </div>
-              <span className="text-[10px] text-[var(--color-card-text)]/70 block font-mono">
+              <span className="text-xs text-[var(--color-card-text)]/70 block font-mono">
                 Fuso: {activeTz} · {getBrazilDateString()}
               </span>
             </div>
@@ -304,7 +304,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             type="button"
             onClick={handleSyncGeoTimezone}
             disabled={isGeoSyncing}
-            className="px-2.5 py-1 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 border border-[var(--color-success)]/40 text-[10px] font-bold text-[var(--color-success)] transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
+            className="px-2.5 py-1 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 border border-[var(--color-success)]/40 text-xs font-bold text-[var(--color-success)] transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
           >
             <RefreshCw className={`w-3 h-3 ${isGeoSyncing ? 'animate-spin' : ''}`} />
             <span>{isGeoSyncing ? 'Buscando...' : 'GPS Sync'}</span>
@@ -329,7 +329,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
                   <span>Sincronize com a sua rotina no smartphone</span>
                 </div>
-                <p className="text-[11px] text-[var(--color-card-text)]/80 leading-relaxed">
+                <p className="text-xs text-[var(--color-card-text)]/80 leading-relaxed">
                   Receba alertas pontuais no seu relógio ou telefone para as janelas de sono,
                   mamadas, banho relaxante e consultas médicas.
                 </p>
@@ -353,12 +353,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                       <div className="flex items-center gap-1.5">
                         <h3 className="text-xs font-bold text-[var(--color-card-text)]">Google Calendar</h3>
                         {settings.googleConnected && (
-                          <span className="text-[var(--color-accent)] text-[10px] font-semibold">
+                          <span className="text-[var(--color-accent)] text-xs font-semibold">
                             ● Conectado
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-[var(--color-card-text)]/80">Google Agenda no Android e Web</p>
+                      <p className="text-xs text-[var(--color-card-text)]/80">Google Agenda no Android e Web</p>
                     </div>
                   </div>
 
@@ -375,8 +375,8 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--color-border)]/5 text-[var(--color-card-text)]/80">
-                  <span className="text-[10px] text-[var(--color-card-text)]/80">
+                <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--color-border)]/5 text-[var(--color-card-text)]/80">
+                  <span className="text-xs text-[var(--color-card-text)]/80">
                     Sincronização direta via Web Intent & Link Oficial
                   </span>
                   <button
@@ -407,12 +407,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                       <div className="flex items-center gap-1.5">
                         <h3 className="text-xs font-bold text-[var(--color-card-text)]">Microsoft Outlook</h3>
                         {settings.microsoftConnected && (
-                          <span className="text-[var(--color-accent)] text-[10px] font-semibold">
+                          <span className="text-[var(--color-accent)] text-xs font-semibold">
                             ● Conectado
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-[var(--color-card-text)]/70">Outlook, Hotmail & Office 365</p>
+                      <p className="text-xs text-[var(--color-card-text)]/70">Outlook, Hotmail & Office 365</p>
                     </div>
                   </div>
 
@@ -429,8 +429,8 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[var(--color-border)] text-[var(--color-card-text)]/75">
-                  <span className="text-[10px] text-[var(--color-card-text)]/70">
+                <div className="flex items-center justify-between text-xs pt-1 border-t border-[var(--color-border)] text-[var(--color-card-text)]/75">
+                  <span className="text-xs text-[var(--color-card-text)]/70">
                     Deeplink com suporte a Outlook Desktop e Web
                   </span>
                   <button
@@ -463,12 +463,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                           Calendário Nativo do Android / iOS
                         </h3>
                         {settings.androidConnected && (
-                          <span className="text-[var(--color-success)] text-[10px] font-semibold">
+                          <span className="text-[var(--color-success)] text-xs font-semibold">
                             ● Pronto
                           </span>
                         )}
                       </div>
-                      <p className="text-[10px] text-[var(--color-card-text)]/80">
+                      <p className="text-xs text-[var(--color-card-text)]/80">
                         Samsung Calendar, Xiaomi, Apple Calendar (.ics)
                       </p>
                     </div>
@@ -485,12 +485,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </button>
                 </div>
 
-                <p className="text-[10.5px] text-[var(--color-card-text)]/80 mb-2 leading-relaxed">
+                <p className="text-xs text-[var(--color-card-text)]/80 mb-2 leading-relaxed">
                   Exporta todos os horários da rotina com alarmes configurados para 15 min antes,
                   direto para o aplicativo de agenda nativo do seu smartphone.
                 </p>
 
-                <div className="p-2 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-[10px] text-[var(--color-success)]">
+                <div className="p-2 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-xs text-[var(--color-success)]">
                   <span className="flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-success)]" />
                     Formato universal padrão RFC 5545 compatível com qualquer celular
@@ -509,7 +509,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                 <button
                   type="button"
                   onClick={handleExportAllToAndroid}
-                  className="text-[var(--color-success)] hover:text-[var(--color-success)] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-[var(--color-success)] hover:text-[var(--color-success)] text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Download className="w-3 h-3" />
                   <span>Sincronizar Todos (.ics)</span>
@@ -530,12 +530,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[var(--color-card-text)]">{ev.title}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/40 text-[10px] font-mono text-[var(--color-accent)] border border-[var(--color-border)]/5">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/40 text-xs font-mono text-[var(--color-accent)] border border-[var(--color-border)]/5">
                           {ev.startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} -{' '}
                           {ev.endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
-                      <p className="text-[10px] text-[var(--color-card-text)]/80 mt-1">{ev.description}</p>
+                      <p className="text-xs text-[var(--color-card-text)]/80 mt-1">{ev.description}</p>
                     </div>
 
                     {/* Botões rápidos por evento */}
@@ -543,7 +543,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'google')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-[9.5px] font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Enviar para Google Calendar"
                       >
                         <span>Google</span>
@@ -552,7 +552,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'microsoft')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-[9.5px] font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Enviar para Microsoft Outlook"
                       >
                         <span>Outlook</span>
@@ -561,7 +561,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'android')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-success)]/30 hover:bg-[var(--color-success)]/50 text-[var(--color-success)] text-[9.5px] font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-success)]/30 hover:bg-[var(--color-success)]/50 text-[var(--color-success)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Abrir no Calendário do Android"
                       >
                         <span>Android (.ics)</span>
@@ -590,7 +590,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
                 <div className="space-y-2">
                   <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-[11px] text-[var(--color-card-text)]/80 flex items-center gap-2">
+                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
                       <span>😴</span>
                       <span>Janelas de Sono & Sonecas</span>
                     </span>
@@ -603,7 +603,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </label>
 
                   <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-[11px] text-[var(--color-card-text)]/80 flex items-center gap-2">
+                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
                       <span>🍼</span>
                       <span>Mamadas & Horários de Refeição</span>
                     </span>
@@ -616,7 +616,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </label>
 
                   <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-[11px] text-[var(--color-card-text)]/80 flex items-center gap-2">
+                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
                       <span>🛁</span>
                       <span>Ritual de Banho & Relaxamento</span>
                     </span>
@@ -629,7 +629,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                   </label>
 
                   <label className="flex items-center justify-between p-2 rounded-xl bg-[var(--color-dominant)]/30 cursor-pointer">
-                    <span className="text-[11px] text-[var(--color-card-text)]/80 flex items-center gap-2">
+                    <span className="text-xs text-[var(--color-card-text)]/80 flex items-center gap-2">
                       <span>🩺</span>
                       <span>Consultas Pediátricas & Vacinas</span>
                     </span>
@@ -668,7 +668,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
                         key={mins}
                         type="button"
                         onClick={() => handleSetReminderMinutes(mins)}
-                        className={`py-1.5 rounded-xl font-bold text-[10px] transition cursor-pointer ${
+                        className={`py-1.5 rounded-xl font-bold text-xs transition cursor-pointer ${
                           isSelected
                             ? 'bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
                             : 'bg-[var(--color-dominant)]/30 text-[var(--color-card-text)]/80 hover:bg-[var(--color-dominant)]/50 border border-[var(--color-border)]/5'

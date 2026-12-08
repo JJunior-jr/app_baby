@@ -190,7 +190,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                   {failedImages[photo.id] ? (
                     <div className="w-full h-full flex flex-col items-center justify-center p-3 text-[var(--color-text-secondary)] bg-[var(--color-dominant)]">
                       <ImageOff className="w-6 h-6 mb-1" />
-                      <span className="text-[11px] text-center line-clamp-2">{photo.caption}</span>
+                      <span className="text-xs text-center line-clamp-2">{photo.caption}</span>
                     </div>
                   ) : (
                     <img
@@ -206,7 +206,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                   <p className="text-xs font-medium text-[var(--color-card-text)] line-clamp-2 leading-snug">
                     {photo.caption}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] text-[var(--color-card-text)]/70 tabular-nums pt-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/70 tabular-nums pt-1">
                     <span>{photo.takenAt} · {photo.createdBy}</span>
                     {!readOnly && onDeletePhoto && (
                       <button
@@ -399,7 +399,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
                 <div className="p-3 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div>
                     <p className="text-xs text-[var(--color-card-text)]/80 line-clamp-2">{album.description}</p>
-                    <p className="text-[11px] text-[var(--color-card-text)]/65 mt-1 tabular-nums">
+                    <p className="text-xs text-[var(--color-card-text)]/65 mt-1 tabular-nums">
                       {totalPhotos} {totalPhotos === 1 ? 'foto' : 'fotos'} · Criado em {album.createdAt.slice(0, 10)}
                     </p>
                   </div>

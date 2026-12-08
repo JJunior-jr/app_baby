@@ -126,7 +126,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 <span>Playlist de Ruído Branco</span>
                 <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
               </h2>
-              <p className="text-[11px] text-[var(--color-text-secondary)] font-medium">
+              <p className="text-xs text-[var(--color-text-secondary)] font-medium">
                 Escolha o som calmante ideal para o bebê dormir
               </p>
             </div>
@@ -153,13 +153,13 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                     {currentTrack.name}
                   </span>
                   {isPlaying && (
-                    <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold tracking-wider uppercase flex items-center gap-1">
+                    <span className="text-caption px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold tracking-wider uppercase flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse" />
                       Tocando
                     </span>
                   )}
                 </div>
-                <p className="text-[10.5px] text-[var(--color-card-text)]/70 truncate">
+                <p className="text-xs text-[var(--color-card-text)]/70 truncate">
                   {currentTrack.tag}
                 </p>
               </div>
@@ -212,12 +212,12 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
           {/* Volume Slider & Timer Controls */}
           <div className="mt-3 pt-2.5 border-t border-[var(--color-border)] space-y-2.5">
             {/* Background playback status */}
-            <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-[10.5px]">
+            <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-xs">
               <div className="flex items-center space-x-1.5 text-[var(--color-text-primary)]">
                 <Smartphone className="w-3.5 h-3.5 shrink-0 text-[var(--color-accent)]" />
                 <span className="font-semibold">Segundo plano & Tela de bloqueio ativo</span>
               </div>
-              <span className="text-[10px] text-[var(--color-success)] font-bold">
+              <span className="text-xs text-[var(--color-success)] font-bold">
                 ● Media Session
               </span>
             </div>
@@ -247,14 +247,14 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 className="flex-1 h-1.5 bg-[var(--color-dominant)] rounded-lg appearance-none cursor-pointer accent-[var(--color-accent)]"
                 aria-label="Volume do ruído branco"
               />
-              <span className="text-[11px] font-mono text-[var(--color-card-text)]/70 w-8 text-right">
+              <span className="text-xs font-mono text-[var(--color-card-text)]/70 w-8 text-right">
                 {Math.round(volume * 100)}%
               </span>
             </div>
 
             {/* Timer Pills */}
             <div className="flex items-center justify-between gap-1.5 pt-1">
-              <div className="flex items-center space-x-1 text-[var(--color-card-text)]/75 text-[10.5px]">
+              <div className="flex items-center space-x-1 text-[var(--color-card-text)]/75 text-xs">
                 <Clock className="w-3 h-3 text-[var(--color-warning)]" />
                 <span>Timer:</span>
                 {remainingSeconds !== null && (
@@ -271,7 +271,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                       key={`timer-${opt.label}`}
                       type="button"
                       onClick={() => handleSelectTimer(opt.minutes)}
-                      className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer active:scale-95 ${
+                      className={`px-2 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer active:scale-95 ${
                         isSelected
                           ? 'bg-[var(--color-warning)] text-[var(--color-card-text)]/80 font-extrabold shadow-xs'
                           : 'bg-[var(--color-dominant)]/60 hover:bg-[var(--color-dominant)] text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)] border border-[var(--color-border)]'
@@ -289,10 +289,10 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         {/* Track Playlist (6 options) */}
         <div className="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5 max-h-[46vh]">
           <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">
+            <span className="text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">
               Escolha uma Opção ({WHITE_NOISE_TRACKS.length} sons):
             </span>
-            <span className="text-[10px] text-[var(--color-accent)]">Toque para trocar</span>
+            <span className="text-xs text-[var(--color-accent)]">Toque para trocar</span>
           </div>
 
           {WHITE_NOISE_TRACKS.map((track) => {
@@ -332,7 +332,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                         {track.name}
                       </h3>
                       <span
-                        className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
+                        className={`text-caption px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
                           isSelected
                             ? 'bg-[var(--color-secondary)]/15 text-[var(--color-card-text)]'
                             : 'bg-[var(--color-dominant)]/50 text-[var(--color-card-text)]/70'
@@ -342,7 +342,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                       </span>
                     </div>
                     <p
-                      className={`text-[10.5px] mt-0.5 leading-snug line-clamp-1 ${
+                      className={`text-xs mt-0.5 leading-snug line-clamp-1 ${
                         isSelected ? 'text-[var(--color-card-text)]/75' : 'text-[var(--color-card-text)]/70'
                       }`}
                     >
@@ -375,7 +375,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         </div>
 
         {/* Bottom Helpful Note */}
-        <div className="mt-3 pt-2.5 border-t border-[var(--color-border)] flex items-center space-x-2 text-[var(--color-text-secondary)] text-[10.5px]">
+        <div className="mt-3 pt-2.5 border-t border-[var(--color-border)] flex items-center space-x-2 text-[var(--color-text-secondary)] text-xs">
           <Info className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
           <p className="leading-tight">
             O som continua tocando mesmo fechando esta janela enquanto o aplicativo estiver aberto.

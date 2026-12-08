@@ -248,12 +248,12 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
             <h1 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-1.5">
               <span>Gerenciar Atividades & Lembretes</span>
               {activeRemindersCount > 0 && (
-                <span className="text-[var(--color-accent)] text-[10px] font-bold">
+                <span className="text-[var(--color-accent)] text-xs font-bold">
                   ({activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''})
                 </span>
               )}
             </h1>
-            <span className="text-[10px] text-[var(--color-text-secondary)]">Configure intervalos de lembretes e alertas para cada atividade</span>
+            <span className="text-xs text-[var(--color-text-secondary)]">Configure intervalos de lembretes e alertas para cada atividade</span>
           </div>
         </header>
 
@@ -265,7 +265,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
             <div className="w-7 h-7 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
-            <div className="text-[11px] opacity-90 leading-relaxed">
+            <div className="text-xs opacity-90 leading-relaxed">
               <span className="font-bold opacity-100">Lembretes automáticos: </span>
               Ative o toggle nas atividades para receber alertas nos intervalos recomendados. Isso ajuda a acompanhar a rotina e não perder horários cruciais.
             </div>
@@ -307,11 +307,11 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           {act.name}
                         </h3>
                         {act.isDefault ? (
-                          <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
+                          <span className="text-xs font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
                             PADRÃO
                           </span>
                         ) : (
-                          <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
+                          <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
                             PERSONALIZADA
                           </span>
                         )}
@@ -381,7 +381,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                         <Clock className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                         <span>Intervalo da Notificação:</span>
                       </span>
-                      <span className="text-[11px] opacity-75 font-medium">
+                      <span className="text-xs opacity-75 font-medium">
                         Repetir a cada
                       </span>
                     </div>
@@ -405,7 +405,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           >
                             <span className="text-xs">{preset.label}</span>
                             {isRecommended && (
-                              <span className={`text-[8.5px] font-extrabold tracking-tight ${
+                              <span className={`text-caption font-extrabold tracking-tight whitespace-nowrap ${
                                 isSelected ? 'opacity-90' : 'text-[var(--color-warning)]'
                               }`}>
                                 ★ Recomendado
@@ -426,7 +426,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                         }`}
                       >
                         <span>Personalizado</span>
-                        <span className="text-[8.5px] opacity-80">Definir min</span>
+                        <span className="text-caption opacity-80 whitespace-nowrap">Definir min</span>
                       </button>
                     </div>
 
@@ -437,7 +437,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           <label htmlFor={`custom-min-${act.id}`} className="font-bold">
                             Tempo em minutos:
                           </label>
-                          <span className="text-[10px] text-[var(--color-text-secondary)]">
+                          <span className="text-xs text-[var(--color-text-secondary)]">
                             Ex: 60 min = 1h, 120 min = 2h
                           </span>
                         </div>
@@ -467,7 +467,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
                         {/* Quick increment buttons */}
                         <div className="flex items-center gap-1.5 pt-1">
-                          <span className="text-[10px] text-[var(--color-text-secondary)]">Ajuste rápido:</span>
+                          <span className="text-xs text-[var(--color-text-secondary)]">Ajuste rápido:</span>
                           {[
                             { label: '-15m', diff: -15 },
                             { label: '+15m', diff: 15 },
@@ -478,7 +478,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                               key={step.label}
                               type="button"
                               onClick={() => handleCustomMinutesChange(act, (reminderConfig.customMinutes || 60) + step.diff)}
-                              className="px-2 py-1 rounded-md bg-[var(--color-secondary)] border border-[var(--color-border)] text-[10px] font-bold text-[var(--color-card-text)] hover:opacity-85 transition cursor-pointer"
+                              className="px-2 py-1 rounded-md bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-bold text-[var(--color-card-text)] hover:opacity-85 transition cursor-pointer"
                             >
                               {step.label}
                             </button>
@@ -490,7 +490,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     {/* Pediatric Objective / Purpose Callout */}
                     <div className="bg-[var(--color-dominant)]/15 border border-[var(--color-border)] rounded-xl p-2.5 flex items-start space-x-2">
                       <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning)] shrink-0 mt-0.5" />
-                      <div className="text-[10.5px] opacity-85 leading-snug">
+                      <div className="text-xs opacity-85 leading-snug">
                         <span className="font-bold text-[var(--color-warning)]">Objetivo da notificação: </span>
                         {reminderConfig.objectiveExplanation ||
                           'Garante acompanhamento regular dos horários e mantém a rotina previsível para a criança.'}

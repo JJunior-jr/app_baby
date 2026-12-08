@@ -96,30 +96,30 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)] block">60% Dominante</span>
+                  <span className="text-caption font-bold uppercase tracking-wider text-[var(--color-accent)] block">60% Dominante</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.dominant }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.dominant}</span>
                   </div>
-                  <p className="text-[11px] text-[var(--color-card-text)]/70">Canvas e fundo geral da aplicação.</p>
+                  <p className="text-xs text-[var(--color-card-text)]/70">Canvas e fundo geral da aplicação.</p>
                 </div>
 
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)] block">30% Estrutura</span>
+                  <span className="text-caption font-bold uppercase tracking-wider text-[var(--color-accent)] block">30% Estrutura</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.secondary }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.secondary}</span>
                   </div>
-                  <p className="text-[11px] text-[var(--color-card-text)]/70">Cards, superfícies e navegação.</p>
+                  <p className="text-xs text-[var(--color-card-text)]/70">Cards, superfícies e navegação.</p>
                 </div>
 
                 <div className="bg-[var(--color-secondary)] p-3.5 rounded-xl border border-[var(--color-border)] space-y-2 text-[var(--color-card-text)]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-success)] block">10% Destaque</span>
+                  <span className="text-caption font-bold uppercase tracking-wider text-[var(--color-success)] block">10% Destaque</span>
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg border border-[var(--color-border)]" style={{ backgroundColor: currentPalette.accent }} />
                     <span className="text-xs font-mono text-[var(--color-card-text)]">{currentPalette.accent}</span>
                   </div>
-                  <p className="text-[11px] text-[var(--color-card-text)]/70">CTAs, botões primários e ênfases.</p>
+                  <p className="text-xs text-[var(--color-card-text)]/70">CTAs, botões primários e ênfases.</p>
                 </div>
               </div>
 
@@ -216,7 +216,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                   <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">1. Cores Desconectadas Eliminadas</h4>
-                    <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
                       Todas as variáveis CSS (`--color-dominant`, `--color-secondary`, `--color-accent`) estão conectadas ao `themeService` e aplicadas globalmente.
                     </p>
                   </div>
@@ -226,7 +226,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                   <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">2. Estados de Componentes Padronizados</h4>
-                    <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
                       Classes unificadas para Default, Hover, Active, Focus e Disabled implementadas em `src/index.css` e aplicadas em todos os componentes e modais.
                     </p>
                   </div>
@@ -236,7 +236,7 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                   <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-[var(--color-text-primary)]">3. Emojis Substituídos por Ícones SVG</h4>
-                    <p className="text-[11px] text-[var(--color-text-secondary)] mt-0.5">
+                    <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
                       Mais de 100 emojis antigos foram substituídos por ícones profissionais `lucide-react` padronizados.
                     </p>
                   </div>

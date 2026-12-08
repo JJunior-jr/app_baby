@@ -111,11 +111,11 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Permissões & Diagnóstico</span>
-                <span className="text-[var(--color-accent)] text-[10px] font-bold">
+                <span className="text-[var(--color-accent)] text-xs font-bold">
                   · 2026 Ready
                 </span>
               </h2>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Compatibilidade e saúde das notificações do aparelho
               </p>
             </div>
@@ -148,11 +148,11 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                 <Smartphone className="w-4 h-4 text-[var(--color-success)]" />
                 <span>Dispositivo Móvel Diagnosticado</span>
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] text-[var(--color-success)] font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] text-[var(--color-success)] font-mono">
                 {diagnostics?.isOnline ? 'Online 🟢' : 'Offline 🟡'}
               </span>
             </div>
-            <p className="text-[10.5px] text-[var(--color-card-text)]/75 leading-relaxed">
+            <p className="text-xs text-[var(--color-card-text)]/75 leading-relaxed">
               O Baby John foi projetado para funcionar sem falhas tanto em celulares novos de 2026
               (telas flexíveis e proporções modernas) quanto em modelos clássicos.
             </p>
@@ -164,7 +164,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
               <h3 className="text-xs font-bold text-[var(--color-text-primary)] uppercase tracking-wider">
                 1. Permissões Habilitadas pelo Cuidador
               </h3>
-              <span className="text-[10px] text-[var(--color-text-secondary)]">Em tempo de uso</span>
+              <span className="text-xs text-[var(--color-text-secondary)]">Em tempo de uso</span>
             </div>
 
             {items
@@ -200,20 +200,20 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-[var(--color-card-text)] truncate">{item.title}</span>
                           {isGranted ? (
-                            <span className="text-[10px] text-[var(--color-success)] font-bold">
+                            <span className="text-xs text-[var(--color-success)] font-bold">
                               ● Ativo
                             </span>
                           ) : isDenied ? (
-                            <span className="text-[10px] text-[var(--color-danger)] font-bold">
+                            <span className="text-xs text-[var(--color-danger)] font-bold">
                               ● Bloqueado
                             </span>
                           ) : (
-                            <span className="text-[10px] text-[var(--color-warning)] font-bold">
+                            <span className="text-xs text-[var(--color-warning)] font-bold">
                               ● Pendente
                             </span>
                           )}
                         </div>
-                        <p className="text-[10px] text-[var(--color-card-text)]/70 truncate">{item.description}</p>
+                        <p className="text-xs text-[var(--color-card-text)]/70 truncate">{item.description}</p>
                       </div>
                     </div>
 
@@ -232,7 +232,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <button
                           type="button"
                           onClick={handleTestSound}
-                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
                         >
                           <Play className="w-2.5 h-2.5 fill-current" />
                           <span>Ouvir</span>
@@ -243,7 +243,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                         <button
                           type="button"
                           onClick={handleTestVibration}
-                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)]/20 hover:bg-[var(--color-accent)]/30 text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
                         >
                           <Play className="w-2.5 h-2.5 fill-current" />
                           <span>Vibrar</span>
@@ -257,7 +257,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                             onClose();
                             if (onOpenCalendarSync) onOpenCalendarSync();
                           }}
-                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 text-[var(--color-success)] border border-[var(--color-success)]/30 font-bold text-[11px] transition cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 text-[var(--color-success)] border border-[var(--color-success)]/30 font-bold text-xs transition cursor-pointer"
                         >
                           Acessar
                         </button>
@@ -274,7 +274,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
               <h3 className="text-xs font-bold text-[var(--color-text-primary)] uppercase tracking-wider">
                 2. Recursos Ativos na Instalação
               </h3>
-              <span className="text-[10px] text-[var(--color-text-secondary)]">Automático</span>
+              <span className="text-xs text-[var(--color-text-secondary)]">Automático</span>
             </div>
 
             {/* Offline Storage */}
@@ -291,12 +291,12 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                 </div>
                 <div>
                   <h4 className="font-bold text-[var(--color-card-text)]">Armazenamento Offline Imediato</h4>
-                  <p className="text-[10px] text-[var(--color-card-text)]/70">
+                  <p className="text-xs text-[var(--color-card-text)]/70">
                     Dados salvos mesmo sem sinal no quarto
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] text-[var(--color-success)] font-bold">
+              <span className="text-xs text-[var(--color-success)] font-bold">
                 ● 100% Pronto
               </span>
             </div>
@@ -316,7 +316,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                   </div>
                   <div>
                     <h4 className="font-bold text-[var(--color-card-text)]">Ajuste de Bateria em Segundo Plano</h4>
-                    <p className="text-[10px] text-[var(--color-card-text)]/70">
+                    <p className="text-xs text-[var(--color-card-text)]/70">
                       Evita que Xiaomi, Samsung ou Motorola durmam os alarmes
                     </p>
                   </div>
@@ -324,14 +324,14 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                 <button
                   type="button"
                   onClick={() => setShowBatteryHelp(!showBatteryHelp)}
-                  className="text-[var(--color-accent)] hover:opacity-80 text-[11px] font-bold underline cursor-pointer"
+                  className="text-[var(--color-accent)] hover:opacity-80 text-xs font-bold underline cursor-pointer"
                 >
                   {showBatteryHelp ? 'Ocultar' : 'Como Ajustar'}
                 </button>
               </div>
 
               {showBatteryHelp && (
-                <div className="p-2.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-[10.5px] text-[var(--color-text-secondary)] space-y-1.5 animate-in fade-in">
+                <div className="p-2.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-xs text-[var(--color-text-secondary)] space-y-1.5 animate-in fade-in">
                   <p className="font-semibold text-[var(--color-text-primary)]">
                     Para garantir que o alarme toque mesmo com a tela bloqueada por horas:
                   </p>
@@ -347,7 +347,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
 
           {/* Device Telemetry info */}
           {diagnostics && (
-            <div className="p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] text-[9.5px] text-[var(--color-card-text)]/70 flex items-center justify-between">
+            <div className="p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)]/70 flex items-center justify-between">
               <span>Dimensões de Tela: {diagnostics.screenProportion}</span>
               <span>Modo PWA: {diagnostics.isPWA ? 'Sim (Tela Cheia)' : 'Navegador'}</span>
             </div>

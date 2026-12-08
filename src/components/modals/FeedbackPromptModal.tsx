@@ -114,11 +114,11 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Avaliar Experiência</span>
-                <span className="text-[var(--color-accent)] text-[10px] font-bold">
+                <span className="text-[var(--color-accent)] text-xs font-bold">
                   · Melhorias Contínuas
                 </span>
               </h2>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Sua opinião orienta os próximos passos do Baby John
               </p>
             </div>
@@ -158,7 +158,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
                   <span>{triggerContext.headline}</span>
                 </div>
-                <p className="text-[11px] text-[var(--color-card-text)]/75 leading-snug">
+                <p className="text-xs text-[var(--color-card-text)]/75 leading-snug">
                   {triggerContext.subheadline}
                 </p>
               </div>
@@ -193,7 +193,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                   );
                 })}
               </div>
-              <p className="text-[10px] text-[var(--color-text-secondary)]">
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 {rating === 5 && 'Adorando! Prático e intuitivo ❤️'}
                 {rating === 4 && 'Muito bom, com pequenos ajustes 👍'}
                 {rating === 3 && 'Razoável, precisa de melhorias ⚖️'}
@@ -219,7 +219,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => setCategory(item.id as any)}
-                      className={`p-2 rounded-xl border text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
+                      className={`p-2 rounded-xl border text-xs font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
                         isSelected
                           ? 'bg-[var(--color-accent)]/20 border-[var(--color-accent)] text-[var(--color-text-primary)] shadow-xs'
                           : 'bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-card-text)]/75 hover:text-[var(--color-card-text)]'

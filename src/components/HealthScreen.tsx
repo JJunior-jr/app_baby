@@ -33,21 +33,21 @@ export const HealthScreen: React.FC = () => {
 
         <div className="grid grid-cols-3 gap-2 text-center pt-1 relative z-10">
           <div className="bg-[var(--color-dominant)] p-3 rounded-xl border border-[var(--color-border)]">
-            <span className="text-[10px] text-[var(--color-text-secondary)] block font-medium">Peso</span>
+            <span className="text-xs text-[var(--color-text-secondary)] block font-medium">Peso</span>
             <span className="text-lg font-black text-[var(--color-text-primary)] block mt-0.5">6.85 kg</span>
-            <span className="text-[9.5px] text-[var(--color-success)] font-semibold">Percentil 50</span>
+            <span className="text-xs text-[var(--color-success)] font-semibold">Percentil 50</span>
           </div>
 
           <div className="bg-[var(--color-dominant)] p-3 rounded-xl border border-[var(--color-border)]">
-            <span className="text-[10px] text-[var(--color-text-secondary)] block font-medium">Altura</span>
+            <span className="text-xs text-[var(--color-text-secondary)] block font-medium">Altura</span>
             <span className="text-lg font-black text-[var(--color-text-primary)] block mt-0.5">64.0 cm</span>
-            <span className="text-[9.5px] text-[var(--color-success)] font-semibold">Percentil 55</span>
+            <span className="text-xs text-[var(--color-success)] font-semibold">Percentil 55</span>
           </div>
 
           <div className="bg-[var(--color-dominant)] p-3 rounded-xl border border-[var(--color-border)]">
-            <span className="text-[10px] text-[var(--color-text-secondary)] block font-medium">Perímetro C.</span>
+            <span className="text-xs text-[var(--color-text-secondary)] block font-medium">Perímetro C.</span>
             <span className="text-lg font-black text-[var(--color-text-primary)] block mt-0.5">41.5 cm</span>
-            <span className="text-[9.5px] text-[var(--color-success)] font-semibold">Percentil 50</span>
+            <span className="text-xs text-[var(--color-success)] font-semibold">Percentil 50</span>
           </div>
         </div>
       </section>
@@ -59,7 +59,7 @@ export const HealthScreen: React.FC = () => {
             <Calendar className="w-5 h-5 text-[var(--color-accent)]" />
           </div>
           <div>
-            <span className="text-[10.5px] font-bold text-[var(--color-card-text)]/70 uppercase tracking-wider block">
+            <span className="text-caption font-bold text-[var(--color-card-text)]/70 uppercase tracking-wider block">
               Próxima Consulta
             </span>
             <span className="text-sm font-bold text-[var(--color-card-text)] block mt-0.5">
@@ -95,12 +95,12 @@ export const HealthScreen: React.FC = () => {
             >
               <div>
                 <span className="font-semibold text-[var(--color-text-primary)] block">{vac.name}</span>
-                <span className="text-[10px] text-[var(--color-text-secondary)]">{vac.status}</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">{vac.status}</span>
               </div>
               {vac.ok ? (
                 <CheckCircle2 className="w-4 h-4 text-[var(--color-success)]" />
               ) : (
-                <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/40 text-[var(--color-accent)] text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/40 text-[var(--color-accent)] text-xs font-bold">
                   Previsto
                 </span>
               )}
@@ -117,7 +117,7 @@ export const HealthScreen: React.FC = () => {
           </div>
           <div>
             <span className="text-xs font-bold text-[var(--color-card-text)] block">Vitamina D (Colecalciferol)</span>
-            <span className="text-[11px] text-[var(--color-card-text)]/75">2 gotas diárias pela manhã · Administrado hoje</span>
+            <span className="text-xs text-[var(--color-card-text)]/75">2 gotas diárias pela manhã · Administrado hoje</span>
           </div>
         </div>
         <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] relative z-10" />

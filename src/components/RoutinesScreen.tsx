@@ -239,7 +239,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-between text-[11px] opacity-85 font-medium pt-0.5 relative z-10">
+        <div className="flex items-center justify-between text-xs opacity-85 font-medium pt-0.5 relative z-10">
           <span>{completedCount} de {routines.length} agendamentos finalizados</span>
           <span>Hoje</span>
         </div>
@@ -255,11 +255,11 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-xs font-bold">Sincronizar com seu Celular</h3>
-                <span className="text-[var(--color-success)] text-[9px] font-black uppercase tracking-wider">
+                <span className="text-[var(--color-success)] text-caption font-black uppercase tracking-wider">
                   Novo
                 </span>
               </div>
-              <p className="text-[10px] opacity-80 mt-0.5 leading-snug">
+              <p className="text-xs opacity-80 mt-0.5 leading-snug">
                 Google Agenda • Microsoft Outlook • Calendário do Android
               </p>
             </div>
@@ -313,7 +313,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
           
           <div className="grid grid-cols-2 gap-2 relative z-10">
             <div>
-              <label className="text-[11px] opacity-80 block mb-1">Horário</label>
+              <label className="text-xs opacity-80 block mb-1">Horário</label>
               <input
                 type="time"
                 value={newTime}
@@ -322,7 +322,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
               />
             </div>
             <div>
-              <label className="text-[11px] opacity-80 block mb-1">Categoria</label>
+              <label className="text-xs opacity-80 block mb-1">Categoria</label>
               <select
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value as any)}
@@ -338,7 +338,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
           </div>
 
           <div className="relative z-10">
-            <label className="text-[11px] opacity-80 block mb-1">Título da Atividade</label>
+            <label className="text-xs opacity-80 block mb-1">Título da Atividade</label>
             <input
               type="text"
               required
@@ -380,7 +380,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             }`}
           >
             {/* Left: Checkbox + Time + Info */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => toggleComplete(routine.id)}
@@ -394,7 +394,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 )}
               </button>
 
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center space-x-2">
                   <span className="text-xs font-black text-[var(--color-accent)] font-mono tracking-tight">
                     {routine.time}
@@ -404,7 +404,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                   </span>
                 </div>
                 {routine.notes && (
-                  <p className="text-[11px] opacity-80 font-medium mt-0.5 max-w-[240px] truncate">
+                  <p className="text-xs opacity-80 font-medium mt-0.5 truncate">
                     {routine.notes}
                   </p>
                 )}
@@ -412,7 +412,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             </div>
 
             {/* Right: Category badge + Calendar sync + Alarm toggle */}
-            <div className="flex items-center space-x-1.5">
+            <div className="flex items-center space-x-1.5 shrink-0 ml-2">
               {!readOnly && onOpenCalendarSync && (
                 <button
                   type="button"

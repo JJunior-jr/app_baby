@@ -80,7 +80,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Configurações e Ajustes"
-            className="relative w-[38vw] min-w-[210px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[var(--color-dominant)] border-r border-[var(--color-border)] rounded-r-2xl text-[var(--color-text-primary)] flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
+            className="relative w-[38vw] min-w-[264px] max-w-[500px] sm:w-[36vw] md:w-[35vw] lg:w-[32vw] h-full bg-[var(--color-dominant)] border-r border-[var(--color-border)] rounded-r-2xl text-[var(--color-text-primary)] flex flex-col shadow-2xl z-10 overflow-hidden animate-in slide-in-from-left duration-200"
           >
             {/* Header Bar */}
             <div className="p-3 sm:p-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-secondary)] relative z-10 shrink-0">
@@ -97,7 +97,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-ping shrink-0" />
                     )}
                   </div>
-                  <p className="text-[9px] sm:text-[10.5px] text-[var(--color-card-text)]/75 truncate">Menu & Ajustes</p>
+                  <p className="text-xs sm:text-xs text-[var(--color-card-text)]/75 truncate">Menu & Ajustes</p>
                 </div>
               </div>
 
@@ -115,7 +115,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-3 sm:space-y-3.5 no-scrollbar relative z-10">
               {/* Quick Status Card */}
               <div className="p-2 sm:p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-1.5 shadow-sm">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-[var(--color-card-text)]">
+                <div className="flex items-center justify-between text-xs sm:text-xs font-bold text-[var(--color-card-text)]">
                   <span className="flex items-center gap-1 truncate">
                     <Sparkles className="w-3 h-3 text-[var(--color-accent)] shrink-0" />
                     Tema: {currentPalette.name}
@@ -127,7 +127,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       }`}
                       title={isOnline ? 'Online' : 'Offline'}
                     />
-                    <span className="text-[9px] text-[var(--color-card-text)]/80 font-mono">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-card-text)]/80 font-mono">
                       {isOnline ? 'Online' : 'Offline'}
                     </span>
                   </div>
@@ -143,7 +143,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
               {/* SEÇÃO 0: FAMÍLIA, ÁLBUNS & COMPARTILHAMENTO */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
+                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
                   Família &amp; Pacotes
                 </span>
 
@@ -160,10 +160,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Álbuns &amp; Tokens
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Fotos, resumos e pacotes
                       </p>
                     </div>
@@ -181,7 +181,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                 >
                   <div className="flex items-center space-x-2 min-w-0">
                     <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
-                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">
+                    <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
                       Entrar com Token
                     </span>
                   </div>
@@ -192,11 +192,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
               {/* SEÇÃO 1: CENTRAL DE AÇÕES & PENDÊNCIAS */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] block">
+                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] block">
                     Central & Alertas
                   </span>
                   {totalPending > 0 && (
-                    <span className="text-[9px] text-[var(--color-accent)] font-extrabold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-extrabold">
                       {totalPending} pendente{totalPending > 1 ? 's' : ''}
                     </span>
                   )}
@@ -217,11 +217,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center space-x-1.5">
-                        <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                        <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                           Notificações
                         </h3>
                       </div>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Alarmes e avisos
                       </p>
                     </div>
@@ -229,11 +229,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {pendingAlarmsCount > 0 ? (
-                      <span className="text-[9px] text-[var(--color-accent)] font-bold">
+                      <span className="text-xs text-[var(--color-accent)] font-bold">
                         {pendingAlarmsCount}
                       </span>
                     ) : (
-                      <span className="text-[8.5px] text-[var(--color-success)] font-semibold hidden sm:inline">
+                      <span className="text-xs text-[var(--color-success)] font-semibold hidden sm:inline">
                         Ativo
                       </span>
                     )}
@@ -261,10 +261,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Sincronização
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Offline & Banco Nuvem
                       </p>
                     </div>
@@ -272,22 +272,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {isSyncing ? (
-                      <span className="text-[9px] text-[var(--color-accent)] font-bold flex items-center gap-1">
+                      <span className="text-xs text-[var(--color-accent)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
                         Gravando
                       </span>
                     ) : syncPendingCount > 0 ? (
-                      <span className="text-[9px] text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)] animate-pulse" />
                         {syncPendingCount} pendente{syncPendingCount > 1 ? 's' : ''}
                       </span>
                     ) : !isOnline ? (
-                      <span className="text-[9px] text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]" />
                         Offline
                       </span>
                     ) : (
-                      <span className="text-[9px] text-[var(--color-success)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-success)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]" />
                         Nuvem OK
                       </span>
@@ -310,17 +310,17 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <MessageSquareHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Sugestões
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Opiniões e ideias
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
-                    <span className="text-[9px] text-[var(--color-accent)] font-bold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-bold">
                       Feedback
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
@@ -341,10 +341,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Lembretes
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Rotina & intervalos
                       </p>
                     </div>
@@ -352,11 +352,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {activeRemindersCount > 0 ? (
-                      <span className="text-[9px] text-[var(--color-accent)] font-bold">
+                      <span className="text-xs text-[var(--color-accent)] font-bold">
                         {activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''}
                       </span>
                     ) : (
-                      <span className="text-[8.5px] text-[var(--color-card-text)]/60 hidden sm:inline">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-card-text)]/60 hidden sm:inline">
                         0 ativos
                       </span>
                     )}
@@ -367,7 +367,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
               {/* SEÇÃO 2: APARÊNCIA & DESIGN */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
+                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
                   Aparência
                 </span>
 
@@ -385,10 +385,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Cores 60/30/10
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Paletas e regra de cor
                       </p>
                     </div>
@@ -410,10 +410,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Tipografia
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Família de fontes
                       </p>
                     </div>
@@ -435,10 +435,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Formas & Brilho
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Cantos e efeito neon
                       </p>
                     </div>
@@ -449,7 +449,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
               {/* SEÇÃO 3: SISTEMA & INTEGRAÇÕES */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
+                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
                   Sistema
                 </span>
 
@@ -467,10 +467,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[11px] sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
                         Calendário
                       </h3>
-                      <p className="text-[9px] text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
                         Google Agenda e ICS
                       </p>
                     </div>
@@ -489,10 +489,10 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                 >
                   <div className="flex items-center space-x-2 min-w-0">
                     <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
-                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">Permissões</span>
+                    <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">Permissões</span>
                   </div>
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-[9px] text-[var(--color-accent)] font-semibold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-semibold">
                       Checar
                     </span>
                     <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
@@ -510,7 +510,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                 >
                   <div className="flex items-center space-x-2 min-w-0">
                     <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning)] shrink-0" />
-                    <span className="text-[10.5px] sm:text-xs text-[var(--color-card-text)] truncate">Guia VPS Docker</span>
+                    <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">Guia VPS Docker</span>
                   </div>
                   <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
                 </button>
@@ -518,7 +518,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="p-2.5 border-t border-[var(--color-border)] text-center text-[9px] sm:text-[10px] text-[var(--color-text-secondary)] bg-[var(--color-secondary)]/40 relative z-10 shrink-0">
+            <div className="p-2.5 border-t border-[var(--color-border)] text-center text-xs sm:text-xs text-[var(--color-text-secondary)] bg-[var(--color-secondary)]/40 relative z-10 shrink-0">
               Baby John · Configurações
             </div>
           </aside>
