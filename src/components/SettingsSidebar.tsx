@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   X,
   Palette,
@@ -10,6 +10,7 @@ import {
   RefreshCw,
   MessageSquareHeart,
   HelpCircle,
+  ChevronDown,
   ChevronRight,
   Sparkles,
   Sliders,
@@ -35,7 +36,8 @@ export type SettingsSection =
   | 'diagnostics'
   | 'docker'
   | 'familySharing'
-  | 'guestTokenEntry';
+  | 'guestTokenEntry'
+  | 'onboarding';
 
 interface SettingsSidebarProps {
   isOpen: boolean;
@@ -46,6 +48,27 @@ interface SettingsSidebarProps {
   syncPendingCount?: number;
   isOnline?: boolean;
   isSyncing?: boolean;
+}
+
+type SidebarGroupKey = 'family' | 'central' | 'appearance' | 'system';
+
+const SETTINGS_GROUPS_STORAGE_KEY = 'babyjohn_settings_sidebar_groups_v1';
+
+const DEFAULT_EXPANDED_GROUPS: Record<SidebarGroupKey, boolean> = {
+  family: true,
+  central: false,
+  appearance: false,
+  system: false,
+};
+
+function loadExpandedGroups(): Record<SidebarGroupKey, boolean> {
+  try {
+    const raw = localStorage.getItem(SETTINGS_GROUPS_STORAGE_KEY);
+    if (!raw) return DEFAULT_EXPANDED_GROUPS;
+    return { ...DEFAULT_EXPANDED_GROUPS, ...JSON.parse(raw) };
+  } catch {
+    return DEFAULT_EXPANDED_GROUPS;
+  }
 }
 
 export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
@@ -59,6 +82,19 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
   isSyncing = false,
 }) => {
   const currentPalette = themeService.getCurrentPalette();
+  const [expandedGroups, setExpandedGroups] = useState<Record<SidebarGroupKey, boolean>>(() =>
+    loadExpandedGroups()
+  );
+
+  const toggleGroup = (key: SidebarGroupKey) => {
+    setExpandedGroups((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem(SETTINGS_GROUPS_STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const totalPending =
     activeRemindersCount + pendingAlarmsCount + (syncPendingCount > 0 ? syncPendingCount : 0);
@@ -143,64 +179,112 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
               {/* SEÇÃO 0: FAMÍLIA, ÁLBUNS & COMPARTILHAMENTO */}
               <div className="space-y-1.5">
-                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
-                  Família &amp; Pacotes
-                </span>
-
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    onNavigateTo('familySharing');
-                  }}
-                  className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
+                  onClick={() => toggleGroup('family')}
+                  aria-expanded={expandedGroups.family}
+                  className="w-full min-h-[34px] px-2 py-1.5 rounded-xl hover:bg-[var(--color-secondary)]/60 flex items-center justify-between gap-2 transition cursor-pointer"
                 >
-                  <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
-                      <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
-                        Álbuns &amp; Tokens
-                      </h3>
-                      <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
-                        Fotos, resumos e pacotes
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
+                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    Família &amp; Pacotes
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200 shrink-0 ${
+                      expandedGroups.family ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onNavigateTo('guestTokenEntry');
-                  }}
-                  className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
-                >
-                  <div className="flex items-center space-x-2 min-w-0">
-                    <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
-                    <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
-                      Entrar com Token
-                    </span>
+                {expandedGroups.family && (
+                  <div className="space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onNavigateTo('familySharing');
+                      }}
+                      className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
+                    >
+                      <div className="flex items-center space-x-2 min-w-0">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                          <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-xs sm:text-xs font-bold text-[var(--color-card-text)] transition truncate">
+                            Álbuns &amp; Tokens
+                          </h3>
+                          <p className="text-xs text-[var(--color-card-text)]/70 truncate hidden sm:block">
+                            Fotos, resumos e pacotes
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onNavigateTo('guestTokenEntry');
+                      }}
+                      className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
+                    >
+                      <div className="flex items-center space-x-2 min-w-0">
+                        <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                        <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
+                          Entrar com Token
+                        </span>
+                      </div>
+                      <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onNavigateTo('onboarding');
+                      }}
+                      className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
+                    >
+                      <div className="flex items-center space-x-2 min-w-0">
+                        <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                        <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
+                          Boas-vindas &amp; Avatar
+                        </span>
+                      </div>
+                      <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
+                    </button>
                   </div>
-                  <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
-                </button>
+                )}
               </div>
 
               {/* SEÇÃO 1: CENTRAL DE AÇÕES & PENDÊNCIAS */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] block">
+                <button
+                  type="button"
+                  onClick={() => toggleGroup('central')}
+                  aria-expanded={expandedGroups.central}
+                  className="w-full min-h-[34px] px-2 py-1.5 rounded-xl hover:bg-[var(--color-secondary)]/60 flex items-center justify-between gap-2 transition cursor-pointer"
+                >
+                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
                     Central & Alertas
                   </span>
-                  {totalPending > 0 && (
-                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-extrabold">
-                      {totalPending} pendente{totalPending > 1 ? 's' : ''}
-                    </span>
-                  )}
-                </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {totalPending > 0 && (
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-extrabold">
+                        {totalPending} pendente{totalPending > 1 ? 's' : ''}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200 shrink-0 ${
+                        expandedGroups.central ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                {expandedGroups.central && (
+                  <div className="space-y-1.5">
 
                 {/* 1. NOTIFICAÇÕES */}
                 <button
@@ -363,13 +447,30 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                     <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
                   </div>
                 </button>
+                  </div>
+                )}
               </div>
 
               {/* SEÇÃO 2: APARÊNCIA & DESIGN */}
               <div className="space-y-1.5">
-                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
-                  Aparência
-                </span>
+                <button
+                  type="button"
+                  onClick={() => toggleGroup('appearance')}
+                  aria-expanded={expandedGroups.appearance}
+                  className="w-full min-h-[34px] px-2 py-1.5 rounded-xl hover:bg-[var(--color-secondary)]/60 flex items-center justify-between gap-2 transition cursor-pointer"
+                >
+                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    Aparência
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200 shrink-0 ${
+                      expandedGroups.appearance ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {expandedGroups.appearance && (
+                  <div className="space-y-1.5">
 
                 {/* Cores 60/30/10 */}
                 <button
@@ -445,13 +546,30 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition shrink-0 ml-1" />
                 </button>
+                  </div>
+                )}
               </div>
 
               {/* SEÇÃO 3: SISTEMA & INTEGRAÇÕES */}
               <div className="space-y-1.5">
-                <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)] px-1 block">
-                  Sistema
-                </span>
+                <button
+                  type="button"
+                  onClick={() => toggleGroup('system')}
+                  aria-expanded={expandedGroups.system}
+                  className="w-full min-h-[34px] px-2 py-1.5 rounded-xl hover:bg-[var(--color-secondary)]/60 flex items-center justify-between gap-2 transition cursor-pointer"
+                >
+                  <span className="text-caption sm:text-caption font-extrabold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    Sistema
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200 shrink-0 ${
+                      expandedGroups.system ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {expandedGroups.system && (
+                  <div className="space-y-1.5">
 
                 {/* Calendário */}
                 <button
@@ -514,6 +632,8 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   </div>
                   <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
                 </button>
+                  </div>
+                )}
               </div>
             </div>
 

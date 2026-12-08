@@ -21,6 +21,30 @@ import { isDaytimeInBrazil, getBrazilTimeString } from '../../services/brazilTim
 import { whiteNoiseService, WhiteNoiseId, WhiteNoiseTrack } from '../../services/whiteNoiseAudio';
 import { WhiteNoisePlaylistModal } from './WhiteNoisePlaylistModal';
 import { BaseModal } from './BaseModal';
+import { useAppStore } from '../../services/store';
+import { resolveBabyProfile } from '../../utils/babyName';
+
+function getActiveSleepStartMs(): number | null {
+  try {
+    const saved = localStorage.getItem('babyjohn_active_sleep_start');
+    if (!saved) return null;
+    const parsed = parseInt(saved, 10);
+    return !isNaN(parsed) && parsed > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseTimeTodayToTimestamp(timeStr: string): number {
+  const [hh, mm] = timeStr.split(':').map((n) => parseInt(n, 10));
+  if (isNaN(hh) || isNaN(mm)) return Date.now();
+  const d = new Date();
+  d.setHours(hh, mm, 0, 0);
+  if (d.getTime() > Date.now() + 60_000) {
+    d.setDate(d.getDate() - 1);
+  }
+  return d.getTime();
+}
 
 interface SleepModalProps {
   isOpen: boolean;
@@ -54,13 +78,15 @@ const renderWhiteNoiseIcon = (trackId: WhiteNoiseId, className = 'w-5 h-5') => {
 };
 
 export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [sleepType, setSleepType] = useState<'noturno' | 'soneca'>(() =>
     isDaytimeInBrazil() ? 'soneca' : 'noturno'
   );
-  const [startTime] = useState(() => getBrazilTimeString());
-  // Fim calculado no momento (antes era fixo em '23:08').
-  const endTime = getBrazilTimeString();
-  const [isInProgress, setIsInProgress] = useState<boolean>(true);
+  const [startTime, setStartTime] = useState(() => getBrazilTimeString());
+  const [endTime, setEndTime] = useState(() => getBrazilTimeString());
+  const [isInProgress, setIsInProgress] = useState<boolean>(false);
   const [isRegisteredGreen, setIsRegisteredGreen] = useState<boolean>(false);
   const [quality, setQuality] = useState<'ruim' | 'regular' | 'bom' | 'excelente'>('bom');
   const [notes, setNotes] = useState<string>('');
@@ -71,6 +97,23 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
   );
 
   useEffect(() => {
+    if (isOpen) {
+      const activeStartMs = getActiveSleepStartMs();
+      if (activeStartMs) {
+        const activeDate = new Date(activeStartMs);
+        setSleepType(isDaytimeInBrazil(activeDate) ? 'soneca' : 'noturno');
+        setStartTime(getBrazilTimeString(activeDate));
+        setEndTime(getBrazilTimeString());
+        setIsInProgress(true);
+      } else {
+        const now = getBrazilTimeString();
+        setSleepType(isDaytimeInBrazil() ? 'soneca' : 'noturno');
+        setStartTime(now);
+        setEndTime(now);
+        setIsInProgress(false);
+      }
+      setIsRegisteredGreen(false);
+    }
     const handleSoundState = () => {
       setIsPlayingWhiteNoise(whiteNoiseService.isPlaying());
       setCurrentTrack(whiteNoiseService.getCurrentTrack());
@@ -82,6 +125,22 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
 
   const handleSave = () => {
     setIsRegisteredGreen(true);
+    if (isInProgress) {
+      const startMs = parseTimeTodayToTimestamp(startTime);
+      try {
+        localStorage.setItem('babyjohn_active_sleep_start', String(startMs));
+      } catch {}
+      window.dispatchEvent(
+        new CustomEvent('babyjohn:sleep-sync', { detail: { isSleeping: true, startMs } })
+      );
+    } else {
+      try {
+        localStorage.removeItem('babyjohn_active_sleep_start');
+      } catch {}
+      window.dispatchEvent(
+        new CustomEvent('babyjohn:sleep-sync', { detail: { isSleeping: false, startMs: 0 } })
+      );
+    }
     setTimeout(() => {
       onSave({
         sleepType,
@@ -179,7 +238,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
           <p className="text-xs text-[var(--color-text-secondary)] font-medium mt-0.5">
             {isInProgress
               ? `Início d${sleepType === 'soneca' ? 'a soneca' : 'o sono'} registrado (em andamento)`
-              : 'Registrar período de descanso do John'}
+              : `Registrar período de descanso ${baby.withArticleDe}`}
           </p>
         </div>
       </section>
@@ -220,9 +279,13 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
             <Clock className="w-3 h-3" />
             <span>Início</span>
           </span>
-          <div className="text-2xl font-extrabold tracking-tight leading-none mb-1 font-mono">
-            {startTime}
-          </div>
+          <input
+            type="time"
+            aria-label="Horário de início"
+            value={startTime}
+            onChange={(e) => setStartTime(e.target.value)}
+            className="w-full bg-transparent text-xl sm:text-2xl font-extrabold tracking-tight leading-none mb-1 font-mono text-[var(--color-card-text)] focus:outline-none cursor-pointer"
+          />
           <span className="text-xs font-medium opacity-75">Hoje</span>
         </div>
 
@@ -235,11 +298,21 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
             <Clock className="w-3 h-3" />
             <span>Fim</span>
           </span>
-          <div className="text-xl font-extrabold tracking-tight leading-none mb-1 font-mono">
-            {isInProgress ? 'Dormindo...' : endTime}
-          </div>
+          {isInProgress ? (
+            <div className="text-base sm:text-lg font-extrabold tracking-tight leading-tight mb-1 font-mono">
+              Em andamento
+            </div>
+          ) : (
+            <input
+              type="time"
+              aria-label="Horário de término"
+              value={endTime}
+              onChange={(e) => setEndTime(e.target.value)}
+              className="w-full bg-transparent text-xl sm:text-2xl font-extrabold tracking-tight leading-none mb-1 font-mono text-[var(--color-card-text)] focus:outline-none cursor-pointer"
+            />
+          )}
           <span className="text-xs font-medium opacity-75">
-            {isInProgress ? 'Em andamento' : 'Hoje'}
+            {isInProgress ? 'Sono ativo' : 'Hoje'}
           </span>
         </div>
       </section>
@@ -352,7 +425,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Como foi o sono do John?"
+            placeholder={`Como foi o sono ${baby.withArticleDe}?`}
             rows={2}
             className="w-full h-full bg-transparent text-sm text-[var(--color-card-text)] placeholder-[var(--color-text-muted)] focus:outline-none resize-none"
           />

@@ -20,6 +20,8 @@ import {
   ReminderType,
 } from '../../services/notificationService';
 import { Button } from '../ui';
+import { useAppStore } from '../../services/store';
+import { resolveBabyProfile } from '../../utils/babyName';
 
 interface NotificationCenterModalProps {
   isOpen: boolean;
@@ -30,6 +32,9 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
   isOpen,
   onClose,
 }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default');
   const [reminders, setReminders] = useState<ScheduledReminder[]>([]);
   const [customTitle, setCustomTitle] = useState('');
@@ -254,7 +259,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   onClick={() =>
                     handleSchedulePreset(
                       'soneca',
-                      '💤 Fim da Soneca do John',
+                      `💤 Fim da Soneca ${baby.withArticleDe}`,
                       'Tempo de sono atingiu 45 minutos. Verifique o bebê suavemente.',
                       45
                     )
@@ -329,7 +334,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   onClick={() =>
                     handleSchedulePreset(
                       'fralda',
-                      '🧷 Verificar Fralda do John',
+                      `🧷 Verificar Fralda ${baby.withArticleDe}`,
                       'Momento de checar conforto e umidade da fraldinha.',
                       120
                     )

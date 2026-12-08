@@ -72,7 +72,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
   currentPlanId,
   albums,
   shareTokens,
-  babyName = 'John',
+  babyName = 'bebê',
   authorName = 'Papai & Mamãe',
   onChangePlan,
   onCreateAlbum,

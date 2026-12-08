@@ -40,10 +40,12 @@ export interface DiaperDetails {
 }
 
 export interface MealDetails {
-  mealType: 'cafe' | 'almoco' | 'janta' | 'lanche';
+  mealType: 'cafe' | 'almoco' | 'lanche' | 'janta';
   foodName?: string;
   description?: string;
   amount?: string;
+  amountUnit?: 'g' | 'cubos';
+  amountValue?: number;
   notes?: string;
 }
 
@@ -95,6 +97,10 @@ export interface UserProfile {
   babyName: string;
   babyBirthDate: string;
   token?: string;
+  avatarId?: string;
+  avatarUrl?: string;
+  relationship?: 'mae' | 'pai' | 'avo' | 'tio' | 'cuidador';
+  babyGender?: 'feminino' | 'masculino' | 'nao_informado';
 }
 
 export interface DailySummary {

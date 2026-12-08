@@ -31,7 +31,7 @@ interface AlbumsViewProps {
 export const AlbumsView: React.FC<AlbumsViewProps> = ({
   albums,
   readOnly = false,
-  babyName = 'John',
+  babyName = 'bebê',
   maxAlbums = null,
   onCreateAlbum,
   onDeleteAlbum,
@@ -85,7 +85,9 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
       if (!result) return;
       onAddPhoto(selectedAlbum.id, {
         imageUrl: result,
-        caption: photoCaption.trim() || `Momento especial do ${babyName}`,
+        caption:
+          photoCaption.trim() ||
+          `Momento especial ${babyName.toLowerCase() === 'bebê' ? 'do bebê' : `de ${babyName}`}`,
         takenAt: new Date().toISOString().slice(0, 10),
         createdBy: authorName,
       });
@@ -272,7 +274,9 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
       <div className="flex items-center justify-between gap-2 pt-1">
         <div>
           <h2 className="text-lg font-bold text-[var(--color-text-primary)] tracking-tight">
-            {readOnly ? `Álbuns do ${babyName}` : 'Álbuns de Fotos'}
+            {readOnly
+              ? `Álbuns ${babyName.toLowerCase() === 'bebê' ? 'do bebê' : `de ${babyName}`}`
+              : 'Álbuns de Fotos'}
           </h2>
           <p className="text-xs text-[var(--color-text-secondary)] tabular-nums">
             {albums.length} {albums.length === 1 ? 'álbum disponível' : 'álbuns disponíveis'}

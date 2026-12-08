@@ -7,6 +7,8 @@ import { syncService } from './syncService';
 import { remindersService } from './reminders';
 import { notificationService } from './notificationService';
 import { sharingService } from './sharingService';
+import { onboardingService, OnboardingState } from './onboarding';
+import { resolveBabyProfile } from '../utils/babyName';
 import { showToast } from './toastStore';
 import {
   getBrazilDateString,
@@ -54,6 +56,7 @@ export type ModalType =
   | 'editActivity'
   | 'familySharing'
   | 'guestTokenEntry'
+  | 'checklist'
   | null;
 
 export interface AppState {
@@ -84,11 +87,17 @@ export interface AppState {
   shareTokens: ShareToken[];
   guestSession: GuestAccessSession | null;
 
+  // Onboarding & Activation Checklist State
+  onboardingState: OnboardingState;
+
   // Actions
   setActiveTab: (tab: TabType) => void;
   setSelectedDate: (date: string) => void;
   setSelectedFilter: (filter: string) => void;
   setCurrentUser: (user: UserProfile | null) => void;
+  updateUserProfile: (patch: Partial<UserProfile>) => void;
+  reopenOnboarding: (step?: number) => void;
+  dismissOnboardingChecklist: () => void;
   
   // Modal Actions
   openModal: (modal: ModalType, data?: any) => void;
@@ -222,6 +231,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   albums: sharingService.getAlbums(),
   shareTokens: sharingService.getTokens(),
   guestSession: sharingService.getGuestSession(),
+  onboardingState: onboardingService.getState(),
 
   // Setters
   setActiveTab: (tab) => {
@@ -239,9 +249,24 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setSelectedFilter: (filter) => set({ selectedFilter: filter }),
   setCurrentUser: (user) => set({ currentUser: user }),
+  updateUserProfile: (patch) => {
+    const updated = authService.updateProfile(patch);
+    set({ currentUser: updated });
+  },
+  reopenOnboarding: (step = 0) => {
+    const next = onboardingService.reopenOnboarding(step);
+    set({ onboardingState: next, activeModal: null });
+  },
+  dismissOnboardingChecklist: () => {
+    const next = onboardingService.dismissChecklist();
+    set({ onboardingState: next });
+  },
 
   // Unified Modal Management
   openModal: (modal, data = null) => {
+    if (modal === 'familySharing' || modal === 'calendarSync') {
+      onboardingService.markSharedOrSynced();
+    }
     set({ activeModal: modal, modalData: data });
   },
 
@@ -314,13 +339,14 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   createShareToken: (params) => {
-    const { currentUser } = get();
+    const { currentUser, onboardingState } = get();
     const res = sharingService.createToken({
       ...params,
       createdByUserId: currentUser?.id || 'usr-default',
-      babyName: currentUser?.babyName || 'John',
+      babyName: resolveBabyProfile(currentUser, onboardingState).inlineName,
     });
     if (res.token) {
+      onboardingService.markSharedOrSynced();
       set({ shareTokens: sharingService.getTokens() });
     }
     return res;
@@ -345,10 +371,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   redeemShareToken: (code) => {
-    const { currentUser } = get();
+    const { currentUser, onboardingState } = get();
     const res = sharingService.validateAndRedeemToken(code, {
       ownerName: currentUser?.name || 'Papai & Mamãe',
-      babyName: currentUser?.babyName || 'John',
+      babyName: resolveBabyProfile(currentUser, onboardingState).inlineName,
     });
 
     if (res.valid && res.session) {
@@ -603,16 +629,37 @@ export const useAppStore = create<AppState>((set, get) => ({
     const period = getBrazilPeriod(now);
 
     const { currentUser } = get();
+    const mealSubtitleMap: Record<string, string> = {
+      cafe: 'Café',
+      almoco: 'Almoço',
+      lanche: 'Lanche',
+      janta: 'Janta',
+    };
+    const mealLabel = mealSubtitleMap[data.mealType] || 'Refeição';
+    const mealSubtitle = data.foodName
+      ? `${mealLabel} · ${data.foodName}${data.amount ? ` (${data.amount})` : ''}`
+      : mealLabel;
+
     const newAct = await apiService.createActivity({
       type: 'comeu',
       title: 'Refeição',
-      subtitle: data.mealType === 'janta' ? 'Janta' : 'Lanche',
+      subtitle: mealSubtitle,
       timestamp: now.toISOString(),
       dateStr,
       timeStr,
       period,
       assignee: currentUser?.name || 'Papai',
-      details: data,
+      details: {
+        ...data,
+        meal: {
+          mealType: data.mealType,
+          foodName: data.foodName,
+          amount: data.amount,
+          amountUnit: data.amountUnit,
+          amountValue: data.amountValue,
+          notes: data.notes,
+        },
+      },
     });
 
     set((state) => ({
@@ -694,6 +741,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   // Custom Activities Definition
   createCustomActivity: async (def) => {
     const created = await apiService.createCustomActivity(def);
+    onboardingService.markPersonalized();
     set((state) => ({
       customActivities: [...state.customActivities, created],
     }));
@@ -712,7 +760,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     const pal = themeService.initTheme();
     set({ currentPalette: pal });
     const unsubTheme = themeService.subscribe((p) => {
+      onboardingService.markPersonalized();
       set({ currentPalette: p });
+    });
+
+    // Onboarding
+    set({ onboardingState: onboardingService.getState() });
+    const unsubOnboarding = onboardingService.subscribe((nextOnboarding) => {
+      set({ onboardingState: nextOnboarding });
     });
 
     // Initial user login / check
@@ -784,6 +839,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     return () => {
       unsubTheme();
+      unsubOnboarding();
       unsubSync();
       unsubNotif();
       clearInterval(engagementInterval);

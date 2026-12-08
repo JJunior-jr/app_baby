@@ -1,7 +1,13 @@
 import React from 'react';
 import { ShieldCheck, Calendar, Pill, Activity, CheckCircle2, ChevronRight } from 'lucide-react';
+import { useAppStore } from '../services/store';
+import { resolveBabyProfile } from '../utils/babyName';
 
 export const HealthScreen: React.FC = () => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
+
   return (
     <div className="flex-1 overflow-y-auto px-4.5 pt-2 pb-6 space-y-4 no-scrollbar">
       {/* Header */}
@@ -11,7 +17,7 @@ export const HealthScreen: React.FC = () => {
             Saúde &amp; Pediatria
           </h1>
           <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
-            Acompanhamento clínico do John
+            Acompanhamento clínico {baby.withArticleDe}
           </p>
         </div>
 

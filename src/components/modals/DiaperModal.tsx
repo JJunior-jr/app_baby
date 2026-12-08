@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Edit3, Baby, Sparkles, Check } from 'lucide-react';
+import { Calendar, Edit3, Sparkles, Check, Droplets, Crown } from 'lucide-react';
 import { Selector, TextArea } from 'antd-mobile';
 import { Button } from '../ui';
 import { BaseModal } from './BaseModal';
@@ -45,11 +45,6 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       onClose={onClose}
       title="Registrar Fralda"
       subtitle="Hoje · Agora"
-      headerIcon={
-        <div className="w-8 h-8 rounded-lg bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center">
-          <Baby className="w-4 h-4 text-emerald-400" />
-        </div>
-      }
       footer={
         <Button variant="primary" size="lg" fullWidth onClick={handleSave}>
           Registrar fralda
@@ -88,9 +83,33 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         <h4 className="text-sm font-bold text-[var(--color-text-primary)] mb-2.5">Tipo de fralda</h4>
         <Selector
           options={[
-            { label: '💧 Xixi', value: 'xixi' },
-            { label: '✨ Cocô', value: 'coco' },
-            { label: '⚡ Ambos', value: 'ambos' },
+            {
+              label: (
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Droplets className={`w-4 h-4 shrink-0 ${diaperType === 'xixi' ? 'text-white' : 'text-cyan-400'}`} />
+                  <span>Xixi</span>
+                </span>
+              ),
+              value: 'xixi',
+            },
+            {
+              label: (
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Sparkles className={`w-4 h-4 shrink-0 ${diaperType === 'coco' ? 'text-white' : 'text-[var(--color-warning)]'}`} />
+                  <span>Cocô</span>
+                </span>
+              ),
+              value: 'coco',
+            },
+            {
+              label: (
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Crown className={`w-4 h-4 shrink-0 ${diaperType === 'ambos' ? 'text-white' : 'text-[var(--color-accent)]'}`} />
+                  <span>Ambos</span>
+                </span>
+              ),
+              value: 'ambos',
+            },
           ]}
           value={[diaperType]}
           onChange={(v) => {

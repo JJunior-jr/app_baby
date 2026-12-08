@@ -39,7 +39,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   const displayTime = overrideTimeStr || liveTime;
 
   return (
-    <header className="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-[var(--color-text-secondary)] select-none tracking-tight z-30">
+    <header className="w-full pt-2 px-6 pb-1.5 flex justify-between items-center text-xs font-semibold text-[var(--color-text-secondary)] select-none tracking-tight z-30">
       {/* Left side: Time and app notification glyphs */}
       <div className="flex items-center space-x-2">
         <span className="font-bold text-[13.5px] text-[var(--color-text-primary)] tracking-tight">{displayTime}</span>

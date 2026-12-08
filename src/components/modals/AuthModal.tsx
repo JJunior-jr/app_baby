@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { X, Shield, Key, User, LogOut, CheckCircle2, Copy, Check } from 'lucide-react';
+import { X, Shield, Key, LogOut, CheckCircle2, Copy, Check, Sparkles } from 'lucide-react';
 import { authService, parseJwt } from '../../services/auth';
+import { AVATAR_CATALOG, AvatarDisplay } from '../../services/avatars';
+import { resolveBabyProfile } from '../../utils/babyName';
 import { UserProfile } from '../../types';
 
 interface AuthModalProps {
@@ -8,7 +10,9 @@ interface AuthModalProps {
   onClose: () => void;
   currentUser: UserProfile | null;
   onUserChange: (user: UserProfile | null) => void;
+  onUpdateProfile?: (patch: Partial<UserProfile>) => void;
   onOpenGuestTokenEntry?: () => void;
+  onOpenOnboarding?: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
@@ -16,13 +20,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
   currentUser,
   onUserChange,
+  onUpdateProfile,
   onOpenGuestTokenEntry,
+  onOpenOnboarding,
 }) => {
+  const resolvedBaby = resolveBabyProfile(currentUser);
   const [mode, setMode] = useState<'status' | 'login' | 'register'>('status');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [babyName, setBabyName] = useState('John');
+  const [babyName, setBabyName] = useState('');
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -112,35 +119,85 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <>
               {/* Authenticated Banner */}
               <div
-                className="p-4 rounded-2xl border flex items-center justify-between"
+                className="p-4 rounded-2xl border space-y-3"
                 style={{
                   backgroundColor: 'var(--color-secondary)',
                   borderColor: 'var(--color-border)',
                 }}
               >
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
-                    <User className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="flex items-center space-x-1.5">
-                      <span className="text-sm font-bold text-[var(--color-card-text)]">{currentUser?.name || 'Papai'}</span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <AvatarDisplay
+                      avatarId={currentUser?.avatarId}
+                      avatarUrl={currentUser?.avatarUrl}
+                      alt={currentUser?.name || 'Avatar'}
+                      sizeClassName="w-12 h-12"
+                      className="border border-[var(--color-border)]"
+                    />
+                    <div>
+                      <div className="flex items-center space-x-1.5">
+                        <span className="text-sm font-bold text-[var(--color-card-text)]">{currentUser?.name || 'Papai'}</span>
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                      </div>
+                      <span className="text-xs text-[var(--color-card-text)]/70 block">{currentUser?.email || 'jacsonsajr.study@gmail.com'}</span>
+                      <span className="text-xs text-[var(--color-accent)] font-medium mt-0.5 block">
+                        Bebê: {resolvedBaby.name} · Role: {currentUser?.role || 'admin_parent'}
+                      </span>
                     </div>
-                    <span className="text-xs text-[var(--color-card-text)]/70 block">{currentUser?.email || 'jacsonsajr.study@gmail.com'}</span>
-                    <span className="text-xs text-[var(--color-accent)] font-medium mt-0.5 block">
-                      Bebê: {currentUser?.babyName || 'John'} · Role: {currentUser?.role || 'admin_parent'}
-                    </span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    title="Sair da conta"
+                    className="p-2 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] transition cursor-pointer"
+                  >
+                    <LogOut className="w-5 h-5" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  title="Sair da conta"
-                  className="p-2 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] transition cursor-pointer"
-                >
-                  <LogOut className="w-5 h-5" />
-                </button>
+
+                {onUpdateProfile && (
+                  <div className="pt-2 border-t border-[var(--color-border)]/70 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[var(--color-card-text)]/85">
+                        Avatar do perfil
+                      </span>
+                      {onOpenOnboarding && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onClose();
+                            onOpenOnboarding();
+                          }}
+                          className="text-xs font-bold text-[var(--color-accent)] hover:underline flex items-center gap-1 cursor-pointer"
+                        >
+                          <Sparkles className="w-3 h-3" />
+                          <span>Editar guia inicial</span>
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                      {AVATAR_CATALOG.map((av) => {
+                        const selected = (currentUser?.avatarId || 'av_urso') === av.id;
+                        return (
+                          <button
+                            key={av.id}
+                            type="button"
+                            onClick={() => onUpdateProfile({ avatarId: av.id, avatarUrl: av.imageUrl })}
+                            title={av.label}
+                            aria-label={`Selecionar avatar ${av.label}`}
+                            className={`p-1 rounded-full border transition shrink-0 cursor-pointer ${
+                              selected
+                                ? 'border-[var(--color-accent)] ring-2 ring-[var(--color-accent)]/40'
+                                : 'border-[var(--color-border)] opacity-75 hover:opacity-100'
+                            }`}
+                          >
+                            <AvatarDisplay avatarId={av.id} avatarUrl={av.imageUrl} alt={av.label} sizeClassName="w-8 h-8" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* JWT Token Card */}
@@ -302,10 +359,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <label className="text-xs font-semibold text-[var(--color-text-secondary)] block mb-1">Nome do Bebê</label>
                 <input
                   type="text"
-                  required
                   value={babyName}
                   onChange={(e) => setBabyName(e.target.value)}
-                  placeholder="Ex: John"
+                  placeholder="Ex: Maria, Lucas..."
                   className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 text-sm text-[var(--color-card-text)] placeholder:text-[var(--color-card-text)]/50 focus:outline-none focus:border-[var(--color-accent)]"
                 />
               </div>

@@ -5,6 +5,8 @@ import { Button, IconButton } from '../ui';
 import { FeedingMode } from '../../types';
 import { BaseModal } from './BaseModal';
 import { getLastOfferedMl, getSuggestedBreastSide } from '../../utils/activityHints';
+import { useAppStore } from '../../services/store';
+import { resolveBabyProfile } from '../../utils/babyName';
 
 interface BreastfeedingModalProps {
   isOpen: boolean;
@@ -32,6 +34,9 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
   onClose,
   onSave,
 }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [mode, setMode] = useState<FeedingMode>('peito');
   const [leftMinutes, setLeftMinutes] = useState<number>(0);
   const [rightMinutes, setRightMinutes] = useState<number>(0);
@@ -114,7 +119,9 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         </div>
         <div>
           <h3 className="text-xl font-bold tracking-tight text-[var(--color-text-primary)] leading-tight">Amamentação</h3>
-          <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">Como foi a nutrição do John?</p>
+          <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
+            Como foi a nutrição {baby.withArticleDe}?
+          </p>
         </div>
       </section>
 

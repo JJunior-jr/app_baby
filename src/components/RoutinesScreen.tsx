@@ -16,6 +16,8 @@ import {
   Smartphone,
   ChevronRight,
 } from 'lucide-react';
+import { useAppStore } from '../services/store';
+import { resolveBabyProfile } from '../utils/babyName';
 
 interface RoutinesScreenProps {
   onOpenCalendarSync?: () => void;
@@ -126,6 +128,9 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
   onOpenOfflineSync,
   readOnly = false,
 }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [routines, setRoutines] = useState<RoutineSchedule[]>(INITIAL_ROUTINES);
   const [filterPeriod, setFilterPeriod] = useState<string>('todos');
   const [isAdding, setIsAdding] = useState(false);
@@ -202,7 +207,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             Agendamentos Diários
           </h1>
           <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
-            Rotina planejada para o desenvolvimento do John
+            Rotina planejada para o desenvolvimento {baby.withArticleDe}
           </p>
         </div>
 
@@ -311,16 +316,19 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
         <form onSubmit={handleAddRoutine} className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-xl p-4 space-y-3 animate-in fade-in-50 shadow-sm relative overflow-hidden">
           <h3 className="text-sm font-bold relative z-10">Criar Novo Horário</h3>
           
+          <div className="relative z-10">
+            <label className="text-xs opacity-80 block mb-1">Título da Atividade</label>
+            <input
+              type="text"
+              required
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              placeholder="Ex: Passeio ao ar livre"
+              className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2.5 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]"
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-2 relative z-10">
-            <div>
-              <label className="text-xs opacity-80 block mb-1">Horário</label>
-              <input
-                type="time"
-                value={newTime}
-                onChange={(e) => setNewTime(e.target.value)}
-                className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2 text-xs text-[var(--color-text-primary)]"
-              />
-            </div>
             <div>
               <label className="text-xs opacity-80 block mb-1">Categoria</label>
               <select
@@ -335,18 +343,15 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 <option value="play" className="bg-[var(--color-dominant)]">Brincadeira</option>
               </select>
             </div>
-          </div>
-
-          <div className="relative z-10">
-            <label className="text-xs opacity-80 block mb-1">Título da Atividade</label>
-            <input
-              type="text"
-              required
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Ex: Passeio ao ar livre"
-              className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2.5 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]"
-            />
+            <div>
+              <label className="text-xs opacity-80 block mb-1">Horário</label>
+              <input
+                type="time"
+                value={newTime}
+                onChange={(e) => setNewTime(e.target.value)}
+                className="w-full bg-[var(--color-dominant)] border border-[var(--color-border)] rounded-xl p-2 text-xs text-[var(--color-text-primary)]"
+              />
+            </div>
           </div>
 
           <div className="flex space-x-2 pt-1 relative z-10">

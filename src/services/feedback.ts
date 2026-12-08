@@ -1,4 +1,6 @@
 import { UserFeedbackItem, UserEngagementStats, FeedbackTargetFeature } from '../types';
+import { authService } from './auth';
+import { resolveBabyProfile } from '../utils/babyName';
 
 const STATS_KEY = 'baby_john_engagement_stats_v1';
 const FEEDBACK_LIST_KEY = 'baby_john_user_feedbacks_v1';
@@ -124,11 +126,12 @@ export const feedbackService = {
 
     // Regra 1: Usuário após interagir com 5+ atividades
     if (stats.activityCreatedCount >= 5 && stats.activityCreatedCount % 5 === 0) {
+      const baby = resolveBabyProfile(authService.getCurrentUser());
       return {
         shouldShow: true,
         triggerReason: 'activity_milestone',
         suggestedFeature: targetFeature,
-        headline: 'Como tem sido registrar as atividades do John?',
+        headline: `Como tem sido registrar as atividades ${baby.withArticleDe}?`,
         subheadline: 'Você já registrou vários momentos hoje! Sua opinião nos ajuda a evoluir.',
       };
     }

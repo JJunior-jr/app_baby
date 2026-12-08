@@ -38,6 +38,14 @@ import { GaugeHeaderBar } from './GaugeHeaderBar';
 import { notificationService } from '../services/notificationService';
 import { PulsingDot } from './PulsingDot';
 import { showToast as showGlobalToast } from '../services/toastStore';
+import { AvatarDisplay } from '../services/avatars';
+import {
+  ActivationChecklistItem,
+  OnboardingState,
+  onboardingService,
+} from '../services/onboarding';
+import { ActivationChecklistContent } from './ActivationChecklistCard';
+import { resolveBabyProfile } from '../utils/babyName';
 
 interface HomeScreenProps {
   currentUser: UserProfile | null;
@@ -60,6 +68,10 @@ interface HomeScreenProps {
   onOpenOfflineSync?: () => void;
   onOpenNotificationCenter?: () => void;
   onOpenFamilySharing?: () => void;
+  onboardingState?: OnboardingState;
+  onOpenChecklist?: () => void;
+  onActionChecklistStep?: (stepId: ActivationChecklistItem['id']) => void;
+  onDismissChecklist?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -83,6 +95,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenOfflineSync,
   onOpenNotificationCenter,
   onOpenFamilySharing,
+  onboardingState,
+  onOpenChecklist,
+  onActionChecklistStep,
+  onDismissChecklist,
 }) => {
   const [syncStatus, setSyncStatus] = useState<SyncStatusState>(() => syncService.getSyncStatus());
   const [pendingAlarmsCount, setPendingAlarmsCount] = useState<number>(() =>
@@ -215,6 +231,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     } catch {}
   };
 
+  useEffect(() => {
+    const onGaugeSync = (ev: Event) => {
+      const detail = (ev as CustomEvent<'sono' | 'amamentacao' | 'fralda'>).detail;
+      if (detail === 'sono' || detail === 'amamentacao' || detail === 'fralda') {
+        setGaugeSubView(detail);
+        setHomeViewType('gauge');
+      }
+    };
+    window.addEventListener('babyjohn:gauge-subview', onGaugeSync);
+    return () => window.removeEventListener('babyjohn:gauge-subview', onGaugeSync);
+  }, []);
+
   const [isFormulaDrawerOpen, setIsFormulaDrawerOpen] = useState(false);
   const [activeRemindersCount, setActiveRemindersCount] = useState<number>(() => remindersService.getActiveCount());
   const [isDaytime, setIsDaytime] = useState<boolean>(() => isDaytimeInBrazil());
@@ -259,6 +287,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       if (sleepInterval) clearInterval(sleepInterval);
     };
   }, [isSleeping]);
+
+  // Sync active sleep state when SleepModal saves/toggles in-progress status
+  useEffect(() => {
+    const onSleepSync = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ isSleeping: boolean; startMs: number }>).detail;
+      if (!detail) return;
+      setIsSleeping(detail.isSleeping);
+      if (detail.isSleeping && detail.startMs > 0) {
+        setSleepSeconds(Math.max(0, Math.floor((Date.now() - detail.startMs) / 1000)));
+      } else {
+        setSleepSeconds(0);
+      }
+    };
+    window.addEventListener('babyjohn:sleep-sync', onSleepSync);
+    return () => window.removeEventListener('babyjohn:sleep-sync', onSleepSync);
+  }, []);
 
   // Real-time nursing timer (updates left and right sides)
   useEffect(() => {
@@ -509,27 +553,30 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       } catch {}
       setActiveSessionPromptDismissed(false);
       onQuickTrack('sleep');
+      const baby = resolveBabyProfile(currentUser, onboardingState);
       const label = isDaytime ? 'Soneca diurna' : 'Sono noturno';
-      showToast(`${label} iniciada! John começou a dormir.`);
+      showToast(`${label} iniciada! ${baby.withSubjectArticle} começou a dormir.`);
       // After 1.4s, green animation ends and card returns to yellow showing "Em andamento"
       setTimeout(() => {
         setSleepAnimation(false);
       }, 1400);
     } else {
       // If already sleeping, finish and save
+      const baby = resolveBabyProfile(currentUser, onboardingState);
       const durationText = formatSleepTime(sleepSeconds);
       setIsSleeping(false);
       clearActiveSleepSessionStorage();
       setSleepSeconds(0);
-      showToast(`Sono finalizado (${durationText})! John acordou.`);
+      showToast(`Sono finalizado (${durationText})! ${baby.withSubjectArticle} acordou.`);
     }
   };
 
   const handleAiAsk = (e: React.FormEvent) => {
     e.preventDefault();
     if (!aiQuestion.trim()) return;
+    const baby = resolveBabyProfile(currentUser, onboardingState);
     setAiResponse(
-      `Sobre o John: Ele dormiu bem na última noite e a próxima janela de sono ideal é por volta das 00:44. Mantenha o ambiente calmo e meia-luz.`
+      `Sobre ${baby.withObjectArticle}: ${baby.gender === 'feminino' ? 'Ela' : 'Ele'} dormiu bem na última noite e a próxima janela de sono ideal é por volta das 00:44. Mantenha o ambiente calmo e meia-luz.`
     );
   };
 
@@ -657,6 +704,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const gaugeContainerRef = useRef<HTMLDivElement>(null);
 
+  const checklistSummary = onboardingState
+    ? onboardingService.getActivationChecklist(onboardingState, activities)
+    : null;
+
   // If user selected minimalist gauge view, render unified GaugeHeaderBar + active subview
   if (homeViewType === 'gauge') {
     return (
@@ -667,8 +718,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           onSelectMode={(mode) => handleSetGaugeSubView(mode)}
           onSwitchToCardsView={() => handleSetHomeViewType('list')}
           onOpenFamilySharing={onOpenFamilySharing}
+          checklistCompletedCount={checklistSummary?.completedCount ?? 0}
+          checklistTotalCount={checklistSummary?.items.length ?? 0}
+          checklistDismissed={onboardingState?.checklistDismissed ?? true}
+          onOpenChecklist={onOpenChecklist}
           onAdjustSleepSeconds={(deltaSeconds) => {
-            setSleepSeconds((prev) => Math.max(0, prev + deltaSeconds));
+            setSleepSeconds((prev) => {
+              const next = Math.max(0, prev + deltaSeconds);
+              if (isSleeping) {
+                try {
+                  localStorage.setItem('babyjohn_active_sleep_start', String(Date.now() - next * 1000));
+                } catch {}
+              }
+              return next;
+            });
             showToast('Tempo de sono ajustado!');
           }}
           sleepSeconds={sleepSeconds}
@@ -705,6 +768,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               isSleeping={isSleeping}
               onToggleSleep={handleSleepClick}
               onOpenDiaperModal={onOpenDiaperModal}
+              onOpenMealModal={onOpenMealModal}
             />
           ) : gaugeSubView === 'fralda' ? (
             <DiaperGaugeView
@@ -729,6 +793,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               isNursingActive={Boolean(activeBreastSide)}
               onToggleSleep={handleSleepClick}
               onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
+              onOpenMealModal={onOpenMealModal}
             />
           ) : (
             <SleepGaugeView
@@ -738,12 +803,21 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               sleepSeconds={sleepSeconds}
               onToggleSleep={handleSleepClick}
               onAdjustSleepSeconds={(deltaSeconds) => {
-                setSleepSeconds((prev) => Math.max(0, prev + deltaSeconds));
+                setSleepSeconds((prev) => {
+                  const next = Math.max(0, prev + deltaSeconds);
+                  if (isSleeping) {
+                    try {
+                      localStorage.setItem('babyjohn_active_sleep_start', String(Date.now() - next * 1000));
+                    } catch {}
+                  }
+                  return next;
+                });
                 showToast('Tempo de sono ajustado!');
               }}
               onOpenSleepModal={onOpenSleepModal}
               onOpenDiaperModal={onOpenDiaperModal}
               onOpenFormulaDrawer={() => setIsFormulaDrawerOpen(true)}
+              onOpenMealModal={onOpenMealModal}
               onSwitchToCardsView={() => handleSetHomeViewType('list')}
               onSwitchToBreastfeedingGauge={() => handleSetGaugeSubView('amamentacao')}
               onSwitchToDiaperGauge={() => handleSetGaugeSubView('fralda')}
@@ -805,14 +879,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              title="Gerenciar Conta & JWT"
-              className="w-11 h-11 rounded-full border-2 flex items-center justify-center text-xl shadow-md active:scale-95 transition cursor-pointer"
+              title="Gerenciar Conta & Avatar"
+              className="w-11 h-11 rounded-full border-2 flex items-center justify-center overflow-hidden shadow-md active:scale-95 transition cursor-pointer"
               style={{
                 backgroundColor: 'var(--color-secondary)',
                 borderColor: 'var(--color-accent)',
               }}
             >
-              👶
+              <AvatarDisplay
+                avatarId={currentUser?.avatarId}
+                avatarUrl={currentUser?.avatarUrl}
+                alt={currentUser?.name || 'Perfil'}
+                sizeClassName="w-11 h-11"
+              />
             </button>
             <button
               type="button"
@@ -901,6 +980,29 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
 
 
+      {/* Activation Checklist Card (List View) */}
+      {onboardingState &&
+        !onboardingState.checklistDismissed &&
+        checklistSummary &&
+        checklistSummary.completedCount < checklistSummary.items.length &&
+        onActionChecklistStep &&
+        onDismissChecklist && (
+          <section
+            className="p-4 rounded-[var(--app-card-radius)] border shadow-sm"
+            style={{
+              backgroundColor: 'var(--color-secondary)',
+              borderColor: 'var(--color-border)',
+            }}
+          >
+            <ActivationChecklistContent
+              onboardingState={onboardingState}
+              activities={activities}
+              onActionStep={onActionChecklistStep}
+              onDismiss={onDismissChecklist}
+            />
+          </section>
+        )}
+
       {/* Section: "O que aconteceu agora?" */}
       <section className="space-y-3 pt-1">
         <div className="flex items-center justify-between">
@@ -913,13 +1015,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <div className="flex flex-col gap-2.5 w-full animate-in fade-in-50 duration-200">
             
             {/* List Item 1: Sono - Solid Card */}
-            <motion.button
-              type="button"
-              onClick={handleSleepClick}
-              whileTap={{ scale: 0.98, y: 1 }}
+            <motion.div
               whileHover={{ scale: 1.015, y: -1 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              className={`w-full rounded-xl p-3.5 flex items-center justify-between cursor-pointer border transition-all text-left relative overflow-hidden select-none group shadow-sm ${
+              onClick={handleSleepClick}
+              className={`w-full rounded-xl p-3.5 flex flex-col gap-3 cursor-pointer border transition-all text-left relative overflow-hidden select-none group shadow-sm ${
                 sleepAnimation
                   ? 'bg-[var(--color-success)] text-[var(--color-card-text)] border-[var(--color-success)] ring-2 ring-emerald-400/60'
                   : isSleeping
@@ -952,20 +1052,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center space-x-3 relative z-10 min-w-0 flex-1">
-                    <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
-                      {isDaytime ? (
-                        <Sun className="w-6 h-6 text-amber-300" />
-                      ) : (
-                        <Moon className="w-6 h-6 text-indigo-300" />
-                      )}
-                    </div>
-                    <div className="flex flex-col min-w-0 flex-1 justify-center">
-                      <span className="text-sm font-bold tracking-tight leading-tight">
-                        {isSleeping ? (isDaytime ? 'Soneca' : 'Sono Noturno') : (isDaytime ? 'Soneca (Dormir)' : 'Sono Noturno')}
-                      </span>
-                      <div className="mt-1 flex items-center justify-between gap-2 min-w-0">
-                        <div className="text-xs font-medium opacity-85 flex items-center gap-1.5 min-w-0">
+                  <div className="flex items-center justify-between gap-2 min-w-0 relative z-10 w-full">
+                    <div className="flex items-center space-x-3 min-w-0 flex-1">
+                      <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
+                        {isDaytime ? (
+                          <Sun className="w-6 h-6 text-amber-300" />
+                        ) : (
+                          <Moon className="w-6 h-6 text-indigo-300" />
+                        )}
+                      </div>
+                      <div className="flex flex-col min-w-0 flex-1 justify-center">
+                        <span className="text-sm font-bold tracking-tight leading-tight">
+                          {isSleeping ? (isDaytime ? 'Soneca' : 'Sono Noturno') : (isDaytime ? 'Soneca (Dormir)' : 'Sono Noturno')}
+                        </span>
+                        <div className="mt-1 flex items-center gap-1.5 text-xs font-medium opacity-85 min-w-0">
                           {isSleeping ? (
                             <span className="inline-flex items-center gap-1.5 text-[var(--color-success)] min-w-0 truncate whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
@@ -979,31 +1079,63 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                             </span>
                           )}
                         </div>
-
-                        <div className="shrink-0">
-                          {isSleeping ? (
-                            <span className="relative inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--color-secondary)]/75 text-[var(--color-card-text)] text-xs font-bold border border-[var(--color-success)]/40 shadow-xs whitespace-nowrap">
-                              <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
-                              <span>Acordou?</span>
-                            </span>
-                          ) : (
-                            <span
-                              className="px-3 py-1 rounded-lg text-xs font-bold shadow-xs whitespace-nowrap"
-                              style={{
-                                backgroundColor: 'var(--color-accent)',
-                                color: 'var(--color-accent-text)',
-                              }}
-                            >
-                              Iniciar
-                            </span>
-                          )}
-                        </div>
                       </div>
                     </div>
                   </div>
+
+                  {/* Quick sleep actions: Iniciar/Acordou? + Horário Manual */}
+                  <div
+                    className="grid grid-cols-2 gap-2 w-full relative z-10"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <motion.button
+                      type="button"
+                      onClick={handleSleepClick}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                      className={`w-full py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap cursor-pointer ${
+                        isSleeping
+                          ? 'bg-[var(--color-secondary)]/75 text-[var(--color-card-text)] border-[var(--color-success)]/40 shadow-xs'
+                          : 'border-transparent shadow-xs'
+                      }`}
+                      style={
+                        isSleeping
+                          ? undefined
+                          : {
+                              backgroundColor: 'var(--color-accent)',
+                              color: 'var(--color-accent-text)',
+                            }
+                      }
+                    >
+                      {isSleeping && (
+                        <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
+                      )}
+                      <span>{isSleeping ? 'Acordou?' : 'Iniciar'}</span>
+                    </motion.button>
+
+                    <motion.button
+                      type="button"
+                      onClick={onOpenSleepModal}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                      className="w-full py-2 px-2.5 rounded-lg bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 text-xs font-bold text-[var(--color-card-text)]/90 flex items-center justify-center gap-1.5 border border-[var(--color-border)]/25 shadow-sm whitespace-nowrap cursor-pointer"
+                      title={
+                        isSleeping
+                          ? isDaytime
+                            ? 'Detalhes da Soneca'
+                            : 'Detalhes do Sono'
+                          : 'Configurar Horário Manualmente'
+                      }
+                    >
+                      <Info className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                      <span className="truncate">
+                        {isSleeping ? 'Detalhes do sono' : 'Horário manual'}
+                      </span>
+                    </motion.button>
+                  </div>
                 </>
               )}
-            </motion.button>
+            </motion.div>
 
             {/* List Item 2: Amamentação - Solid Card */}
             <motion.div

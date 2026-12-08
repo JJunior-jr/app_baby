@@ -41,7 +41,7 @@ export function generateMockJwt(user: Partial<UserProfile>): string {
     sub: user.id || 'usr_1092837',
     name: user.name || 'Papai',
     email: user.email || 'jacsonsajr.study@gmail.com',
-    babyName: user.babyName || 'John',
+    babyName: user.babyName || 'bebê',
     role: user.role || 'parent',
     iat: nowSeconds,
     exp: nowSeconds + 60 * 60 * 24 * 7, // 7 days expiration
@@ -85,7 +85,7 @@ export const authService = {
       name: 'Papai',
       email: 'jacsonsajr.study@gmail.com',
       role: 'admin_parent',
-      babyName: 'John',
+      babyName: 'bebê',
       babyBirthDate: '2026-04-10',
     };
     const token = generateMockJwt(defaultUser);
@@ -112,7 +112,7 @@ export const authService = {
       name: email.includes('@') ? email.split('@')[0] : 'Papai',
       email,
       role: 'admin_parent',
-      babyName: 'John',
+      babyName: 'bebê',
       babyBirthDate: '2026-04-10',
     };
     const token = generateMockJwt(user);
@@ -131,7 +131,7 @@ export const authService = {
       name: name || 'Papai',
       email,
       role: 'admin_parent',
-      babyName: babyName || 'John',
+      babyName: babyName || 'bebê',
       babyBirthDate: '2026-04-10',
     };
     const token = generateMockJwt(user);
@@ -142,6 +142,22 @@ export const authService = {
       localStorage.setItem(TOKEN_STORAGE_KEY, token);
     } catch {}
     return { user, token };
+  },
+
+  updateProfile(patch: Partial<UserProfile>): UserProfile {
+    const current = this.getCurrentUser() || {
+      id: 'usr_849201',
+      name: 'Papai',
+      email: 'jacsonsajr.study@gmail.com',
+      role: 'admin_parent',
+      babyName: 'bebê',
+      babyBirthDate: '2026-04-10',
+    };
+    const updated: UserProfile = { ...current, ...patch };
+    try {
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(updated));
+    } catch {}
+    return updated;
   },
 
   logout(): void {

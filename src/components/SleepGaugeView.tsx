@@ -20,14 +20,11 @@ import {
   Droplets,
   Milk,
   Baby,
+  Utensils,
 } from 'lucide-react';
 import { UserProfile } from '../types';
+import { resolveBabyProfile } from '../utils/babyName';
 import { isDaytime, isDaytimeInBrazil, getBrazilTimeString } from '../services/brazilTime';
-import {
-  whiteNoiseService,
-  WhiteNoiseTrack,
-} from '../services/whiteNoiseAudio';
-import { WhiteNoisePlaylistModal } from './modals/WhiteNoisePlaylistModal';
 import { FloatingGaugeSelector, GaugeMode } from './FloatingGaugeSelector';
 import { PulsingDot } from './PulsingDot';
 
@@ -40,6 +37,7 @@ interface SleepGaugeViewProps {
   onOpenSleepModal: () => void;
   onOpenDiaperModal: () => void;
   onOpenFormulaDrawer: () => void;
+  onOpenMealModal?: () => void;
   onSwitchToCardsView: () => void;
   onSwitchToBreastfeedingGauge?: () => void;
   onSwitchToDiaperGauge?: () => void;
@@ -69,6 +67,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
   onOpenSleepModal,
   onOpenDiaperModal,
   onOpenFormulaDrawer,
+  onOpenMealModal,
   onSwitchToCardsView,
   onSwitchToBreastfeedingGauge,
   onSwitchToDiaperGauge,
@@ -100,25 +99,6 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
 
   // Display mode inside the gauge: 'clock' (showing e.g. 21:46) vs 'timer' (showing e.g. 02:15)
   const [displayMode, setDisplayMode] = useState<'clock' | 'timer'>('clock');
-  
-  // Soothing white noise playlist & ambient sound state
-  const [isPlayingSound, setIsPlayingSound] = useState(() => whiteNoiseService.isPlaying());
-  const [currentTrack, setCurrentTrack] = useState<WhiteNoiseTrack>(() =>
-    whiteNoiseService.getCurrentTrack()
-  );
-  const [isPlaylistOpen, setIsPlaylistOpen] = useState(false);
-  const [soundFeedback, setSoundFeedback] = useState<string | null>(null);
-
-  // Sync with whiteNoiseService
-  useEffect(() => {
-    const handleSoundChange = () => {
-      setIsPlayingSound(whiteNoiseService.isPlaying());
-      setCurrentTrack(whiteNoiseService.getCurrentTrack());
-    };
-    const unsubscribe = whiteNoiseService.subscribe(handleSoundChange);
-    handleSoundChange();
-    return () => unsubscribe();
-  }, []);
 
   // Update clock time and Brazil daytime status every 10 seconds
   useEffect(() => {
@@ -140,10 +120,6 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
       return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
     }
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  };
-
-  const handleOpenPlaylist = () => {
-    setIsPlaylistOpen(true);
   };
 
   // Arc Gauge Geometry (270 degrees total sweep, open at bottom)
@@ -174,7 +150,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
     : 15;
   const strokeDashoffset = arcLength - (arcLength * sleepProgressPercent) / 100;
 
-  const babyName = currentUser?.babyName || 'John';
+  const baby = resolveBabyProfile(currentUser);
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between select-none overflow-hidden bg-[var(--color-dominant)] text-[var(--color-text-primary)]">
@@ -218,23 +194,6 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
           />
         ))}
       </div>
-
-
-
-      {/* Sound Toast Feedback */}
-      <AnimatePresence>
-        {soundFeedback && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="absolute top-14 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-md border border-[var(--color-border)] text-xs text-[var(--color-card-text)] font-semibold shadow-xl flex items-center gap-2 max-w-[92%]"
-          >
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-            <span>{soundFeedback}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Centerpiece: The Large Minimalist Circular Arc Gauge */}
       <div className="relative z-10 flex flex-col items-center justify-center flex-1 min-h-0 px-4 mt-1 sm:mt-1">
@@ -358,12 +317,12 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
         <p className="text-xs text-[var(--color-text-secondary)] font-normal leading-relaxed text-center max-w-[280px] mt-2 z-20">
           {isSleeping ? (
             <>
-              {babyName} está {isDaytime ? 'em uma soneca' : 'dormindo'} tranquilamente há{' '}
+              {baby.withSubjectArticle} está {isDaytime ? 'em uma soneca' : 'dormindo'} tranquilamente há{' '}
               <strong className="text-[var(--color-text-primary)]">{formatTimer(sleepSeconds)}</strong>.
             </>
           ) : (
             <>
-              Adicione a hora que <strong className="text-[var(--color-text-primary)]">{babyName}</strong> acordou
+              Adicione a hora que <strong className="text-[var(--color-text-primary)]">{baby.withObjectArticle}</strong> acordou
               para começar o seu dia!
             </>
           )}
@@ -459,32 +418,19 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             <Droplets className="w-5 h-5 text-teal-300" />
           </button>
 
-          {/* Action 5: Cloud / White Noise / Rain Sounds Playlist */}
-          <button
-            type="button"
-            onClick={handleOpenPlaylist}
-            title={
-              isPlayingSound
-                ? `Tocando: ${currentTrack.name} (Toque para abrir playlist)`
-                : 'Abrir Playlist de Ruídos Brancos para Dormir'
-            }
-            className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
-              isPlayingSound
-                ? 'bg-[var(--color-danger)] text-[var(--color-card-text)] border-[var(--color-danger)]'
-                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
-            }`}
-          >
-            <CloudRain className="w-5 h-5 stroke-[2]" />
-            {isPlayingSound && <PulsingDot color="rose" />}
-          </button>
+          {/* Action 5: Meal / Comeu */}
+          {onOpenMealModal && (
+            <button
+              type="button"
+              onClick={onOpenMealModal}
+              title="Registrar Alimentação / Comeu"
+              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            >
+              <Utensils className="w-5 h-5 text-rose-400" />
+            </button>
+          )}
         </div>
       </div>
-
-      {/* White Noise Playlist Modal */}
-      <WhiteNoisePlaylistModal
-        isOpen={isPlaylistOpen}
-        onClose={() => setIsPlaylistOpen(false)}
-      />
     </div>
   );
 };

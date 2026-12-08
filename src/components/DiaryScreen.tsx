@@ -25,6 +25,8 @@ import {
 import { ActivityItem, DailySummary } from '../types';
 import { CalendarModal } from './modals/CalendarModal';
 import { DiaryTopSummary } from './DiaryTopSummary';
+import { useAppStore } from '../services/store';
+import { resolveBabyProfile } from '../utils/babyName';
 
 interface DiaryScreenProps {
   activities: ActivityItem[];
@@ -59,6 +61,9 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
   readOnly = false,
   onOpenSharing,
 }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState<boolean>(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
@@ -351,7 +356,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
             </div>
 
             <h2 className="text-xl font-extrabold text-[var(--color-text-primary)] tracking-tight mb-1.5">
-              A história de John começa aqui
+              A história {baby.withArticleDe} começa aqui
             </h2>
             <p className="text-xs text-[var(--color-text-secondary)] max-w-xs leading-relaxed mb-6 font-normal">
               Faça o primeiro registro e ele aparece aqui na hora.

@@ -580,7 +580,7 @@ export const sharingService = {
       tokenLabel: found.label,
       recipientRole: found.recipientRole,
       ownerName: ownerContext?.ownerName || 'Papai & Mamãe',
-      babyName: ownerContext?.babyName || 'John',
+      babyName: ownerContext?.babyName || 'bebê',
       grantedScopes,
       grantedAlbumIds: found.allowedAlbumIds,
       expiresAt: found.expiresAt,

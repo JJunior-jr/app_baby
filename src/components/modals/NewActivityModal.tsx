@@ -19,6 +19,8 @@ import {
   Package,
 } from 'lucide-react';
 import { CustomActivityDefinition } from '../../types';
+import { useAppStore } from '../../services/store';
+import { resolveBabyProfile } from '../../utils/babyName';
 
 interface NewActivityModalProps {
   isOpen: boolean;
@@ -46,6 +48,9 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
   onClose,
   onCreate,
 }) => {
+  const currentUser = useAppStore((s) => s.currentUser);
+  const onboardingState = useAppStore((s) => s.onboardingState);
+  const baby = resolveBabyProfile(currentUser, onboardingState);
   const [name, setName] = useState('');
   const [type, setType] = useState<'time' | 'instant'>('time');
   const [selectedIcon, setSelectedIcon] = useState('smile');
@@ -96,8 +101,8 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
                 <span className="text-xl">👶</span>
               </div>
               <div>
-                <span className="text-base font-bold text-[var(--color-text-primary)] block">John</span>
-                <span className="text-xs text-[var(--color-text-secondary)]">4 meses</span>
+                <span className="text-base font-bold text-[var(--color-text-primary)] block">{baby.name}</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">Perfil ativo</span>
               </div>
             </div>
           </section>

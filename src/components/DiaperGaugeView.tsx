@@ -13,13 +13,14 @@ import {
   ChevronUp,
   Info,
   Edit3,
-  Layers,
+  Crown,
   Sun,
   Moon,
   Milk,
   Lock,
   Baby,
   CheckCircle2,
+  Utensils,
 } from 'lucide-react';
 import { UserProfile, ActivityItem } from '../types';
 import { isDaytimeInBrazil } from '../services/brazilTime';
@@ -41,6 +42,7 @@ interface DiaperGaugeViewProps {
   isNursingActive?: boolean;
   onToggleSleep?: () => void;
   onOpenFormulaDrawer?: () => void;
+  onOpenMealModal?: () => void;
 }
 
 // Background twinkling stars
@@ -71,6 +73,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
   isNursingActive = false,
   onToggleSleep,
   onOpenFormulaDrawer,
+  onOpenMealModal,
 }) => {
   // Daytime state for Brazil timezone (updates every 10 seconds)
   const [isDaytime, setIsDaytime] = useState<boolean>(() => isDaytimeInBrazil());
@@ -578,7 +581,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             <>
               <span className="opacity-40">·</span>
               <span className="text-[var(--color-success)] flex items-center gap-1">
-                <Layers className="w-3 h-3" /> {counts24h.ambos}
+                <Crown className="w-3 h-3" /> {counts24h.ambos}
               </span>
             </>
           )}
@@ -707,7 +710,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                     }`}
                   >
                     <div className="h-5 flex items-center justify-center space-x-1.5 w-full text-center">
-                      <Layers className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                      <Crown className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                       <span className="text-caption font-bold uppercase tracking-tight">
                         Ambos
                       </span>
@@ -736,7 +739,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                       >
                         <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-2 mb-2.5">
                           <div className="flex items-center space-x-2">
-                            <Layers className="w-4 h-4 text-[var(--color-accent)]" />
+                            <Crown className="w-4 h-4 text-[var(--color-accent)]" />
                             <div>
                               <h4 className="text-xs font-bold">Opções da Troca</h4>
                               <p className="text-xs opacity-80">Ações rápidas e detalhes</p>
@@ -754,7 +757,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                           className="w-full mb-2 p-2.5 rounded-xl bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 border border-[var(--color-accent)]/40 text-left flex items-center justify-between transition cursor-pointer active:scale-98"
                         >
                           <div className="flex items-center space-x-2.5">
-                            <Layers className="w-4 h-4 text-[var(--color-accent)]" />
+                            <Crown className="w-4 h-4 text-[var(--color-accent)]" />
                             <div>
                               <span className="text-xs font-bold block">Registrar Ambos</span>
                               <span className="text-xs opacity-80">Xixi e cocô juntos</span>
@@ -876,6 +879,18 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
           >
             <Milk className="w-5 h-5 text-cyan-300" />
           </button>
+
+          {/* Action 4: Meal / Comeu */}
+          {onOpenMealModal && (
+            <button
+              type="button"
+              onClick={onOpenMealModal}
+              title="Registrar Alimentação / Comeu"
+              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            >
+              <Utensils className="w-5 h-5 text-rose-400" />
+            </button>
+          )}
         </div>
       </div>
     </div>

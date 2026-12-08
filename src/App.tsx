@@ -6,6 +6,9 @@ import { ToastHost } from './components/ToastHost';
 import { remindersService } from './services/reminders';
 import { useAppStore } from './services/store';
 import { sharingService } from './services/sharingService';
+import { isDaytimeInBrazil } from './services/brazilTime';
+import { ActivationChecklistItem, FocusAreaId } from './services/onboarding';
+import { resolveBabyProfile } from './utils/babyName';
 import { LogOut, Shield } from 'lucide-react';
 
 // Dynamic Screen Imports (Code Splitting for Mobile PWA/TWA Performance)
@@ -39,6 +42,8 @@ const EditActivityModal = lazy(() => import('./components/modals/EditActivityMod
 const FamilySharingModal = lazy(() => import('./components/modals/FamilySharingModal').then((m) => ({ default: m.FamilySharingModal })));
 const GuestTokenModal = lazy(() => import('./components/modals/GuestTokenModal').then((m) => ({ default: m.GuestTokenModal })));
 const SettingsSidebar = lazy(() => import('./components/SettingsSidebar').then((m) => ({ default: m.SettingsSidebar })));
+const OnboardingFlow = lazy(() => import('./components/OnboardingFlow').then((m) => ({ default: m.OnboardingFlow })));
+const ActivationChecklistModal = lazy(() => import('./components/ActivationChecklistCard').then((m) => ({ default: m.ActivationChecklistModal })));
 
 // Lightweight Loading Spinner Fallback for Smooth View Switching
 const ScreenFallback = () => (
@@ -71,11 +76,15 @@ export default function App() {
     albums,
     shareTokens,
     guestSession,
+    onboardingState,
 
     setActiveTab,
     setSelectedDate,
     setSelectedFilter,
     setCurrentUser,
+    updateUserProfile,
+    reopenOnboarding,
+    dismissOnboardingChecklist,
     openModal,
     closeModal,
     openThemeModal,
@@ -129,6 +138,72 @@ export default function App() {
     if (!guestSession) return [];
     return sharingService.getPermittedAlbumsForGuest(guestSession, albums);
   }, [guestSession, albums]);
+
+  const handleChecklistAction = (stepId: ActivationChecklistItem['id']) => {
+    if (stepId === 'profile') {
+      reopenOnboarding(0);
+    } else if (stepId === 'first_activity') {
+      openModal('activitySheet');
+    } else if (stepId === 'personalize') {
+      openThemeModal('colors');
+    } else if (stepId === 'share_sync') {
+      openModal('familySharing', { initialTab: 'tokens' });
+    }
+  };
+
+  const handleFinishOnboarding = (focusAreas: FocusAreaId[]) => {
+    const firstGauge = focusAreas.find(
+      (f): f is 'sono' | 'amamentacao' | 'fralda' =>
+        f === 'sono' || f === 'amamentacao' || f === 'fralda'
+    );
+    if (firstGauge) {
+      try {
+        localStorage.setItem('babyjohn_gauge_subview', firstGauge);
+        localStorage.setItem('babyjohn_home_view', 'gauge');
+      } catch {}
+      window.dispatchEvent(new CustomEvent('babyjohn:gauge-subview', { detail: firstGauge }));
+      setActiveTab('inicio');
+    } else if (focusAreas.includes('rotina')) {
+      setActiveTab('rotinas');
+    } else {
+      setActiveTab('inicio');
+    }
+  };
+
+  const handleTriggerOnboardingFirstAction = async (
+    type: 'sono' | 'amamentacao' | 'fralda' | 'rotina'
+  ) => {
+    if (type === 'sono') {
+      await saveSleep({
+        sleepType: isDaytimeInBrazil() ? 'soneca' : 'noturno',
+        isInProgress: false,
+        notes: 'Primeiro registro pelo guia inicial',
+      });
+    } else if (type === 'amamentacao') {
+      await saveFormula({
+        offeredMl: 150,
+        leftoverMl: 0,
+        consumedMl: 150,
+        consumedPercentage: 100,
+        milkType: 'formula',
+        notes: 'Primeiro registro pelo guia inicial',
+      });
+    } else if (type === 'fralda') {
+      await saveDiaper({
+        diaperType: 'xixi',
+        notes: 'Primeiro registro pelo guia inicial',
+      });
+    } else {
+      await saveMeal({
+        mealType: 'lanche',
+        foodName: 'Fruta amassada',
+        amount: '90g',
+        amountUnit: 'g',
+        amountValue: 90,
+        notes: 'Primeiro registro pelo guia inicial',
+      });
+    }
+  };
 
   return (
     <div
@@ -196,6 +271,10 @@ export default function App() {
                 onOpenOfflineSync={() => openModal('offlineSync')}
                 onOpenNotificationCenter={() => openModal('notificationCenter')}
                 onOpenFamilySharing={() => openModal('familySharing', { initialTab: 'albuns' })}
+                onboardingState={onboardingState}
+                onOpenChecklist={() => openModal('checklist')}
+                onActionChecklistStep={handleChecklistAction}
+                onDismissChecklist={dismissOnboardingChecklist}
               />
             )}
 
@@ -348,7 +427,9 @@ export default function App() {
             onClose={closeModal}
             currentUser={currentUser}
             onUserChange={setCurrentUser}
+            onUpdateProfile={updateUserProfile}
             onOpenGuestTokenEntry={() => openModal('guestTokenEntry')}
+            onOpenOnboarding={() => reopenOnboarding(0)}
           />
 
           <DockerVpsGuideModal
@@ -409,7 +490,7 @@ export default function App() {
             currentPlanId={currentPlanId}
             albums={albums}
             shareTokens={shareTokens}
-            babyName={currentUser?.babyName || 'John'}
+            babyName={resolveBabyProfile(currentUser, onboardingState).inlineName}
             authorName={currentUser?.name || 'Papai & Mamãe'}
             onChangePlan={setSubscriptionPlan}
             onCreateAlbum={createPhotoAlbum}
@@ -447,12 +528,31 @@ export default function App() {
               else if (section === 'docker') openModal('dockerGuide');
               else if (section === 'familySharing') openModal('familySharing', { initialTab: 'albuns' });
               else if (section === 'guestTokenEntry') openModal('guestTokenEntry');
+              else if (section === 'onboarding') reopenOnboarding(0);
             }}
             activeRemindersCount={remindersService.getActiveCount()}
             pendingAlarmsCount={pendingAlarmsCount}
             syncPendingCount={syncStatus.pendingCount}
             isOnline={syncStatus.isOnline}
             isSyncing={syncStatus.isSyncing}
+          />
+
+          <ActivationChecklistModal
+            isOpen={activeModal === 'checklist'}
+            onClose={closeModal}
+            onboardingState={onboardingState}
+            activities={activities}
+            onActionStep={handleChecklistAction}
+            onDismiss={dismissOnboardingChecklist}
+          />
+
+          <OnboardingFlow
+            isOpen={!guestSession && onboardingState.status === 'pending'}
+            currentUser={currentUser}
+            onUpdateProfile={updateUserProfile}
+            onTriggerFirstAction={handleTriggerOnboardingFirstAction}
+            onFinish={handleFinishOnboarding}
+            onSkip={() => setActiveTab('inicio')}
           />
         </Suspense>
       </main>
