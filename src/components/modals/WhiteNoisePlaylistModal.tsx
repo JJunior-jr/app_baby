@@ -13,6 +13,13 @@ import {
   SkipBack,
   SkipForward,
   Smartphone,
+  CloudDrizzle,
+  CloudRain,
+  Tv,
+  Waves,
+  Heart,
+  Fan,
+  Leaf,
 } from 'lucide-react';
 import {
   whiteNoiseService,
@@ -33,6 +40,24 @@ const TIMER_OPTIONS = [
   { label: '45m', minutes: 45 },
   { label: '60m', minutes: 60 },
 ];
+
+const renderTrackIcon = (trackId: WhiteNoiseId, className = 'w-5 h-5') => {
+  switch (trackId) {
+    case 'white':
+      return <Tv className={className} />;
+    case 'ocean':
+      return <Waves className={className} />;
+    case 'womb':
+      return <Heart className={className} />;
+    case 'fan':
+      return <Fan className={className} />;
+    case 'breeze':
+      return <Leaf className={className} />;
+    case 'rain':
+    default:
+      return <CloudDrizzle className={className} />;
+  }
+};
 
 export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = ({
   isOpen,
@@ -115,8 +140,8 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-3">
-            <div className="relative w-10 h-10 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-xl text-[var(--color-accent)]">
-              <span>🌧️</span>
+            <div className="relative w-10 h-10 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+              <CloudRain className="w-5 h-5" />
               {isPlaying && (
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--color-danger)] animate-ping" />
               )}
@@ -149,7 +174,9 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         <div className="mt-3.5 p-3 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-md text-[var(--color-card-text)]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center space-x-2.5 min-w-0 flex-1">
-              <span className="text-2xl shrink-0">{currentTrack.emoji}</span>
+              <div className={`w-9 h-9 rounded-xl bg-[var(--color-dominant)]/50 border border-[var(--color-border)] flex items-center justify-center shrink-0 ${currentTrack.color}`}>
+                {renderTrackIcon(currentTrack.id, 'w-4 h-4')}
+              </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-[var(--color-card-text)] truncate">
@@ -306,47 +333,47 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
               <div
                 key={track.id}
                 onClick={() => handleTogglePlay(track.id)}
-                className={`p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.98] ${
+                className={`p-2.5 min-h-[68px] rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 active:scale-[0.98] ${
                   isSelected
-                    ? `${track.bgColor} ${track.accentBorder} shadow-md ring-1 ring-[var(--color-accent)]/40 text-[var(--color-card-text)]`
+                    ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)] shadow-sm text-[var(--color-text-primary)]'
                     : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-card-text)]'
                 }`}
               >
                 <div className="flex items-center space-x-3 min-w-0 flex-1">
-                  {/* Emoji Avatar */}
+                  {/* Track Icon Avatar */}
                   <div
-                    className={`w-11 h-11 rounded-[var(--app-card-radius)] flex items-center justify-center text-2xl shrink-0 border transition-all ${
+                    className={`w-11 h-11 rounded-[var(--app-card-radius)] flex items-center justify-center shrink-0 border transition-all ${
                       isSelected
-                        ? 'bg-[var(--color-secondary)]/15 border-[var(--color-border)]/30 shadow-md scale-105'
-                        : 'bg-[var(--color-dominant)]/50 border-[var(--color-border)]'
+                        ? `bg-[var(--color-accent)]/15 border-[var(--color-accent)]/40 shadow-xs ${track.color}`
+                        : `bg-[var(--color-dominant)]/50 border-[var(--color-border)] ${track.color}`
                     }`}
                   >
-                    <span>{track.emoji}</span>
+                    {renderTrackIcon(track.id, 'w-5 h-5')}
                   </div>
 
                   {/* Track Details */}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between gap-2 min-w-0">
                       <h3
                         className={`text-xs font-bold leading-tight truncate ${
-                          isSelected ? 'text-[var(--color-card-text)]' : 'text-[var(--color-card-text)]'
+                          isSelected ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-card-text)]'
                         }`}
                       >
                         {track.name}
                       </h3>
                       <span
-                        className={`text-caption px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
+                        className={`text-caption leading-none px-1.5 py-0.5 rounded font-bold uppercase tracking-normal whitespace-nowrap shrink-0 ${
                           isSelected
-                            ? 'bg-[var(--color-secondary)]/15 text-[var(--color-card-text)]'
-                            : 'bg-[var(--color-dominant)]/50 text-[var(--color-card-text)]/70'
+                            ? 'bg-[var(--color-accent)]/20 text-[var(--color-accent)]'
+                            : 'bg-[var(--color-dominant)]/50 text-[var(--color-card-text)]/75'
                         }`}
                       >
                         {track.tag}
                       </span>
                     </div>
                     <p
-                      className={`text-xs mt-0.5 leading-snug line-clamp-1 ${
-                        isSelected ? 'text-[var(--color-card-text)]/75' : 'text-[var(--color-card-text)]/70'
+                      className={`text-xs mt-1 leading-snug line-clamp-1 ${
+                        isSelected ? 'text-[var(--color-text-secondary)]' : 'text-[var(--color-card-text)]/70'
                       }`}
                     >
                       {track.description}

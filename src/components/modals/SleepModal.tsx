@@ -9,8 +9,8 @@ import {
   Meh,
   Smile,
   Sparkles,
-  CloudRain,
-  Wind,
+  CloudDrizzle,
+  Tv,
   Waves,
   Heart,
   Fan,
@@ -62,7 +62,7 @@ interface SleepModalProps {
 const renderWhiteNoiseIcon = (trackId: WhiteNoiseId, className = 'w-5 h-5') => {
   switch (trackId) {
     case 'white':
-      return <Wind className={className} />;
+      return <Tv className={className} />;
     case 'ocean':
       return <Waves className={className} />;
     case 'womb':
@@ -73,7 +73,7 @@ const renderWhiteNoiseIcon = (trackId: WhiteNoiseId, className = 'w-5 h-5') => {
       return <Leaf className={className} />;
     case 'rain':
     default:
-      return <CloudRain className={className} />;
+      return <CloudDrizzle className={className} />;
   }
 };
 

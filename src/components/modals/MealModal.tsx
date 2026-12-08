@@ -600,7 +600,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
 
             {amountUnit === 'cubos' && (
               <p className="text-xs text-[var(--color-text-secondary)]">
-                Porções congeladas na forminha de gelo
+                Porções congeladas na forminha
               </p>
             )}
 

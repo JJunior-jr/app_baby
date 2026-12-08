@@ -7,7 +7,8 @@ import {
   Send,
   ThumbsUp,
   Lightbulb,
-  AlertCircle,
+  Megaphone,
+  Bug,
   Clock,
   CheckCircle2,
 } from 'lucide-react';
@@ -209,8 +210,8 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
                 {[
                   { id: 'elogio', label: 'Elogio', icon: ThumbsUp, color: 'text-[var(--color-success)]' },
                   { id: 'melhoria', label: 'Melhoria', icon: Lightbulb, color: 'text-[var(--color-warning)]' },
-                  { id: 'sugestao', label: 'Sugestão', icon: Sparkles, color: 'text-[var(--color-accent)]' },
-                  { id: 'bug', label: 'Problema', icon: AlertCircle, color: 'text-[var(--color-danger)]' },
+                  { id: 'sugestao', label: 'Sugestão', icon: Megaphone, color: 'text-[var(--color-accent)]' },
+                  { id: 'bug', label: 'Problema', icon: Bug, color: 'text-[var(--color-danger)]' },
                 ].map((item) => {
                   const isSelected = category === item.id;
                   const Icon = item.icon;
