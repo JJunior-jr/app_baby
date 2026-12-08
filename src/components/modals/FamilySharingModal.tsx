@@ -31,6 +31,7 @@ import {
   sharingService,
 } from '../../services/sharingService';
 import { AlbumsView } from '../AlbumsView';
+import { ConfirmFromRequest, ConfirmRequest } from './ConfirmDialog';
 
 type HubTab = 'albuns' | 'tokens' | 'pacotes';
 
@@ -83,6 +84,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
   onPreviewAsGuest,
   onOpenGuestEntry,
 }) => {
+  const [confirmRequest, setConfirmRequest] = useState<ConfirmRequest | null>(null);
   const [activeTab, setActiveTab] = useState<HubTab>(initialTab);
   const [isCreatingToken, setIsCreatingToken] = useState(false);
 
@@ -194,6 +196,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
   };
 
   return (
+    <>
     <div
       role="dialog"
       aria-modal="true"
@@ -685,7 +688,14 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
 
                             <button
                               type="button"
-                              onClick={() => onDeleteToken(tok.id)}
+                              onClick={() =>
+                                setConfirmRequest({
+                                  title: 'Revogar convite?',
+                                  message: `Quem usa o convite "${tok.label}" perde o acesso imediatamente. Esta ação não pode ser desfeita.`,
+                                  confirmLabel: 'Revogar',
+                                  onConfirm: () => onDeleteToken(tok.id),
+                                })
+                              }
                               aria-label="Revogar token"
                               className="min-h-[40px] px-2.5 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/60 border border-[var(--color-border)] hover:border-[var(--color-danger)]/40 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] cursor-pointer"
                             >
@@ -766,5 +776,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
         </div>
       </div>
     </div>
+      <ConfirmFromRequest request={confirmRequest} onClose={() => setConfirmRequest(null)} />
+    </>
   );
 };

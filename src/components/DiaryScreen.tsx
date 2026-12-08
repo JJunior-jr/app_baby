@@ -398,7 +398,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                   {/* Activity Cards List */}
                   <div className="space-y-3">
                     {periodActivities.map((act) => (
-                      <div key={act.id} className="relative">
+                      <div key={act.id} className={`relative ${activeMenuId === act.id ? 'z-50' : ''}`}>
                         <div
                           className={`p-3.5 rounded-xl bg-[var(--color-secondary)] text-[var(--color-card-text)] border border-[var(--color-border)] shadow-sm transition relative overflow-visible ${
                             act.type === 'fralda'

@@ -38,6 +38,7 @@ import {
   getIntervalMinutes,
 } from '../../services/reminders';
 import { showToast as showGlobalToast } from '../../services/toastStore';
+import { ConfirmFromRequest, ConfirmRequest } from './ConfirmDialog';
 
 interface ManageActivitiesModalProps {
   isOpen: boolean;
@@ -70,6 +71,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   initialSubTab = 'colors',
   onOpenSidebar,
 }) => {
+  const [confirmRequest, setConfirmRequest] = useState<ConfirmRequest | null>(null);
   const [reminders, setReminders] = useState<Record<string, ActivityReminderConfig>>({});
   const [activeTab, setActiveTab] = useState<'reminders' | 'palettes' | 'calendar'>(initialTab);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -214,6 +216,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   ).length;
 
   return (
+    <>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -332,7 +335,14 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     {!act.isDefault && (
                       <button
                         type="button"
-                        onClick={() => onDeleteActivity(act.id)}
+                        onClick={() =>
+                          setConfirmRequest({
+                            title: 'Excluir atividade?',
+                            message: `O tipo de atividade "${act.name}" será removido da lista. Esta ação não pode ser desfeita.`,
+                            confirmLabel: 'Excluir',
+                            onConfirm: () => onDeleteActivity(act.id),
+                          })
+                        }
                         title="Excluir atividade"
                         className="p-1.5 text-[var(--color-danger)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30 rounded-xl transition shrink-0 cursor-pointer"
                       >
@@ -533,5 +543,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
       </div>
     </div>
+      <ConfirmFromRequest request={confirmRequest} onClose={() => setConfirmRequest(null)} />
+    </>
   );
 };
