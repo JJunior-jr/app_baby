@@ -67,7 +67,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
 
       {/* Main 3 Daily Metrics */}
       <section className="grid grid-cols-3 gap-2.5">
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 space-y-1">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-warning)]">
             <Moon className="w-4 h-4" />
             <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Sono</span>
@@ -77,7 +77,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
           </p>
         </div>
 
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 space-y-1">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
             <Baby className="w-4 h-4" />
             <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Mamadas</span>
@@ -87,7 +87,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
           </p>
         </div>
 
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 space-y-1">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
             <Shirt className="w-4 h-4" />
             <span className="text-[11px] font-semibold text-[var(--color-card-text)]/80">Fraldas</span>
@@ -163,7 +163,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
       )}
 
       {/* Recent Timeline Highlights */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 space-y-3">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[var(--color-card-text)]">Últimos registros</h2>
           <span className="text-xs text-[var(--color-card-text)]/70 tabular-nums">Somente leitura</span>

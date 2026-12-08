@@ -563,7 +563,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
 
         {/* 24h Summary Pill: xixi, cocô, ambos, total - positioned below gauge */}
         <div
-          className={`flex items-center justify-center space-x-2 bg-[var(--color-secondary)] px-3.5 py-1 rounded-xl border border-[var(--color-border)] text-[11px] font-bold shadow-sm select-none transition-all duration-300 ${
+          className={`flex items-center justify-center space-x-2 bg-[var(--color-secondary)] px-3.5 py-1 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-[11px] font-bold shadow-sm select-none transition-all duration-300 ${
             isControlsExpanded ? 'mt-1 mb-0.5' : 'mt-1.5 mb-1.5'
           }`}
         >

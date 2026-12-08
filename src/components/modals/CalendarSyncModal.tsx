@@ -283,7 +283,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
         </div>
 
         {/* Geolocation & Timezone Sync Banner */}
-        <div className="mx-5 mt-2.5 p-2.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-card-text)] shadow-sm shrink-0">
+        <div className="mx-5 mt-2.5 p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-card-text)] shadow-sm shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-7 h-7 rounded-xl bg-[var(--color-success)]/20 border border-[var(--color-success)]/30 flex items-center justify-center shrink-0">
               <Clock className="w-3.5 h-3.5 text-[var(--color-success)]" />
@@ -337,7 +337,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
               {/* PROVIDER 1: Google Calendar */}
               <div
-                className={`p-3.5 rounded-2xl border transition-all ${
+                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.googleConnected
                     ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
                     : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'
@@ -392,7 +392,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
               {/* PROVIDER 2: Microsoft Outlook / Office 365 */}
               <div
-                className={`p-3.5 rounded-2xl border transition-all ${
+                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.microsoftConnected
                     ? 'border-[var(--color-accent)]/60 bg-[var(--color-accent)]/20'
                     : 'border-[var(--color-border)] bg-[var(--color-secondary)]'
@@ -446,7 +446,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
               {/* PROVIDER 3: Android / Celular Nativo (.ICS) */}
               <div
-                className={`p-3.5 rounded-2xl border transition-all ${
+                className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all ${
                   settings.androidConnected
                     ? 'border-[var(--color-success)]/60 bg-[var(--color-success)]/20'
                     : 'border-[var(--color-border)]/10 bg-[var(--color-secondary)]/5'

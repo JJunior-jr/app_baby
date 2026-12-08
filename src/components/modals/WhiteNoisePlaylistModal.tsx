@@ -143,7 +143,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         </div>
 
         {/* Master Active Sound Bar & Quick Controls */}
-        <div className="mt-3.5 p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-md text-[var(--color-card-text)]">
+        <div className="mt-3.5 p-3 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-md text-[var(--color-card-text)]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center space-x-2.5 min-w-0 flex-1">
               <span className="text-2xl shrink-0">{currentTrack.emoji}</span>
@@ -312,7 +312,7 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
                 <div className="flex items-center space-x-3 min-w-0 flex-1">
                   {/* Emoji Avatar */}
                   <div
-                    className={`w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 border transition-all ${
+                    className={`w-11 h-11 rounded-[var(--app-card-radius)] flex items-center justify-center text-2xl shrink-0 border transition-all ${
                       isSelected
                         ? 'bg-[var(--color-secondary)]/15 border-[var(--color-border)]/30 shadow-md scale-105'
                         : 'bg-[var(--color-dominant)]/50 border-[var(--color-border)]'

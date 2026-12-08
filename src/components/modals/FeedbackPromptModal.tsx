@@ -151,7 +151,7 @@ export const FeedbackPromptModal: React.FC<FeedbackPromptModalProps> = ({
             {/* Dynamic context trigger banner */}
             {triggerContext?.headline && (
               <div
-                className="p-3.5 rounded-2xl border text-xs space-y-1 bg-[var(--color-secondary)]"
+                className="p-3.5 rounded-[var(--app-card-radius)] border text-xs space-y-1 bg-[var(--color-secondary)]"
                 style={{ borderColor: 'var(--color-border)' }}
               >
                 <div className="flex items-center space-x-1.5 text-[var(--color-card-text)] font-bold">

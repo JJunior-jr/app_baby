@@ -27,7 +27,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[var(--color-dominant)] text-[var(--color-text-primary)] flex flex-col items-center justify-center p-6 text-center font-sans">
-          <div className="max-w-md w-full bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] p-6 rounded-2xl shadow-2xl space-y-4">
+          <div className="max-w-md w-full bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] p-6 rounded-[var(--app-card-radius)] shadow-2xl space-y-4">
             <div className="w-12 h-12 rounded-full bg-[var(--color-danger)]/20 text-[var(--color-danger)] flex items-center justify-center mx-auto text-xl font-bold">
               !
             </div>

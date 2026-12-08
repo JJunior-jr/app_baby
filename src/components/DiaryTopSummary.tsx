@@ -292,7 +292,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
   return (
     <div
       id="diary-top-summary-container"
-      className="w-full mb-3 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-sm overflow-hidden transition-all duration-300 relative"
+      className="w-full mb-3 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] shadow-sm overflow-hidden transition-all duration-300 relative"
     >
 
       {/* Header Bar: Title + Live Status Badge + Toggle */}
@@ -416,7 +416,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
           {/* 2. SECTION: TOTALS (Quantidade Ofertada x Consumida & Sono Total x Acordado Total) */}
           <div className="grid grid-cols-2 gap-2.5 pt-0.5">
             {/* Nutrição: Ofertado vs Consumido - Solid Card */}
-            <div className="rounded-xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
+            <div className="rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-2 relative z-10">
                 <div className="flex items-center space-x-1.5">
                   <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
@@ -476,7 +476,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             </div>
 
             {/* Sono: Sono Total vs Acordado Total - Solid Card */}
-            <div className="rounded-xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
+            <div className="rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-2 relative z-10">
                 <div className="flex items-center space-x-1.5">
                   <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-warning)]">

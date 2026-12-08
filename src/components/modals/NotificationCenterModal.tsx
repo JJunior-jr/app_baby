@@ -427,7 +427,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             </div>
 
             {pendingReminders.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-center text-[var(--color-card-text)]/75">
+              <div className="p-4 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] text-center text-[var(--color-card-text)]/75">
                 <p className="text-xs">Nenhum alarme ativo no momento.</p>
                 <p className="text-[10px] text-[var(--color-card-text)]/60 mt-0.5">
                   Toque em um dos botões acima para agendar o fim de sono ou mamada!
@@ -438,7 +438,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 {pendingReminders.map((reminder) => (
                   <div
                     key={reminder.id}
-                    className="p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-[var(--color-card-text)]"
+                    className="p-3 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-[var(--color-card-text)]"
                   >
                     <div className="flex items-center space-x-3">
                       <div className="w-9 h-9 rounded-xl bg-[var(--color-accent-subtle)] flex items-center justify-center text-lg">

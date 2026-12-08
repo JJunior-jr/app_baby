@@ -137,7 +137,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
         </div>
 
         {!readOnly && onAddPhoto && (
-          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3.5 space-y-2.5 text-[var(--color-card-text)]">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3.5 space-y-2.5 text-[var(--color-card-text)]">
             <input
               ref={fileInputRef}
               type="file"
@@ -166,7 +166,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
         )}
 
         {selectedAlbum.photos.length === 0 ? (
-          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-8 text-center space-y-2 text-[var(--color-card-text)]">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-8 text-center space-y-2 text-[var(--color-card-text)]">
             <Images className="w-8 h-8 text-[var(--color-card-text)]/60 mx-auto" />
             <p className="text-sm font-semibold text-[var(--color-card-text)]">Nenhuma foto neste álbum ainda</p>
             <p className="text-xs text-[var(--color-card-text)]/70">
@@ -180,7 +180,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
             {selectedAlbum.photos.map((photo) => (
               <div
                 key={photo.id}
-                className="group relative bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl overflow-hidden flex flex-col text-[var(--color-card-text)]"
+                className="group relative bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] overflow-hidden flex flex-col text-[var(--color-card-text)]"
               >
                 <button
                   type="button"
@@ -243,7 +243,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="w-full max-w-md bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl overflow-hidden shadow-2xl text-[var(--color-card-text)]">
+            <div className="w-full max-w-md bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] overflow-hidden shadow-2xl text-[var(--color-card-text)]">
               <img
                 src={lightboxPhoto.imageUrl}
                 alt={lightboxPhoto.caption}
@@ -350,7 +350,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
       )}
 
       {albums.length === 0 ? (
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-8 text-center space-y-2 text-[var(--color-card-text)]">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-8 text-center space-y-2 text-[var(--color-card-text)]">
           <Images className="w-9 h-9 text-[var(--color-card-text)]/60 mx-auto" />
           <p className="text-sm font-bold text-[var(--color-card-text)]">Nenhum álbum liberado para este acesso</p>
           <p className="text-xs text-[var(--color-card-text)]/70">
@@ -365,7 +365,7 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
             return (
               <div
                 key={album.id}
-                className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl overflow-hidden flex flex-col shadow-sm text-[var(--color-card-text)]"
+                className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] overflow-hidden flex flex-col shadow-sm text-[var(--color-card-text)]"
               >
                 <button
                   type="button"

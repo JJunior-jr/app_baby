@@ -344,7 +344,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           <div className="flex flex-col items-center justify-center pt-10 px-4 text-center">
             {/* Badge container */}
             <div className="relative w-44 h-44 mb-6 flex items-center justify-center">
-              <div className="relative w-36 h-36 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] flex flex-col items-center justify-center p-4 shadow-sm">
+              <div className="relative w-36 h-36 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] flex flex-col items-center justify-center p-4 shadow-sm">
                 <ClipboardList className="w-10 h-10 text-[var(--color-accent)] mb-2" />
                 <span className="text-xs font-bold tracking-wider">BABY JOHN DIÁRIO</span>
               </div>
@@ -400,7 +400,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                     {periodActivities.map((act) => (
                       <div key={act.id} className={`relative ${activeMenuId === act.id ? 'z-50' : ''}`}>
                         <div
-                          className={`p-3.5 rounded-xl bg-[var(--color-secondary)] text-[var(--color-card-text)] border border-[var(--color-border)] shadow-sm transition relative overflow-visible ${
+                          className={`p-3.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] text-[var(--color-card-text)] border border-[var(--color-border)] shadow-sm transition relative overflow-visible ${
                             act.type === 'fralda'
                               ? 'border-[var(--color-accent)]/40'
                               : act.isInProgress
@@ -462,7 +462,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
                                       className="fixed inset-0 z-40"
                                       onClick={() => setActiveMenuId(null)}
                                     />
-                                    <div className="absolute right-0 top-8 w-40 bg-[var(--color-secondary)] backdrop-blur-2xl rounded-2xl shadow-2xl border border-[var(--color-border)] py-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150 text-[var(--color-card-text)]">
+                                    <div className="absolute right-0 top-8 w-40 bg-[var(--color-secondary)] backdrop-blur-2xl rounded-[var(--app-card-radius)] shadow-2xl border border-[var(--color-border)] py-1.5 z-50 animate-in fade-in-50 zoom-in-95 duration-150 text-[var(--color-card-text)]">
                                       <button
                                         type="button"
                                         onClick={() => {
@@ -539,7 +539,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
       {/* Docked Day Summary Pill Bar with Clickable Filter Icons */}
       <section className="shrink-0 px-3 pt-1.5 pb-1 z-20 bg-[var(--color-dominant)]">
         {selectedFilter !== 'all' && (
-          <div className="mb-1.5 flex items-center justify-between px-3 py-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl text-xs text-[var(--color-card-text)] shadow-md animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-1.5 flex items-center justify-between px-3 py-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] text-xs text-[var(--color-card-text)] shadow-md animate-in fade-in slide-in-from-bottom-2">
             <span className="flex items-center gap-1.5 font-medium text-[11px]">
               <Search className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Filtrando:</span>
@@ -555,7 +555,7 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
           </div>
         )}
 
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-2 shadow-lg flex items-center justify-between gap-1.5">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-2 shadow-lg flex items-center justify-between gap-1.5">
           {/* 3 Clickable Filter Buttons for the Day Summary */}
           <div className="flex items-center gap-1.5 flex-1 min-w-0">
             {/* Sono Total (Clicável para filtrar) */}

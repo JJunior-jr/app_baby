@@ -581,7 +581,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }, []);
 
   const activeSessionPopover = showReopenPopover && !activeSessionPromptDismissed && (activeBreastSide || isSleeping) ? (
-    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] p-4 rounded-xl bg-[var(--color-secondary)]/95 backdrop-blur-xl border border-[var(--color-border)] shadow-2xl text-[var(--color-card-text)] flex flex-col space-y-3 animate-in fade-in slide-in-from-top-4">
+    <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] p-4 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/95 backdrop-blur-xl border border-[var(--color-border)] shadow-2xl text-[var(--color-card-text)] flex flex-col space-y-3 animate-in fade-in slide-in-from-top-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
@@ -875,7 +875,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {(!syncStatus.isOnline || syncStatus.pendingCount > 0) && onOpenOfflineSync && (
         <div
           onClick={onOpenOfflineSync}
-          className={`p-3 rounded-xl border flex items-center justify-between transition cursor-pointer active:scale-98 text-xs shadow-sm bg-[var(--color-secondary)] text-[var(--color-card-text)] ${
+          className={`p-3 rounded-[var(--app-card-radius)] border flex items-center justify-between transition cursor-pointer active:scale-98 text-xs shadow-sm bg-[var(--color-secondary)] text-[var(--color-card-text)] ${
             !syncStatus.isOnline
               ? 'border-[var(--color-warning)]/50'
               : 'border-[var(--color-accent)]/50'
@@ -953,7 +953,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               ) : (
                 <>
                   <div className="flex items-center space-x-3 relative z-10 min-w-0 flex-1">
-                    <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                       {isDaytime ? (
                         <Sun className="w-6 h-6 text-amber-300" />
                       ) : (
@@ -1021,7 +1021,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               <div className="flex items-center justify-between gap-2 min-w-0 relative z-10 w-full">
                 <div className="flex items-center space-x-3 min-w-0 flex-1">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                     <Baby className="w-6 h-6 text-purple-300" />
                   </div>
                   <div className="flex flex-col min-w-0">
@@ -1112,7 +1112,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={onOpenDiaperModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                   <Droplets className="w-6 h-6 text-teal-300" />
                 </div>
                 <div className="flex flex-col">
@@ -1172,7 +1172,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={onOpenMealModal}
             >
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/60 border border-[var(--color-border)]/15 flex items-center justify-center shrink-0">
                   <Utensils className="w-6 h-6 text-rose-300" />
                 </div>
                 <div className="flex flex-col">
@@ -1355,7 +1355,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Routine Gamification Progress Card (Desabilitado e oculto da interface do usuário, código mantido) */}
       {isRoutineLevelVisible && (
         <section
-          className="hidden pointer-events-none opacity-40 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3.5 shadow-sm space-y-2"
+          className="hidden pointer-events-none opacity-40 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3.5 shadow-sm space-y-2"
           aria-hidden="true"
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--color-card-text)]">

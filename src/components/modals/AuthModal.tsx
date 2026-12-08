@@ -119,7 +119,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 }}
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
+                  <div className="w-12 h-12 rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
                     <User className="w-6 h-6" />
                   </div>
                   <div>
@@ -159,7 +159,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <span>{copied ? 'Copiado!' : 'Copiar'}</span>
                   </button>
                 </div>
-                <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-card-text)]/90 break-all select-all max-h-24 overflow-y-auto">
+                <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-card-text)]/90 break-all select-all max-h-24 overflow-y-auto">
                   {currentToken || 'Nenhum token ativo'}
                 </div>
               </section>
@@ -168,7 +168,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {parsedToken && (
                 <section className="space-y-2">
                   <span className="text-xs font-bold text-[var(--color-text-secondary)]">Payload Decodificado (Claims):</span>
-                  <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-xs font-mono text-[var(--color-success)]">
+                  <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-success)]">
                     <pre className="overflow-x-auto whitespace-pre-wrap text-[11px]">
                       {JSON.stringify(parsedToken.payload, null, 2)}
                     </pre>

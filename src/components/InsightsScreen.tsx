@@ -17,7 +17,7 @@ export const InsightsScreen: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex bg-[var(--color-secondary)] p-0.5 rounded-xl border border-[var(--color-border)]">
+        <div className="flex bg-[var(--color-secondary)] p-0.5 rounded-[var(--app-card-radius)] border border-[var(--color-border)]">
           <button
             type="button"
             onClick={() => setTimeRange('semana')}
@@ -46,7 +46,7 @@ export const InsightsScreen: React.FC = () => {
       {/* Highlights Grid */}
       <div className="grid grid-cols-2 gap-3">
         {/* Sleep stats */}
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-2 shadow-sm">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-2 shadow-sm">
           <div className="flex items-center space-x-2 text-[var(--color-warning)]">
             <Moon className="w-4 h-4 fill-current text-amber-400" />
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Sono Diário</span>
@@ -58,7 +58,7 @@ export const InsightsScreen: React.FC = () => {
         </div>
 
         {/* Feeding stats */}
-        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-2 shadow-sm">
+        <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-2 shadow-sm">
           <div className="flex items-center space-x-2 text-[var(--color-accent)]">
             <Baby className="w-4 h-4 text-purple-400" />
             <span className="text-xs font-bold text-[var(--color-card-text)]/80">Mamadas / dia</span>
@@ -71,7 +71,7 @@ export const InsightsScreen: React.FC = () => {
       </div>
 
       {/* Sleep Bar Chart Representation */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 space-y-3 shadow-sm">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-3 shadow-sm">
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4 text-[var(--color-success)]" />
@@ -113,7 +113,7 @@ export const InsightsScreen: React.FC = () => {
       </section>
 
       {/* Routine Score Card */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-4 flex items-center justify-between shadow-sm">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 flex items-center justify-between shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center space-x-1.5 text-[var(--color-warning)]">
             <Award className="w-4 h-4 text-[var(--color-warning)]" />

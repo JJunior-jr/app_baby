@@ -68,7 +68,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       </section>
 
       {/* Timestamp Card */}
-      <section className="bg-[var(--color-secondary)] rounded-xl p-4 flex items-center justify-between border border-[var(--color-border)]">
+      <section className="bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-4 flex items-center justify-between border border-[var(--color-border)]">
         <div className="flex items-center gap-3.5">
           <div className="text-[var(--color-success)]">
             <Calendar className="w-5 h-5" />
@@ -138,7 +138,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         <label htmlFor="fralda-obs" className="block text-sm font-bold text-[var(--color-text-primary)]">
           Observações (opcional)
         </label>
-        <div className="bg-[var(--color-secondary)] rounded-xl p-3 border border-[var(--color-border)]">
+        <div className="bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-3 border border-[var(--color-border)]">
           <TextArea
             id="fralda-obs"
             value={notes}

@@ -198,7 +198,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
         {/* Header */}
         <header className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center">
               {renderTypeIcon(activity.type)}
             </div>
             <div>
@@ -320,7 +320,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {/* Type Specific Fields */}
           {activity.type === 'amamentacao' && (
-            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] space-y-2">
               <span className="text-xs font-bold block">
                 Detalhes de Alimentação
               </span>
@@ -342,7 +342,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           )}
 
           {activity.type === 'sono' && (
-            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2.5">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] space-y-2.5">
               <span className="text-xs font-bold text-[var(--color-warning)] block">
                 Detalhes do Sono
               </span>
@@ -374,7 +374,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           )}
 
           {activity.type === 'fralda' && (
-            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-2xl border border-[var(--color-border)] space-y-2">
+            <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] space-y-2">
               <span className="text-xs font-bold text-[var(--color-accent)] block">
                 Tipo de Fralda
               </span>

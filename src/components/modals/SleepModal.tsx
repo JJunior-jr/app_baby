@@ -164,7 +164,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
     >
       {/* Section Header with Standard Icon */}
       <section className="flex items-center gap-3.5 pt-1">
-        <div className="w-12 h-12 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center shrink-0">
+        <div className="w-12 h-12 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center shrink-0">
           {sleepType === 'soneca' ? (
             <Sun className="w-6 h-6 text-amber-300" />
           ) : (
@@ -184,7 +184,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       </section>
 
       {/* Toggle Selector: Sono Noturno vs Soneca */}
-      <section className="bg-[var(--color-secondary)] p-1 rounded-xl flex items-center gap-1 border border-[var(--color-border)]">
+      <section className="bg-[var(--color-secondary)] p-1 rounded-[var(--app-card-radius)] flex items-center gap-1 border border-[var(--color-border)]">
         <button
           type="button"
           onClick={() => setSleepType('noturno')}
@@ -214,7 +214,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
 
       {/* Time Cards: Início -> Fim */}
       <section className="flex items-center gap-3">
-        <div className="flex-1 bg-[var(--color-secondary)] rounded-xl p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)]">
+        <div className="flex-1 bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)]">
           <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
             <Clock className="w-3 h-3" />
             <span>Início</span>
@@ -229,7 +229,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
           <ArrowRight className="w-4 h-4 stroke-[2.2]" />
         </div>
 
-        <div className={`flex-1 bg-[var(--color-secondary)] rounded-xl p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)] ${isInProgress ? 'opacity-65' : ''}`}>
+        <div className={`flex-1 bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-3.5 border border-[var(--color-border)] text-[var(--color-card-text)] ${isInProgress ? 'opacity-65' : ''}`}>
           <span className="text-[11px] font-semibold opacity-75 flex items-center gap-1.5 mb-1">
             <Clock className="w-3 h-3" />
             <span>Fim</span>
@@ -244,7 +244,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       </section>
 
       {/* Em andamento Switch Toggle */}
-      <section className="bg-[var(--color-secondary)] rounded-xl px-4 py-3 flex items-center justify-between border border-[var(--color-border)] text-[var(--color-card-text)]">
+      <section className="bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] px-4 py-3 flex items-center justify-between border border-[var(--color-border)] text-[var(--color-card-text)]">
         <div className="flex items-center gap-2.5">
           {sleepType === 'soneca' ? (
             <Sun className="w-4 h-4 text-amber-300 shrink-0" />
@@ -347,7 +347,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
       {/* Observações */}
       <section className="space-y-2">
         <h4 className="text-sm font-bold text-[var(--color-text-primary)]">Observações (opcional)</h4>
-        <div className="w-full bg-[var(--color-secondary)] rounded-xl border border-[var(--color-border)] p-3.5 min-h-[80px] focus-within:border-[var(--color-accent)] transition-colors">
+        <div className="w-full bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] border border-[var(--color-border)] p-3.5 min-h-[80px] focus-within:border-[var(--color-accent)] transition-colors">
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
