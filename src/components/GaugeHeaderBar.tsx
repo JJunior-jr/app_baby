@@ -32,7 +32,7 @@ export const GaugeHeaderBar: React.FC<GaugeHeaderBarProps> = ({
         <button
           type="button"
           onClick={onOpenFamilySharing}
-          className="h-8 px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+          className="touch-target h-8 px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
           style={{
             backgroundColor: 'var(--color-secondary)',
             borderColor: 'var(--color-border)',
@@ -49,7 +49,7 @@ export const GaugeHeaderBar: React.FC<GaugeHeaderBarProps> = ({
       <button
         type="button"
         onClick={onSwitchToCardsView}
-        className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
+        className="touch-target w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition active:scale-95 cursor-pointer shadow-xs shrink-0"
         style={{
           backgroundColor: 'var(--color-secondary)',
           borderColor: 'var(--color-border)',

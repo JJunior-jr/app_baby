@@ -6,12 +6,15 @@ interface ActivityBottomSheetProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectActivity: (type: ActivityType) => void;
+  /** Registra a fralda direto, sem abrir o formulário. */
+  onQuickDiaper?: (type: 'xixi' | 'coco' | 'ambos') => void;
 }
 
 export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
   isOpen,
   onClose,
   onSelectActivity,
+  onQuickDiaper,
 }) => {
   if (!isOpen) return null;
 
@@ -36,7 +39,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="absolute right-0 top-0 p-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+            className="touch-target absolute right-0 top-0 p-1 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -82,16 +85,16 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             </span>
           </button>
 
-          {/* Card 3: Fralda */}
-          <button
-            type="button"
-            onClick={() => {
-              onSelectActivity('fralda');
-            }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
-          >
-            <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
-              <svg className="w-8 h-8 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
+          {/* Card 3: Fralda — toque no topo abre os detalhes; a linha de baixo registra em 1 toque */}
+          <div className="flex flex-col h-[126px] p-0 overflow-hidden rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer">
+            <button
+              type="button"
+              onClick={() => onSelectActivity('fralda')}
+              aria-label="Fralda: registrar com detalhes"
+              className="flex-1 flex flex-col justify-between items-start w-full px-4 pt-4 pb-1 text-left cursor-pointer"
+            >
+              <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
+                <svg className="w-7 h-7 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
                 <circle cx="9" cy="6" r="2.2"></circle>
                 <path d="M6 11h6v4H6z"></path>
                 <path d="M4 19h16"></path>
@@ -99,11 +102,30 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
                 <path d="M9 15v4"></path>
                 <path d="M12 11V9a2 2 0 0 0-2-2H8"></path>
               </svg>
-            </div>
-            <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
-              Fralda
-            </span>
-          </button>
+              </div>
+              <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
+                Fralda
+              </span>
+            </button>
+            {onQuickDiaper && (
+              <div className="grid grid-cols-3 gap-1 px-1.5 pb-1.5" role="group" aria-label="Registrar fralda em um toque">
+                {([
+                  ['xixi', 'Xixi'],
+                  ['coco', 'Cocô'],
+                  ['ambos', 'Ambos'],
+                ] as const).map(([type, label]) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => onQuickDiaper(type)}
+                    className="min-h-[44px] rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)] text-xs font-bold text-[var(--color-card-text)] active:scale-95 transition cursor-pointer"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Card 4: Comeu */}
           <button

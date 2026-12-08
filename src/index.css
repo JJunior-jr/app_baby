@@ -544,3 +544,17 @@
 .animate-caret {
   animation: blink 1.06s step-start infinite;
 }
+
+/* Lei de Fitts: amplia a área de toque para no mínimo 44×44 px sem alterar o tamanho visual. */
+.touch-target:not(.absolute):not(.fixed) {
+  position: relative;
+}
+.touch-target::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
