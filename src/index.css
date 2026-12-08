@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Escala tipográfica do app (Fase 2 de UX).
+   Mínimos: 11 px para rótulos curtos (caixa alta, badges); 12 px para texto de leitura.
+   text-caption = 11 px · text-xs = 12 px · text-sm = 14 px · text-base = 16 px · text-xl = 20 px */
+@theme {
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+}
+
 :root {
   /* -------------------------------------------------------------
    * 1. 60/30/10 COLOR SYSTEM TOKENS

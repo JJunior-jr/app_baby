@@ -1,0 +1,35 @@
+"""Captura telas do app com relógio congelado e animações desligadas.
+Uso: python3 capture.py <porta> <pasta_saida>"""
+import sys, os, datetime
+from playwright.sync_api import sync_playwright
+port, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+FIXED = datetime.datetime(2026, 12, 7, 21, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+NOANIM = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}"
+SEED = """(()=>{const k='baby_john_activities_v2';const l=JSON.parse(localStorage.getItem(k)||'[]');l.slice(0,4).forEach((a,i)=>{a.dateStr='2026-12-07';a.timestamp='2026-12-07T1'+i+':00:00';a.timeStr='1'+i+':00'});localStorage.setItem(k,JSON.stringify(l));})()"""
+def screens(pg):
+    tab = lambda n: pg.get_by_label(n, exact=True).first.click()
+    yield "inicio", lambda: tab("Início")
+    yield "diario", lambda: tab("Diário")
+    yield "rotinas", lambda: tab("Rotinas")
+    yield "insights", lambda: tab("Insights")
+    yield "saude", lambda: tab("Saúde")
+    yield "folha-registro", lambda: (tab("Diário"), pg.wait_for_timeout(500), pg.get_by_label("Registrar nova atividade").click())
+    yield "editar-atividade", lambda: (tab("Diário"), pg.wait_for_timeout(500), pg.get_by_label("Mais opções").first.click(), pg.wait_for_timeout(200), pg.get_by_role("button", name="Editar").first.click())
+    yield "lembretes", lambda: (tab("Início"), pg.wait_for_timeout(500), pg.locator("button[title=\"Alternar para visão em lista\"]:visible").first.click(), pg.wait_for_timeout(500), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    for pal in ["creme-petroleo", "noturno-acolhedor"]:
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, timezone_id="America/Sao_Paulo", locale="pt-BR")
+        pg = ctx.new_page(); pg.clock.install(time=FIXED)
+        pg.goto(f"http://127.0.0.1:{port}/"); pg.wait_for_timeout(800)
+        pg.evaluate(SEED); pg.evaluate(f"localStorage.setItem('baby_john_palette_theme_id','{pal}')")
+        for name, go in screens(pg):
+            try:
+                pg.reload(); pg.add_style_tag(content=NOANIM); pg.wait_for_timeout(1200)
+                go(); pg.wait_for_timeout(900); pg.add_style_tag(content=NOANIM)
+                pg.screenshot(path=f"{out}/{pal}__{name}.png")
+            except Exception as e:
+                print("FALHA", pal, name, str(e).splitlines()[0])
+        ctx.close()
+    b.close()
+print("ok", len(os.listdir(out)), "capturas")

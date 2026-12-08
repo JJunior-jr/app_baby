@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, ShieldCheck, Sparkles, Layers, Palette, Eye, Sliders, Box, AlertCircle } from 'lucide-react';
 import { themeService, PaletteTheme } from '../services/theme';
+import { Button, IconButton, Card } from './ui';
 
 interface DesignSystemAuditModalProps {
   isOpen: boolean;
@@ -146,44 +147,47 @@ export const DesignSystemAuditModal: React.FC<DesignSystemAuditModalProps> = ({ 
                 <p className="text-xs text-[var(--color-text-secondary)]">Validação visual para Default, Hover, Active, Focus e Disabled.</p>
               </div>
 
-              {/* Buttons */}
-              <div className="space-y-3 bg-[var(--color-secondary)] p-4 rounded-xl border border-[var(--color-border)] text-[var(--color-card-text)]">
-                <h4 className="text-xs font-bold text-[var(--color-card-text)]/85 uppercase tracking-wider">Botões (Primário, Secundário, Ghost, Ícone)</h4>
+              {/* Botões (componente Button / IconButton) */}
+              <Card className="space-y-3">
+                <h4 className="text-caption font-bold text-[var(--color-card-text)]/85 uppercase tracking-wider">Botões · &lt;Button&gt; e &lt;IconButton&gt;</h4>
                 <div className="flex flex-wrap items-center gap-3">
-                  <button type="button" className="btn-primary">
+                  <Button variant="primary" icon={<Sparkles className="w-4 h-4" />}>Primário</Button>
+                  <Button variant="secondary">Secundário</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="danger">Excluir</Button>
+                  <Button variant="primary" size="sm">Pequeno</Button>
+                  <Button variant="primary" loading>Salvando</Button>
+                  <Button variant="primary" disabled>Desabilitado</Button>
+                  <IconButton aria-label="Exemplo de botão de ícone">
                     <Sparkles className="w-4 h-4" />
-                    <span>Primary</span>
-                  </button>
-
-                  <button type="button" className="btn-secondary">
-                    <span>Secondary</span>
-                  </button>
-
-                  <button type="button" className="btn-ghost">
-                    <span>Ghost</span>
-                  </button>
-
-                  <button type="button" className="btn-primary" disabled>
-                    <span>Disabled</span>
-                  </button>
+                  </IconButton>
                 </div>
-              </div>
+              </Card>
 
-              {/* Cards */}
-              <div className="space-y-3 bg-[var(--color-secondary)] p-4 rounded-xl border border-[var(--color-border)] text-[var(--color-card-text)]">
-                <h4 className="text-xs font-bold text-[var(--color-card-text)]/85 uppercase tracking-wider">Cards (Base & Interativo com Hover/Active)</h4>
+              {/* Cards (componente Card) */}
+              <Card className="space-y-3">
+                <h4 className="text-caption font-bold text-[var(--color-card-text)]/85 uppercase tracking-wider">Cards · &lt;Card&gt;</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="card-base p-3.5 text-[var(--color-card-text)]">
-                    <span className="text-xs font-bold block mb-1">Card Base Estático</span>
-                    <p className="text-[11px] text-[var(--color-card-text)]/70">Superfície sólida sem elevação excessiva.</p>
-                  </div>
-
-                  <div className="card-interactive p-3.5 text-[var(--color-card-text)]">
-                    <span className="text-xs font-bold block mb-1">Card Interativo (Passe o mouse)</span>
-                    <p className="text-[11px] text-[var(--color-card-text)]/70">Reage ao hover e click com transição suave.</p>
-                  </div>
+                  <Card padding="sm" elevated>
+                    <span className="text-xs font-bold block mb-1">Card elevado</span>
+                    <p className="text-xs opacity-80">O raio segue a opção "Formas" do tema.</p>
+                  </Card>
+                  <Card padding="sm" className="bg-[var(--color-dominant)]/20">
+                    <span className="text-xs font-bold block mb-1">Card aninhado</span>
+                    <p className="text-xs opacity-80">Mesma borda e raio.</p>
+                  </Card>
                 </div>
-              </div>
+              </Card>
+
+              {/* Escala tipográfica */}
+              <Card className="space-y-2">
+                <h4 className="text-caption font-bold text-[var(--color-card-text)]/85 uppercase tracking-wider">Escala tipográfica</h4>
+                <p className="text-caption font-bold uppercase tracking-wider">text-caption · 11 px · só rótulos curtos</p>
+                <p className="text-xs">text-xs · 12 px · mínimo para leitura</p>
+                <p className="text-sm">text-sm · 14 px · corpo</p>
+                <p className="text-base font-bold">text-base · 16 px · título de seção</p>
+                <p className="text-xl font-extrabold">text-xl · 20 px · título de tela</p>
+              </Card>
 
               {/* Inputs & Badges */}
               <div className="space-y-3 bg-[var(--color-secondary)] p-4 rounded-xl border border-[var(--color-border)] text-[var(--color-card-text)]">
