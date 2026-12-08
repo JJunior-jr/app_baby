@@ -28,6 +28,7 @@ import {
   getBrazilTimeString,
   getBrazilDateString,
 } from '../../services/brazilTime';
+import { showToast as showGlobalToast } from '../../services/toastStore';
 
 interface CalendarSyncModalProps {
   isOpen: boolean;
@@ -47,7 +48,6 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
   const [selectedProvider, setSelectedProvider] = useState<CalendarProviderType>('google');
   const [googleEmail, setGoogleEmail] = useState('');
   const [microsoftEmail, setMicrosoftEmail] = useState('');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [activeTz, setActiveTz] = useState<string>(() => getActiveTimezone());
   const [isGeoSyncing, setIsGeoSyncing] = useState<boolean>(false);
@@ -76,10 +76,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
 
   if (!isOpen) return null;
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3500);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   const handleToggleProvider = (provider: CalendarProviderType) => {
     if (provider === 'google') {
@@ -315,12 +312,6 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
         </div>
 
         {/* Toast Feedback */}
-        {toastMessage && (
-          <div className="mx-5 mt-2.5 p-2.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
 
         {/* Content Body */}
         <div className="flex-1 min-h-0 p-5 overflow-y-auto space-y-4 no-scrollbar">

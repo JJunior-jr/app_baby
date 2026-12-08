@@ -25,6 +25,7 @@ import {
   GlowOption,
 } from '../services/theme';
 import { GooeyTabs } from './GooeyTabs';
+import { showToast as showGlobalToast } from '../services/toastStore';
 
 interface ThemeSelectorProps {
   onPaletteChanged?: (palette: PaletteTheme) => void;
@@ -43,7 +44,6 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   const [currentRadius, setCurrentRadius] = useState<RadiusOption>(themeService.getRadius());
   const [currentGlow, setCurrentGlow] = useState<GlowOption>(themeService.getGlow());
   const [activeTab, setActiveTab] = useState<'colors' | 'typography' | 'shapes'>(initialTab);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialTab) {
@@ -85,10 +85,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     return unsub;
   }, []);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   const handleSelectFont = (font: FontOption) => {
     const updated = themeService.setFontFamily(font.id);
@@ -146,14 +143,6 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   return (
     <div className="space-y-4">
       {/* Toast */}
-      {toastMessage && (
-        <div className="p-2.5 rounded-xl bg-[var(--color-accent)] text-[var(--color-card-text)] text-xs font-semibold shadow-md border border-[var(--color-accent)]/40 flex items-center justify-between animate-in fade-in slide-in-from-top-1">
-          <span className="flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
-            {toastMessage}
-          </span>
-        </div>
-      )}
 
       {/* Navigation Tabs with Gooey Animation (Hidden when viewed directly from section) */}
       {!hideHeaderTabs && (

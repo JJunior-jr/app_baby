@@ -20,6 +20,7 @@ import {
   PermissionStatusItem,
   DeviceDiagnostics,
 } from '../../services/devicePermissions';
+import { showToast as showGlobalToast } from '../../services/toastStore';
 
 interface PermissionsDiagnosticsModalProps {
   isOpen: boolean;
@@ -34,7 +35,6 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
 }) => {
   const [items, setItems] = useState<PermissionStatusItem[]>([]);
   const [diagnostics, setDiagnostics] = useState<DeviceDiagnostics | null>(null);
-  const [testFeedback, setTestFeedback] = useState<string | null>(null);
   const [showBatteryHelp, setShowBatteryHelp] = useState(false);
 
   const loadData = async () => {
@@ -51,10 +51,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
 
   if (!isOpen) return null;
 
-  const showToast = (msg: string) => {
-    setTestFeedback(msg);
-    setTimeout(() => setTestFeedback(null), 3000);
-  };
+  const showToast = (msg: string) => showGlobalToast(msg);
 
   const handleRequestNotifications = async () => {
     const res = await devicePermissionsService.requestNotificationPermission();
@@ -134,12 +131,6 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
         </header>
 
         {/* Toast feedback */}
-        {testFeedback && (
-          <div className="mx-5 mt-2.5 p-2.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
-            <span>{testFeedback}</span>
-          </div>
-        )}
 
         {/* Body */}
         <div className="flex-1 min-h-0 p-5 overflow-y-auto space-y-4 no-scrollbar">
