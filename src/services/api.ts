@@ -249,6 +249,11 @@ function saveStoredCustomActivities(customList: CustomActivityDefinition[]): voi
   localStorage.setItem(CUSTOM_ACTIVITIES_STORAGE_KEY, JSON.stringify(customList));
 }
 
+/** Leitura síncrona de todo o histórico salvo, sem filtros (usada para sugestões). */
+export function getActivitiesSnapshot(): ActivityItem[] {
+  return getStoredActivities();
+}
+
 export const apiService = {
   // Simulated GET /api/activities?date={dateStr}&filter={filter}
   async getActivities(dateStr?: string, filterType?: string): Promise<ActivityItem[]> {

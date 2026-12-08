@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useEffect, useState } from 'react';
 import {
   X,
@@ -94,7 +95,9 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
     return `${m}:${String(s).padStart(2, '0')}`;
   };
 
-  return (
+  return createPortal(
+
+    <div className="font-sans contents">
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--color-dominant)]/80 backdrop-blur-sm transition-all p-0 sm:p-4">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -383,5 +386,10 @@ export const WhiteNoisePlaylistModal: React.FC<WhiteNoisePlaylistModalProps> = (
         </div>
       </section>
     </div>
+
+    </div>,
+
+    document.body
+
   );
 };
