@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AlbumPhoto, PhotoAlbum } from '../types';
 import { ConfirmFromRequest, ConfirmRequest } from './modals/ConfirmDialog';
+import { Button } from './ui';
 
 interface AlbumsViewProps {
   albums: PhotoAlbum[];
@@ -329,12 +330,11 @@ export const AlbumsView: React.FC<AlbumsViewProps> = ({
           </div>
           {albumError && <p className="text-xs text-[var(--color-danger)] font-medium">{albumError}</p>}
           <div className="flex items-center gap-2 pt-1">
-            <button
-              type="submit"
-              className="flex-1 min-h-[44px] rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] text-xs font-bold cursor-pointer"
+            <Button variant="primary" size="sm"
+              type="submit" className="flex-1"
             >
               Criar álbum
-            </button>
+            </Button>
             <button
               type="button"
               onClick={() => {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Utensils } from 'lucide-react';
+import { Button } from '../ui';
 
 interface MealModalProps {
   isOpen: boolean;
@@ -134,13 +135,12 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
 
         {/* Footer button */}
         <footer className="p-5 pt-2 pb-6 bg-[var(--color-dominant)] border-t border-[var(--color-border)]">
-          <button
+          <Button variant="primary" size="lg"
             type="button"
-            onClick={handleSave}
-            className="w-full py-4 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] active:scale-[0.99] text-[var(--color-accent-text)] font-bold text-base rounded-2xl transition shadow-lg flex items-center justify-center"
+            onClick={handleSave} fullWidth
           >
             Registrar refeição
-          </button>
+          </Button>
         </footer>
 
       </div>

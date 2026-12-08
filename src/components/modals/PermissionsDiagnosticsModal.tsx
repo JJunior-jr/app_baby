@@ -21,6 +21,7 @@ import {
   DeviceDiagnostics,
 } from '../../services/devicePermissions';
 import { showToast as showGlobalToast } from '../../services/toastStore';
+import { Button } from '../ui';
 
 interface PermissionsDiagnosticsModalProps {
   isOpen: boolean;
@@ -219,13 +220,12 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
                     {/* Action Button */}
                     <div className="shrink-0">
                       {item.id === 'notifications' && item.status !== 'granted' && (
-                        <button
+                        <Button variant="primary" size="sm"
                           type="button"
                           onClick={handleRequestNotifications}
-                          className="px-2.5 py-1.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-bold text-[11px] transition cursor-pointer"
                         >
                           Habilitar
-                        </button>
+                        </Button>
                       )}
 
                       {item.id === 'audio' && (

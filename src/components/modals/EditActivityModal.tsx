@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ActivityItem, ActivityType } from '../../types';
 import { NumberField } from '../NumberField';
+import { Button } from '../ui';
 
 interface EditActivityModalProps {
   isOpen: boolean;
@@ -412,21 +413,19 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {/* Action Buttons */}
           <div className="pt-2 flex items-center space-x-2">
-            <button
+            <Button variant="secondary" size="sm"
               type="button"
-              onClick={onClose}
-              className="flex-1 py-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] font-bold text-xs transition cursor-pointer"
+              onClick={onClose} className="flex-1"
             >
               Cancelar
-            </button>
-            <button
+            </Button>
+            <Button variant="primary" size="sm"
               type="submit"
-              disabled={hasInvalidField}
-              className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+              disabled={hasInvalidField} className="flex-1"
             >
               <Save className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Salvar alterações</span>
-            </button>
+            </Button>
           </div>
         </form>
       </section>

@@ -32,6 +32,7 @@ import {
 } from '../../services/sharingService';
 import { AlbumsView } from '../AlbumsView';
 import { ConfirmFromRequest, ConfirmRequest } from './ConfirmDialog';
+import { Button } from '../ui';
 
 type HubTab = 'albuns' | 'tokens' | 'pacotes';
 
@@ -559,12 +560,11 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                         </div>
                       )}
 
-                      <button
-                        type="submit"
-                        className="w-full min-h-[46px] rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] text-xs font-bold cursor-pointer"
+                      <Button variant="primary" size="sm"
+                        type="submit" fullWidth
                       >
                         Criar Token de Compartilhamento
-                      </button>
+                      </Button>
                     </form>
                   )}
 

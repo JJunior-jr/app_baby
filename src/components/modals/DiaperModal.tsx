@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, Edit3, Baby, Sparkles, Check } from 'lucide-react';
-import { Button, Selector, TextArea } from 'antd-mobile';
+import { Selector, TextArea } from 'antd-mobile';
+import { Button } from '../ui';
 import { BaseModal } from './BaseModal';
 
 interface DiaperModalProps {
@@ -50,16 +51,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         </div>
       }
       footer={
-        <Button
-          block
-          color="success"
-          size="large"
-          onClick={handleSave}
-          className="font-bold text-sm rounded-xl cursor-pointer"
-          style={{
-            borderRadius: 'var(--app-button-radius)',
-          }}
-        >
+        <Button variant="primary" size="lg" fullWidth onClick={handleSave}>
           Registrar fralda
         </Button>
       }

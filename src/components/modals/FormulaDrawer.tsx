@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Check, Droplets, Plus, Minus, Sparkles, AlertCircle, Milk, Heart } from 'lucide-react';
+import { Button } from '../ui';
 
 export interface FormulaConfirmData {
   offeredMl: number;
@@ -293,21 +294,19 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
 
         {/* Action Buttons */}
         <div className="flex items-center space-x-2.5 mt-4">
-          <button
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={onClose}
-            className="px-4 py-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-bold text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] transition"
           >
             Cancelar
-          </button>
-          <button
+          </Button>
+          <Button variant="primary" size="sm"
             type="button"
-            onClick={handleConfirm}
-            className="flex-1 py-3 rounded-2xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] text-xs font-black flex items-center justify-center space-x-2 shadow-lg active:scale-98 transition"
+            onClick={handleConfirm} className="flex-1"
           >
             <Check className="w-4 h-4 stroke-[3]" />
             <span>Salvar {consumedMl}ml ({consumedPercentage}%)</span>
-          </button>
+          </Button>
         </div>
       </section>
     </div>

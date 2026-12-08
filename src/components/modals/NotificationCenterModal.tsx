@@ -19,6 +19,7 @@ import {
   ScheduledReminder,
   ReminderType,
 } from '../../services/notificationService';
+import { Button } from '../ui';
 
 interface NotificationCenterModalProps {
   isOpen: boolean;
@@ -197,13 +198,12 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
 
             <div className="mt-3 flex items-center space-x-2 pt-2 border-t border-[var(--color-border)]">
               {permission !== 'granted' ? (
-                <button
+                <Button variant="primary" size="sm"
                   type="button"
                   onClick={handleRequestPermission}
-                  className="px-3.5 py-1.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-bold text-[11px] shadow-sm transition active:scale-95 cursor-pointer"
                 >
                   Permitir no Aparelho
-                </button>
+                </Button>
               ) : (
                 <button
                   type="button"
@@ -397,14 +397,13 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   </div>
                 </div>
 
-                <button
+                <Button variant="primary" size="sm"
                   type="submit"
-                  disabled={!customTitle.trim()}
-                  className="w-full py-2 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] disabled:opacity-50 text-[var(--color-accent-text)] font-bold text-xs flex items-center justify-center space-x-1.5 transition active:scale-98 cursor-pointer"
+                  disabled={!customTitle.trim()} fullWidth
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Agendar Alarme Personalizado</span>
-                </button>
+                </Button>
               </form>
             )}
           </div>
@@ -478,13 +477,12 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             <span className="w-2 h-2 rounded-full bg-[var(--color-success)] animate-ping" />
             <span>Service Worker Ativo</span>
           </div>
-          <button
+          <Button variant="primary" size="sm"
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-accent-text)] font-bold transition active:scale-95 cursor-pointer"
           >
             Concluir
-          </button>
+          </Button>
         </div>
       </div>
     </div>

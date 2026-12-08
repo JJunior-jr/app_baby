@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Heart, Droplets, Clock, ArrowLeftRight, Baby, Plus, Minus, Sparkles } from 'lucide-react';
-import { Button, TextArea, Selector } from 'antd-mobile';
+import { TextArea, Selector } from 'antd-mobile';
+import { Button, IconButton } from '../ui';
 import { FeedingMode } from '../../types';
 import { BaseModal } from './BaseModal';
 
@@ -87,19 +88,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
       subtitle="Hoje · Agora"
       headerIcon="🤱"
       footer={
-        <Button
-          block
-          color="primary"
-          size="large"
-          onClick={handleSave}
-          className="font-black text-sm tracking-wide shadow-lg cursor-pointer"
-          style={{
-            backgroundColor: 'var(--color-accent)',
-            color: 'var(--color-accent-text)',
-            borderRadius: 'var(--app-card-radius)',
-            border: 'none',
-          }}
-        >
+        <Button variant="primary" size="lg" fullWidth onClick={handleSave}>
           {mode === 'peito'
             ? `Salvar Amamentação (${leftMinutes + rightMinutes} min)`
             : `Registrar Mamadeira (${consumedMl}ml bebidos - ${consumedPercentage}%)`}
@@ -199,37 +188,41 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             {/* AntD Buttons for Counter Adjustment */}
             <div className="flex justify-between items-center px-4 sm:px-6">
               <div className="flex items-center space-x-2">
-                <Button
-                  size="small"
+                <IconButton
+                  variant="secondary"
+                  aria-label="Diminuir 1 minuto no peito esquerdo"
                   onClick={() => setLeftMinutes((prev) => Math.max(0, prev - 1))}
-                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
+                  className="text-[var(--color-accent)]"
                 >
-                  -
-                </Button>
-                <Button
-                  size="small"
+                  <Minus className="w-4 h-4" />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  aria-label="Aumentar 1 minuto no peito esquerdo"
                   onClick={() => setLeftMinutes((prev) => prev + 1)}
-                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
+                  className="text-[var(--color-accent)]"
                 >
-                  +
-                </Button>
+                  <Plus className="w-4 h-4" />
+                </IconButton>
               </div>
 
               <div className="flex items-center space-x-2">
-                <Button
-                  size="small"
+                <IconButton
+                  variant="secondary"
+                  aria-label="Diminuir 1 minuto no peito direito"
                   onClick={() => setRightMinutes((prev) => Math.max(0, prev - 1))}
-                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
+                  className="text-[var(--color-accent)]"
                 >
-                  -
-                </Button>
-                <Button
-                  size="small"
+                  <Minus className="w-4 h-4" />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  aria-label="Aumentar 1 minuto no peito direito"
                   onClick={() => setRightMinutes((prev) => prev + 1)}
-                  className="rounded-xl bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] cursor-pointer"
+                  className="text-[var(--color-accent)]"
                 >
-                  +
-                </Button>
+                  <Plus className="w-4 h-4" />
+                </IconButton>
               </div>
             </div>
           </section>
@@ -277,24 +270,26 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             </div>
 
             <div className="flex items-center justify-between bg-[var(--color-secondary)]/80 rounded-xl p-2.5">
-              <Button
-                size="small"
-                onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
-                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
-              >
-                <Minus className="w-4 h-4" />
-              </Button>
+              <IconButton
+                  variant="secondary"
+                  aria-label="Diminuir 10 ml oferecidos"
+                  onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
+                  className="text-[var(--color-accent)]"
+                >
+                  <Minus className="w-4 h-4" />
+                </IconButton>
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{offeredMl}</span>
                 <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
               </div>
-              <Button
-                size="small"
-                onClick={() => setOfferedMl((prev) => prev + 10)}
-                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-              </Button>
+              <IconButton
+                  variant="secondary"
+                  aria-label="Aumentar 10 ml oferecidos"
+                  onClick={() => setOfferedMl((prev) => prev + 10)}
+                  className="text-[var(--color-accent)]"
+                >
+                  <Plus className="w-4 h-4" />
+                </IconButton>
             </div>
 
             <div className="grid grid-cols-4 gap-1.5 pt-0.5">
@@ -327,13 +322,14 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             </div>
 
             <div className="flex items-center justify-between bg-[var(--color-secondary)]/80 rounded-xl p-2.5">
-              <Button
-                size="small"
-                onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
-              >
-                <Minus className="w-4 h-4" />
-              </Button>
+              <IconButton
+                  variant="secondary"
+                  aria-label="Diminuir 5 ml de sobra"
+                  onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
+                  className="text-[var(--color-accent)]"
+                >
+                  <Minus className="w-4 h-4" />
+                </IconButton>
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{safeLeftover}</span>
                 <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
@@ -341,13 +337,14 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   {safeLeftover === 0 ? 'Tomou tudo!' : 'sobra'}
                 </span>
               </div>
-              <Button
-                size="small"
-                onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-                className="bg-[var(--color-secondary)] text-[var(--color-accent)] border-none cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-              </Button>
+              <IconButton
+                  variant="secondary"
+                  aria-label="Aumentar 5 ml de sobra"
+                  onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
+                  className="text-[var(--color-accent)]"
+                >
+                  <Plus className="w-4 h-4" />
+                </IconButton>
             </div>
 
             <div className="grid grid-cols-4 gap-1.5 pt-0.5">

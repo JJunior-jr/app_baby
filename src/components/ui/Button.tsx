@@ -2,7 +2,7 @@ import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonSize = 'md' | 'sm';
+export type ButtonSize = 'lg' | 'md' | 'sm';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -23,6 +23,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
+  lg: 'min-h-[56px] px-6 text-base',
   md: 'min-h-[48px] px-5 text-sm',
   sm: 'min-h-[44px] px-4 text-xs',
 };
@@ -30,6 +31,7 @@ const SIZES: Record<ButtonSize, string> = {
 /**
  * Botão padrão do app. Uma ação primária por tela (Von Restorff);
  * destrutivas usam `danger`. Altura mínima de 44 px (Fitts).
+ * Tamanhos: lg (56 px, ação principal de rodapé), md (48 px), sm (44 px, pares em meia largura).
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (

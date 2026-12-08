@@ -8,6 +8,10 @@ NOANIM = "*,*::before,*::after{animation:none!important;transition:none!importan
 SEED = """(()=>{const k='baby_john_activities_v2';const l=JSON.parse(localStorage.getItem(k)||'[]');l.slice(0,4).forEach((a,i)=>{a.dateStr='2026-12-07';a.timestamp='2026-12-07T1'+i+':00:00';a.timeStr='1'+i+':00'});localStorage.setItem(k,JSON.stringify(l));})()"""
 def screens(pg):
     tab = lambda n: pg.get_by_label(n, exact=True).first.click()
+    def lista():
+        tab("Início"); pg.wait_for_timeout(500)
+        if pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").count() == 0:
+            pg.locator("button[title=\"Alternar para visão em lista\"]:visible").first.click(); pg.wait_for_timeout(500)
     yield "inicio", lambda: tab("Início")
     yield "diario", lambda: tab("Diário")
     yield "rotinas", lambda: tab("Rotinas")
@@ -15,7 +19,15 @@ def screens(pg):
     yield "saude", lambda: tab("Saúde")
     yield "folha-registro", lambda: (tab("Diário"), pg.wait_for_timeout(500), pg.get_by_label("Registrar nova atividade").click())
     yield "editar-atividade", lambda: (tab("Diário"), pg.wait_for_timeout(500), pg.get_by_label("Mais opções").first.click(), pg.wait_for_timeout(200), pg.get_by_role("button", name="Editar").first.click())
-    yield "lembretes", lambda: (tab("Início"), pg.wait_for_timeout(500), pg.locator("button[title=\"Alternar para visão em lista\"]:visible").first.click(), pg.wait_for_timeout(500), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
+    def sheet(item):
+        tab("Diário"); pg.wait_for_timeout(500); pg.get_by_label("Registrar nova atividade").click(); pg.wait_for_timeout(400)
+        pg.get_by_role("button", name=item, exact=True).first.click()
+    yield "modal-sono", lambda: sheet("Sono")
+    yield "modal-amamentacao", lambda: sheet("Amamentação")
+    yield "modal-fralda", lambda: pg.get_by_label("Diário", exact=True).first.click() or pg.wait_for_timeout(500) or pg.get_by_label("Registrar nova atividade").click() or pg.wait_for_timeout(400) or pg.get_by_label("Fralda: registrar com detalhes").click()
+    yield "modal-refeicao", lambda: sheet("Comeu")
+    yield "drawer-formula", lambda: (lista(), pg.locator("[title=\"Escolher fórmula em drawer\"]:visible, [aria-label=\"Escolher fórmula em drawer\"]:visible").first.click())
+    yield "lembretes", lambda: (lista(), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for pal in ["creme-petroleo", "noturno-acolhedor"]:
