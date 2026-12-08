@@ -90,7 +90,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         </div>
 
         {/* Milk Type Toggle */}
-        <div className="grid grid-cols-2 gap-2 mt-3.5 p-1 bg-[var(--color-secondary)] rounded-xl border border-[var(--color-border)]">
+        <div className="grid grid-cols-2 gap-2 mt-3.5 p-1 bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] border border-[var(--color-border)]">
           <button
             type="button"
             onClick={() => setMilkType('formula')}
@@ -130,7 +130,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           </div>
 
           {/* Counter with - / + buttons */}
-          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
             <button
               type="button"
               onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
@@ -192,7 +192,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           </div>
 
           {/* Counter with - / + buttons (mesmo padrão) */}
-          <div className="bg-[var(--color-secondary)] border border-[var(--color-accent)]/30 rounded-2xl p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-accent)]/30 rounded-[var(--app-card-radius)] p-3 flex items-center justify-between shadow-inner text-[var(--color-card-text)]">
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
@@ -243,7 +243,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         </div>
 
         {/* SECTION 3: Live Calculation Summary Card */}
-        <div className="mt-4 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-xl p-3.5 space-y-2 text-[var(--color-card-text)]">
+        <div className="mt-4 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3.5 space-y-2 text-[var(--color-card-text)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 rounded-lg bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 flex items-center justify-center text-[var(--color-accent)]">

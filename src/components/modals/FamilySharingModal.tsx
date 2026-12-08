@@ -246,7 +246,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
 
         {/* Segmented Tab Switcher */}
         <div className="px-4 pt-3 pb-2 shrink-0">
-          <div className="grid grid-cols-3 gap-1 p-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl">
+          <div className="grid grid-cols-3 gap-1 p-1 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)]">
             <button
               type="button"
               onClick={() => setActiveTab('albuns')}
@@ -309,7 +309,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
             <div className="flex-1 overflow-y-auto px-4 pt-2 pb-6 space-y-4 no-scrollbar">
               {/* Plan gate notice when on Gratuito */}
               {currentPlan.allowedScopes.length === 0 ? (
-                <div className="bg-[var(--color-secondary)] border border-[var(--color-warning)]/40 rounded-2xl p-5 space-y-3 text-center text-[var(--color-card-text)]">
+                <div className="bg-[var(--color-secondary)] border border-[var(--color-warning)]/40 rounded-[var(--app-card-radius)] p-5 space-y-3 text-center text-[var(--color-card-text)]">
                   <Lock className="w-8 h-8 text-[var(--color-warning)] mx-auto" />
                   <div className="space-y-1">
                     <h3 className="text-sm font-bold text-[var(--color-card-text)]">
@@ -587,7 +587,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                       return (
                         <div
                           key={tok.id}
-                          className={`bg-[var(--color-secondary)] border rounded-2xl p-4 space-y-3 text-[var(--color-card-text)] ${
+                          className={`bg-[var(--color-secondary)] border rounded-[var(--app-card-radius)] p-4 space-y-3 text-[var(--color-card-text)] ${
                             tok.status === 'active'
                               ? 'border-[var(--color-border)]'
                               : 'border-[var(--color-border)] opacity-75'
@@ -726,7 +726,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                 return (
                   <div
                     key={pid}
-                    className={`rounded-2xl p-4 border space-y-3 transition ${
+                    className={`rounded-[var(--app-card-radius)] p-4 border space-y-3 transition ${
                       isSelected
                         ? 'bg-[var(--color-secondary-elevated)] border-[var(--color-accent)] text-[var(--color-card-text)]'
                         : 'bg-[var(--color-secondary)] border-[var(--color-border)] text-[var(--color-card-text)]'

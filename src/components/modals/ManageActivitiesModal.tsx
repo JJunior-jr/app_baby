@@ -261,7 +261,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
         {/* Guidance Banner */}
         <div className="px-5 pt-3 shrink-0">
-          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-2xl p-3 flex items-start space-x-2.5">
+          <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-[var(--app-card-radius)] p-3 flex items-start space-x-2.5">
             <div className="w-7 h-7 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
@@ -283,7 +283,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
             return (
               <div
                 key={act.id}
-                className={`bg-[var(--color-secondary)] text-[var(--color-card-text)] rounded-2xl transition-all duration-200 shadow-sm border overflow-hidden gooey-card-hover ${
+                className={`bg-[var(--color-secondary)] text-[var(--color-card-text)] rounded-[var(--app-card-radius)] transition-all duration-200 shadow-sm border overflow-hidden gooey-card-hover ${
                   isEnabled
                     ? 'border-[var(--color-accent)]'
                     : 'border-[var(--color-border)]'

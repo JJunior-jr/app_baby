@@ -210,7 +210,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         </div>
 
         {/* Month Navigator */}
-        <div className="flex items-center justify-between bg-[var(--color-secondary)] rounded-2xl px-3 py-2 border border-[var(--color-border)] mb-3 text-[var(--color-card-text)]">
+        <div className="flex items-center justify-between bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] px-3 py-2 border border-[var(--color-border)] mb-3 text-[var(--color-card-text)]">
           <button
             type="button"
             onClick={handlePrevMonth}

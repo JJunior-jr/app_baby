@@ -224,7 +224,7 @@ def health_check():
                     <span>{copiedKey === 'compose' ? 'Copiado' : 'Copiar'}</span>
                   </button>
                 </div>
-                <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-[10.5px] font-mono text-[var(--color-card-text)]/85 max-h-56 overflow-y-auto">
+                <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-[10.5px] font-mono text-[var(--color-card-text)]/85 max-h-56 overflow-y-auto">
                   <pre>{dockerComposeCode}</pre>
                 </div>
               </section>
@@ -266,7 +266,7 @@ def health_check():
                     <span>Copiar</span>
                   </button>
                 </div>
-                <div className="bg-[var(--color-secondary)] p-3 rounded-xl border border-[var(--color-border)] text-[10.5px] font-mono text-[var(--color-card-text)]/85 max-h-48 overflow-y-auto">
+                <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-[10.5px] font-mono text-[var(--color-card-text)]/85 max-h-48 overflow-y-auto">
                   <pre>{fastapiMainCode}</pre>
                 </div>
               </section>

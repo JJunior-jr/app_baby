@@ -22,7 +22,7 @@ export const HealthScreen: React.FC = () => {
       </header>
 
       {/* Biometric Stats Card - Solid Card */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 space-y-3 shadow-md relative overflow-hidden">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-3 shadow-md relative overflow-hidden">
         <div className="flex items-center justify-between relative z-10">
           <span className="text-sm font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-[var(--color-accent)]" />
@@ -53,7 +53,7 @@ export const HealthScreen: React.FC = () => {
       </section>
 
       {/* Pediatric Appointment - Solid Card */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 flex items-center justify-between shadow-md relative overflow-hidden">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 flex items-center justify-between shadow-md relative overflow-hidden">
         <div className="flex items-center space-x-3 relative z-10">
           <div className="w-11 h-11 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] text-[var(--color-accent)] flex items-center justify-center">
             <Calendar className="w-5 h-5 text-[var(--color-accent)]" />
@@ -72,7 +72,7 @@ export const HealthScreen: React.FC = () => {
       </section>
 
       {/* Vaccines Check - Solid Card */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 space-y-3 shadow-md relative overflow-hidden">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 space-y-3 shadow-md relative overflow-hidden">
         <div className="flex items-center justify-between relative z-10">
           <span className="text-sm font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[var(--color-success)]" />
@@ -110,7 +110,7 @@ export const HealthScreen: React.FC = () => {
       </section>
 
       {/* Daily Supplement - Solid Card */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 flex items-center justify-between shadow-md relative overflow-hidden">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-4 flex items-center justify-between shadow-md relative overflow-hidden">
         <div className="flex items-center space-x-3 relative z-10">
           <div className="w-11 h-11 rounded-xl bg-[var(--color-warning)]/20 border border-[var(--color-warning)]/30 text-[var(--color-warning)] flex items-center justify-center">
             <Pill className="w-5 h-5" />

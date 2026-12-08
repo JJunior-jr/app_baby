@@ -119,7 +119,7 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
           )}
 
           {/* Premium Feature Card */}
-          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
+          <div className="p-4 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-4 h-4 text-[var(--color-accent)]" />
@@ -136,7 +136,7 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
           </div>
 
           {/* Real-time Connection Status Card */}
-          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
+          <div className="p-4 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Smartphone className="w-4 h-4 text-[var(--color-accent)]" />
@@ -175,7 +175,7 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
           </div>
 
           {/* Queue Status */}
-          <div className="p-4 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
+          <div className="p-4 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3 text-[var(--color-card-text)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)]">Fila de Sincronização Automática</span>
               <span className="text-xs font-mono text-[var(--color-accent)] bg-[var(--color-dominant)] px-2 py-0.5 rounded-md border border-[var(--color-border)]">

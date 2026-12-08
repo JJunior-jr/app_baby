@@ -222,7 +222,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
       </header>
 
       {/* Daily Progress Banner */}
-      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-xl p-4 shadow-sm relative overflow-hidden space-y-2.5">
+      <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-[var(--app-card-radius)] p-4 shadow-sm relative overflow-hidden space-y-2.5">
         <div className="flex items-center justify-between text-xs font-bold relative z-10">
           <span className="flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-[var(--color-accent)]" />
@@ -247,7 +247,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
 
       {/* Calendar Integration Promo Banner */}
       {!readOnly && onOpenCalendarSync && (
-        <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)] rounded-xl p-3.5 shadow-sm transition-all flex items-center justify-between gap-3">
+        <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)] rounded-[var(--app-card-radius)] p-3.5 shadow-sm transition-all flex items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0">
               <Smartphone className="w-5 h-5 text-[var(--color-success)]" />
@@ -373,7 +373,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
         {displayedRoutines.map((routine) => (
           <div
             key={routine.id}
-            className={`p-3.5 rounded-xl border transition-all flex items-center justify-between relative overflow-hidden shadow-sm ${
+            className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all flex items-center justify-between relative overflow-hidden shadow-sm ${
               routine.completed
                 ? 'bg-[var(--color-secondary)]/75 border-[var(--color-success)]/40 text-[var(--color-card-text)] opacity-85'
                 : 'bg-[var(--color-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-card-text)]'
@@ -424,7 +424,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 </button>
               )}
 
-              <div className="w-8 h-8 rounded-xl bg-[var(--color-secondary)]/10 border border-[var(--color-border)]/15 flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/10 border border-[var(--color-border)]/15 flex items-center justify-center shadow-xs">
                 {getCategoryIcon(routine.category)}
               </div>
 

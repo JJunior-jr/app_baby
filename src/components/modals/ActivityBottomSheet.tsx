@@ -86,7 +86,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
           </button>
 
           {/* Card 3: Fralda — toque no topo abre os detalhes; a linha de baixo registra em 1 toque */}
-          <div className="flex flex-col h-[126px] p-0 overflow-hidden rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer">
+          <div className="flex flex-col h-[126px] p-0 overflow-hidden rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer">
             <button
               type="button"
               onClick={() => onSelectActivity('fralda')}

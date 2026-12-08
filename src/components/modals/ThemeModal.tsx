@@ -60,7 +60,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
         {/* Clean Header */}
         <header className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--color-border)] shrink-0">
           <div className="flex items-center space-x-3">
-            <div className={`w-9 h-9 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center ${header.color}`}>
+            <div className={`w-9 h-9 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-center ${header.color}`}>
               <Icon className="w-5 h-5" />
             </div>
             <div>

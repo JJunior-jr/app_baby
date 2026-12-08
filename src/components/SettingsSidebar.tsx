@@ -114,7 +114,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             {/* Scrollable Components Menu */}
             <div className="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-3 sm:space-y-3.5 no-scrollbar relative z-10">
               {/* Quick Status Card */}
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-1.5 shadow-sm">
+              <div className="p-2 sm:p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-1.5 shadow-sm">
                 <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-[var(--color-card-text)]">
                   <span className="flex items-center gap-1 truncate">
                     <Sparkles className="w-3 h-3 text-[var(--color-accent)] shrink-0" />

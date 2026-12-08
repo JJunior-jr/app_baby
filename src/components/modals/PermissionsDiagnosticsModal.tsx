@@ -347,7 +347,7 @@ export const PermissionsDiagnosticsModal: React.FC<PermissionsDiagnosticsModalPr
 
           {/* Device Telemetry info */}
           {diagnostics && (
-            <div className="p-2.5 rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-[9.5px] text-[var(--color-card-text)]/70 flex items-center justify-between">
+            <div className="p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] text-[9.5px] text-[var(--color-card-text)]/70 flex items-center justify-between">
               <span>Dimensões de Tela: {diagnostics.screenProportion}</span>
               <span>Modo PWA: {diagnostics.isPWA ? 'Sim (Tela Cheia)' : 'Navegador'}</span>
             </div>
