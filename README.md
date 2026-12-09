@@ -133,20 +133,22 @@ Por que resolve: no modo Automático, o app declara `color-scheme: light dark` e
 Limites: com o modo Claro fixo e o celular em modo escuro, o Samsung Internet ainda pode escurecer a página; para esse caso, mostrar uma dica no app de como desligar. Componentes que hoje dependem de `isDark` precisam ser revisados.
 
 Plano de implementação:
-- [ ] `theme.ts`: cada paleta com os papéis do modo claro e do modo escuro, só com cores do catálogo; unir Creme & Petróleo e Noturno Acolhedor numa família.
-- [ ] Preferência de modo (Claro, Escuro, Automático) no seletor de tema, com Automático como padrão.
-- [ ] `color-scheme` (meta e CSS) e `theme-color` conforme o modo efetivo; ouvir a mudança de modo do celular.
-- [ ] Paletas 5 e 6 nos dois modos; versão clara do Minimal Dark; paleta personalizada com um modo só.
-- [ ] Revisar componentes que usam `isDark` e a barra de status.
+- [x] `theme.ts`: cada paleta com os papéis do modo claro e do modo escuro, só com cores do catálogo; unir Creme & Petróleo e Noturno Acolhedor numa família.
+- [x] Preferência de modo (Claro, Escuro, Automático) no seletor de tema, com Automático como padrão.
+- [x] `color-scheme` (meta e CSS) e `theme-color` conforme o modo efetivo; ouvir a mudança de modo do celular.
+- [x] Paletas 5 e 6 nos dois modos; versão clara do Minimal Dark; paleta personalizada com um modo só.
+- [x] Revisar componentes que usam `isDark` e a barra de status.
+- [x] Botão principal com contorno quando o CTA quase some no fundo (Creme, Petróleo & Folha no modo claro).
 - [ ] Regressão visual cobrindo os dois modos de cada paleta.
 - [ ] Testar no Samsung Internet e no Chrome com modo escuro, e no app instalado (TWA), num Android real.
 
 ### Fase 3 de UX
-- [ ] **Modo claro e escuro por paleta** (ver "Cores diferentes no celular", acima). Fazer antes do item de contraste, porque redefine os papéis das cores.
+- [x] **Modo claro e escuro por paleta** (ver "Cores diferentes no celular", acima). Fazer antes do item de contraste, porque redefine os papéis das cores.
+- [ ] **Contraste das paletas claras antigas:** em Pêssego & Dupla Afetiva e Areia Orgânica & Café o texto dos cards e do botão fica perto de 3,1:1; o botão mel do Creme & Petróleo quase some no creme (1,8:1). Avaliar junto com o item abaixo.
 - [ ] **Contraste das cores da paleta como texto:** laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
 - [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
 - [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
-- [ ] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.
+- [x] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.
 - [ ] Migrar `Selector` e `TextArea` restantes do `antd-mobile` para componentes próprios.
 - [ ] Indicador global de atividade em andamento e rascunhos (Zeigarnik).
 

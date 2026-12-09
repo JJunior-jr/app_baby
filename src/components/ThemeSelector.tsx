@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import {
   themeService,
+  COLOR_MODE_OPTIONS,
+  ColorModePreference,
   PaletteTheme,
   PaletteColorItem,
   FONT_OPTIONS,
@@ -39,7 +41,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
   hideHeaderTabs = false,
 }) => {
   const [currentPalette, setCurrentPalette] = useState<PaletteTheme>(themeService.getCurrentPalette());
-  const [palettes, setPalettes] = useState<PaletteTheme[]>(themeService.getAllPalettes());
+  const [palettes, setPalettes] = useState<PaletteTheme[]>(themeService.getFamilies());
+  const [colorMode, setColorMode] = useState<ColorModePreference>(themeService.getColorModePreference());
   const [currentFont, setCurrentFont] = useState<FontOption>(themeService.getFont());
   const [currentRadius, setCurrentRadius] = useState<RadiusOption>(themeService.getRadius());
   const [currentGlow, setCurrentGlow] = useState<GlowOption>(themeService.getGlow());
@@ -77,7 +80,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     // Subscribe to external changes
     const unsub = themeService.subscribe((p) => {
       setCurrentPalette(p);
-      setPalettes(themeService.getAllPalettes());
+      setPalettes(themeService.getFamilies());
       setCurrentFont(themeService.getFont());
       setCurrentRadius(themeService.getRadius());
       setCurrentGlow(themeService.getGlow());
@@ -112,6 +115,17 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     showToast(`Paleta "${palette.name}" ativada!`);
   };
 
+  const handleSelectMode = (mode: ColorModePreference) => {
+    const updated = themeService.setColorModePreference(mode);
+    setColorMode(mode);
+    setCurrentPalette(updated);
+    if (onPaletteChanged) onPaletteChanged(updated);
+    const label = COLOR_MODE_OPTIONS.find((o) => o.id === mode)?.label ?? mode;
+    showToast(`Modo ${label} ativado`);
+  };
+
+  const sameFamily = (p: PaletteTheme) => themeService.familyOf(p) === themeService.familyOf(currentPalette);
+
   // Atribui uma cor específica de uma paleta para o papel 60%, 30% ou 10%
   const handleAssignRole = (
     palette: PaletteTheme,
@@ -124,7 +138,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
 
     const updated = themeService.updatePaletteRoles(palette.id, dominant, secondary, accent);
     setCurrentPalette(themeService.getCurrentPalette());
-    setPalettes(themeService.getAllPalettes());
+    setPalettes(themeService.getFamilies());
 
     const roleName =
       role === 'dominant' ? '60% (Fundo)' : role === 'secondary' ? '30% (Cards)' : '10% (CTA)';
@@ -136,7 +150,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
     e.stopPropagation();
     const updated = themeService.resetPaletteRoles(paletteId);
     setCurrentPalette(themeService.getCurrentPalette());
-    setPalettes(themeService.getAllPalettes());
+    setPalettes(themeService.getFamilies());
     showToast('Cores originais do grupo restauradas!');
   };
 
@@ -162,8 +176,43 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
       {/* TAB 1: CORES 60/30/10 */}
       {activeTab === 'colors' && (
         <div className="space-y-4 animate-in fade-in duration-150">
+          {/* Modo: Automático / Claro / Escuro */}
+          <div className="p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[var(--color-card-text)]">Modo de cor</span>
+              <span className="text-caption text-[var(--color-card-text)]/80">
+                {colorMode === 'auto' ? `Agora: ${currentPalette.isDark ? 'escuro' : 'claro'}` : ''}
+              </span>
+            </div>
+            <div role="radiogroup" aria-label="Modo de cor" className="grid grid-cols-3 gap-1.5">
+              {COLOR_MODE_OPTIONS.map((opt) => {
+                const active = colorMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    title={opt.description}
+                    onClick={() => handleSelectMode(opt.id)}
+                    className={`min-h-[44px] rounded-xl text-xs font-bold border transition cursor-pointer active:scale-95 ${
+                      active
+                        ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] border-[var(--color-accent)]'
+                        : 'bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)] border-[var(--color-border)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-[var(--color-card-text)]/80 leading-snug">
+              {COLOR_MODE_OPTIONS.find((o) => o.id === colorMode)?.description}. Vale para as paletas que têm versão clara e escura.
+            </p>
+          </div>
+
           {/* Explanatory Rule Banner 60/30/10 */}
-          <div className="p-3 rounded-2xl bg-[#151728] border border-[var(--color-accent)]/20 text-xs text-[var(--color-card-text)]/80 space-y-2">
+          <div className="p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-accent)]/20 text-xs text-[var(--color-card-text)]/80 space-y-2">
             <div className="flex items-center justify-between text-[var(--color-accent)] font-bold">
               <div className="flex items-center space-x-2">
                 <Palette className="w-4 h-4" />
@@ -177,17 +226,17 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
               Você pode ativar qualquer grupo e <strong>escolher qual cor do grupo fica no 60% (Fundo), 30% (Cards) e 10% (CTA)</strong>:
             </p>
             <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-              <div className="p-2 rounded-xl bg-[#0c0d16] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
+              <div className="p-2 rounded-xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
                 <span className="block text-xs font-black text-[var(--color-card-text)]">60%</span>
                 <span className="block text-xs text-[var(--color-card-text)]/80 font-medium">Fundo Dominante</span>
               </div>
-              <div className="p-2 rounded-xl bg-[#1c1f38] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
+              <div className="p-2 rounded-xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
                 <span className="block text-xs font-black text-[var(--color-accent)]">30%</span>
                 <span className="block text-xs text-[var(--color-card-text)]/80 font-medium">Cards & Estrutura</span>
               </div>
-              <div className="p-2 rounded-xl bg-[var(--color-accent)]/30 border border-[var(--color-accent)]/50 gooey-card-hover cursor-default">
-                <span className="block text-xs font-black text-[var(--color-accent)]">10%</span>
-                <span className="block text-xs text-[var(--color-accent)] font-medium">Botões / CTA</span>
+              <div className="p-2 rounded-xl bg-[var(--color-accent)] border border-[var(--color-accent)] gooey-card-hover cursor-default">
+                <span className="block text-xs font-black text-[var(--color-accent-text)]">10%</span>
+                <span className="block text-xs text-[var(--color-accent-text)] font-medium">Botões / CTA</span>
               </div>
             </div>
           </div>
@@ -196,8 +245,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs px-1">
               <div className="flex items-center space-x-2">
-                <span className="font-bold text-[var(--color-card-text)]/80">Grupos de Cores</span>
-                <span className="text-xs text-[var(--color-card-text)]/80 font-normal">({palettes.length})</span>
+                <span className="font-bold text-[var(--color-text-primary)]">Grupos de Cores</span>
+                <span className="text-xs text-[var(--color-text-secondary)] font-normal">({palettes.length})</span>
               </div>
               <button
                 type="button"
@@ -205,7 +254,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                   const anyExpanded = palettes.some((p) => isCardExpanded(p.id));
                   handleToggleAll(!anyExpanded);
                 }}
-                className="text-xs font-medium text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] flex items-center gap-1 cursor-pointer transition px-2.5 py-1 rounded-lg bg-[var(--color-secondary)]/5 hover:bg-[var(--color-secondary)]/10 gooey-btn"
+                className="touch-target text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] flex items-center gap-1 cursor-pointer transition px-2.5 py-1 rounded-lg gooey-btn"
               >
                 <Layers className="w-3 h-3 text-[var(--color-accent)]" />
                 <span>{palettes.some((p) => isCardExpanded(p.id)) ? 'Recolher todos' : 'Expandir todos'}</span>
@@ -214,8 +263,11 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
 
             {/* Existing Palettes Cards */}
             <div className="space-y-2.5 max-h-[50vh] overflow-y-auto pr-0.5 no-scrollbar">
-              {palettes.map((p) => {
-                const isSelected = currentPalette.id === p.id;
+              {palettes.map((family) => {
+                const isSelected = sameFamily(family);
+                // Na família ativa, mostra a variante em uso (clara ou escura); nas outras, a clara.
+                const p = isSelected ? currentPalette : family;
+                const bothModes = themeService.hasBothModes(themeService.familyOf(family));
                 const isExpanded = isCardExpanded(p.id);
 
                 return (
@@ -223,14 +275,26 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     key={p.id}
                     className={`w-full p-3 rounded-2xl border transition-all text-left relative overflow-hidden gooey-card-hover ${
                       isSelected
-                        ? 'border-[var(--color-border)] bg-[#161a30]'
-                        : 'border-[var(--color-border)]/80 bg-[#0f1120] hover:border-[var(--color-border)]'
+                        ? 'border-[var(--color-accent)] bg-[var(--color-secondary)] ring-1 ring-[var(--color-accent)]'
+                        : 'border-[var(--color-border)]/80 bg-[var(--color-secondary)] hover:border-[var(--color-border)]'
                     }`}
                   >
                     {/* Header row: Name, status, activate button, and retract/expand toggle */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center space-x-2 min-w-0">
-                        <span className="text-xs font-bold text-[var(--color-card-text)] truncate">{p.name}</span>
+                        <span className="text-xs font-bold text-[var(--color-card-text)] truncate">{family.familyName || family.name}</span>
+                        {bothModes ? (
+                          <span
+                            className="text-caption font-bold px-1.5 rounded-full bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)] shrink-0"
+                            title="Esta paleta tem versão clara e escura"
+                          >
+                            {isSelected ? (p.isDark ? 'Escuro' : 'Claro') : 'Claro + Escuro'}
+                          </span>
+                        ) : (
+                          <span className="text-caption font-bold px-1.5 rounded-full bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)]/80 shrink-0" title="Esta paleta tem um modo só">
+                            {p.isDark ? 'Só escuro' : 'Só claro'}
+                          </span>
+                        )}
                         {isSelected && (
                           <Check className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" title="Ativa" />
                         )}
@@ -242,9 +306,9 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleSelectPalette(p);
+                              handleSelectPalette(family);
                             }}
-                            className="px-2 py-1 rounded-lg bg-[#222744] hover:bg-[#2d345b] text-xs font-bold text-[var(--color-card-text)] transition cursor-pointer gooey-btn"
+                            className="px-2 py-1 rounded-lg bg-[var(--color-secondary-elevated)] hover:brightness-110 text-xs font-bold text-[var(--color-card-text)] transition cursor-pointer gooey-btn"
                           >
                             Ativar
                           </button>
@@ -581,8 +645,8 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                   onClick={() => handleSelectFont(font)}
                   className={`w-full p-3.5 rounded-2xl border transition-all text-left cursor-pointer relative gooey-card-hover ${
                     isSelected
-                      ? 'border-[var(--color-accent)] bg-[#161a30] shadow-[0_4px_16px_rgba(124,58,237,0.2)]'
-                      : 'border-[var(--color-border)]/80 bg-[#0f1120] hover:border-[var(--color-border)]'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-secondary)] ring-1 ring-[var(--color-accent)] shadow-md'
+                      : 'border-[var(--color-border)]/80 bg-[var(--color-secondary)] hover:border-[var(--color-border)]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
@@ -633,7 +697,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
       {activeTab === 'shapes' && (
         <div className="space-y-4 animate-in fade-in duration-150">
           {/* Seletor 1: Arredondamento dos Cantos (Border Radius) */}
-          <div className="p-3.5 rounded-2xl bg-[#131526] border border-[var(--color-border)] space-y-3">
+          <div className="p-3.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
                 <Box className="w-4 h-4 text-[var(--color-accent)]" />
@@ -655,7 +719,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     className={`p-2.5 border text-center transition cursor-pointer flex flex-col items-center justify-between gooey-card-hover gooey-btn ${
                       isSelected
                         ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/40 text-[var(--color-card-text)] shadow-md'
-                        : 'border-[var(--color-border)] bg-[#0d0f1e] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
                     }`}
                     style={{ borderRadius: opt.cardRadius }}
                   >
@@ -675,7 +739,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           </div>
 
           {/* Seletor 2: Intensidade do Brilho Neon (Glow dos Arcos) */}
-          <div className="p-3.5 rounded-2xl bg-[#131526] border border-[var(--color-border)] space-y-3">
+          <div className="p-3.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
                 <SunMedium className="w-4 h-4 text-[var(--color-warning)]" />
@@ -697,7 +761,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     className={`p-2.5 rounded-xl border text-center transition cursor-pointer flex flex-col items-center justify-between gooey-card-hover gooey-btn ${
                       isSelected
                         ? 'border-[var(--color-warning)] bg-[var(--color-warning)]/30 text-[var(--color-card-text)] shadow-md'
-                        : 'border-[var(--color-border)] bg-[#0d0f1e] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-secondary-elevated)] text-[var(--color-card-text)]/80 hover:border-[var(--color-border)]'
                     }`}
                   >
                     {/* Visual Glow Demonstration */}
