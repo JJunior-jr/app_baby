@@ -98,6 +98,18 @@ Decisões em aberto:
 - [ ] Travar em retrato (garantir no TWA) e corrigir só o que fica inacessível, **ou** suportar paisagem de verdade (faixas compactas e duas colunas).
 - [ ] Remover a barra de status simulada (40 px), que repete a do celular.
 
+### Cores diferentes no celular (paletas claras)
+Relatado em 09/12/2026, testando pelo navegador do celular via túnel: as paletas **Creme Suave & Petróleo** e **Pêssego & Dupla Afetiva** não aparecem com as cores definidas.
+
+- **Hipótese principal (reproduzida em simulação):** o app não declara `color-scheme`. Navegadores Android com modo escuro (Samsung Internet; Chrome com "tema escuro para sites") aplicam escurecimento automático na página. Isso transforma o fundo creme ou pêssego em marrom-escuro e os cards claros em tons escuros. As paletas escuras quase não mudam, o que bate com o sintoma (só as 3 paletas claras: Creme, Pêssego e Areia & Café).
+- **Outras causas a descartar:**
+  - ajustes de cor salvos só no navegador do computador ("Escolha livre", guardados no `localStorage` de cada aparelho);
+  - cache do service worker (`babyjohn-v2`, estratégia stale-while-revalidate) servindo CSS antigo.
+- **Correção provável:** declarar `color-scheme` (meta tag e CSS) de acordo com a paleta ativa e atualizar a `theme-color`, que hoje é fixa em `#0c0d16`.
+
+- [ ] Confirmar com prints do celular e do computador (mesma tela e paleta), navegador do celular e se o modo escuro do sistema está ativo.
+- [ ] Corrigir e testar num Android real.
+
 ### Fase 3 de UX
 - [ ] **Contraste das cores da paleta como texto:** laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
 - [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
