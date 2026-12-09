@@ -223,7 +223,7 @@ export default function App() {
           color: currentPalette?.textPrimary || 'var(--color-text-primary)',
         }}
       >
-        {/* Native Mobile Status Bar (9:41, WiFi, Battery) */}
+        {/* App Sync Status Bar */}
         <div className="relative z-20">
           <StatusBar onOpenOfflineSync={() => openModal('offlineSync')} />
           {guestSession && (
