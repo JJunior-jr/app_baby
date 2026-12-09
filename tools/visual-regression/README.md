@@ -1,6 +1,8 @@
 # Regressão visual
 
-Captura 8 telas em 2 paletas com relógio congelado e animações desligadas, e compara pixel a pixel.
+Captura 19 telas em 2 paletas com relógio congelado, animações desligadas e o onboarding marcado como concluído (bebê "John"), e compara pixel a pixel. Também há `overflow.py` (texto cortado) e `contrast.py` (contraste WCAG).
+
+Use `ONLY=diario,saude` para capturar só algumas telas.
 
 ```bash
 npm run build && npx vite preview --port 4200 &
