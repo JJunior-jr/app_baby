@@ -109,25 +109,34 @@ Relatado em 09/12/2026, testando pelo **Samsung Internet** no celular (via túne
 **Caminho escolhido (09/12/2026): modo claro e escuro dentro de cada paleta.**
 Em vez de depender do navegador respeitar a vontade do site, o app passa a ter o próprio modo escuro. O usuário escolhe a **paleta** e, separado, o **modo**: Claro, Escuro ou Automático (segue o celular). Cada paleta mantém as mesmas cores base nos mesmos papéis (60% fundo, 30% cards, 10% botões); só o fundo ganha um tom ajustado de leve onde a paleta não tem um escuro adequado.
 
-| Família | Modo claro (atual) | Modo escuro (proposta) |
-|---|---|---|
-| Creme & Petróleo | fundo `#fef0dd`, cards `#1d646c`, botões `#f7a724` | **já existe como "Noturno Acolhedor"**: fundo `#002d37`, cards `#1d646c`, botões `#f7a724` |
-| Pêssego & Dupla Afetiva | fundo `#f8d8c1`, cards `#269991`, botões `#ea4f88` | fundo `#2e1208` (café escurecido), cards `#1d646c`, textos `#f8d8c1`, botões `#ea4f88` |
-| Areia & Café | fundo `#fef0dd`, cards `#d0bcac`, botões `#269991` | fundo `#2e1208`, cards `#461c0c`, textos `#fef0dd`, botões `#269991` |
-| Minimal Dark | precisa de versão clara | atual |
-| Paleta personalizada | precisa dos dois modos | precisa dos dois modos |
+**Catálogo de cores (atualizado em 09/12/2026): 13 cores.** `#fff9f0` creme claro, `#fef0dd` creme, `#f8d8c1` pêssego, `#d0bcac` areia, `#f7a724` mel, `#ea4f88` rosa, `#b82975` framboesa, `#84c97a` folha, `#269991` turquesa, `#1d646c` petróleo, `#002d37` petróleo escuro, `#461c0c` café e `#5c5c5c` grafite.
 
-As versões escuras propostas passam em todos os critérios de contraste (WCAG): texto principal acima de 12:1; botão contra o fundo acima de 4,9:1, contra 1,78:1 no Creme claro atual. Prévia aplicada no app em 09/12/2026.
+Decisões de 09/12/2026:
+- As versões escuras usam **somente as 13 cores do catálogo** (nenhum tom novo).
+- Entram as paletas **5. Creme & Framboesa** e **6. Creme, Petróleo & Folha**.
+- A **Minimal Dark** fica, como opção extra fora do catálogo.
+
+| Família | Modo claro | Modo escuro (só catálogo) |
+|---|---|---|
+| 1. Creme & Petróleo | fundo `#fef0dd`, cards `#1d646c`, botões `#f7a724` | **"Noturno Acolhedor"**: fundo `#002d37`, cards `#1d646c`, botões `#f7a724` |
+| 2. Pêssego & Dupla Afetiva | fundo `#f8d8c1`, cards `#269991`, botões `#ea4f88` | fundo `#461c0c`, cards `#1d646c`, texto `#f8d8c1`, botões `#ea4f88` com texto `#461c0c` |
+| 3. Areia & Café | fundo `#fef0dd`, cards `#d0bcac`, botões `#269991` | fundo `#461c0c`, cards `#5c5c5c`, texto `#fef0dd`, botões `#269991` com texto `#461c0c` |
+| 5. Creme & Framboesa | fundo `#fff9f0`, cards `#84c97a`, botões `#b82975` | fundo `#002d37`, cards `#5c5c5c`, texto `#fff9f0`, botões `#ea4f88` com texto `#002d37` |
+| 6. Creme, Petróleo & Folha | fundo `#fff9f0`, cards `#1d646c`, botões `#84c97a` | fundo `#002d37`, cards `#1d646c`, texto `#fff9f0`, botões `#84c97a` |
+| Minimal Dark (fora do catálogo) | precisa de versão clara | atual |
+| Paleta personalizada | um modo só, conforme as cores escolhidas | — |
+
+Contraste (WCAG) das versões escuras: texto principal entre 10,9 e 14,0:1; texto dos cards entre 5,96 e 6,49:1. Nos botões rosa e turquesa, o máximo que o catálogo permite mantendo a cor de destaque é cerca de 4,2:1 (acima de 3:1, abaixo do ideal de 4,5:1 para texto pequeno; o Pêssego claro atual tem 3,13:1). Na paleta 6 clara, o botão verde-folha contra o fundo creme tem 1,89:1; o texto dentro dele é legível (7,42:1), mas o contorno precisa de borda ou sombra.
 
 Por que resolve: no modo Automático, o app declara `color-scheme: light dark` e troca a paleta quando o celular muda de modo. Segundo a Samsung, quando o site tem modo escuro próprio, o Samsung Internet aplica o do site em vez do algoritmo dele. No modo Claro fixo, o app declara `only light`, que é a saída documentada do Chrome.
 
 Limites: com o modo Claro fixo e o celular em modo escuro, o Samsung Internet ainda pode escurecer a página; para esse caso, mostrar uma dica no app de como desligar. Componentes que hoje dependem de `isDark` precisam ser revisados.
 
 Plano de implementação:
-- [ ] `theme.ts`: cada paleta com os papéis do modo claro e do modo escuro, a partir das mesmas cores base; unir Creme & Petróleo e Noturno Acolhedor numa família.
+- [ ] `theme.ts`: cada paleta com os papéis do modo claro e do modo escuro, só com cores do catálogo; unir Creme & Petróleo e Noturno Acolhedor numa família.
 - [ ] Preferência de modo (Claro, Escuro, Automático) no seletor de tema, com Automático como padrão.
 - [ ] `color-scheme` (meta e CSS) e `theme-color` conforme o modo efetivo; ouvir a mudança de modo do celular.
-- [ ] Versão clara do Minimal Dark e os dois modos na paleta personalizada.
+- [ ] Paletas 5 e 6 nos dois modos; versão clara do Minimal Dark; paleta personalizada com um modo só.
 - [ ] Revisar componentes que usam `isDark` e a barra de status.
 - [ ] Regressão visual cobrindo os dois modos de cada paleta.
 - [ ] Testar no Samsung Internet e no Chrome com modo escuro, e no app instalado (TWA), num Android real.
