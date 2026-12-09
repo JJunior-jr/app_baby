@@ -106,13 +106,34 @@ Relatado em 09/12/2026, testando pelo **Samsung Internet** no celular (via túne
 - **Limite importante:** segundo o próprio suporte da Samsung, não há um jeito garantido de o site desligar esse modo. Declarar `<meta name="color-scheme" content="light dark">` funciona a partir de certas versões e configurações do navegador, mas há relatos de que nem sempre resolve. O usuário pode desligar em Configurações → Labs → "Usar tema escuro do site" ou em "Forçar modo escuro em conteúdo da web".
 - **No app instalado pela Play Store (TWA) o cenário é outro:** o TWA usa o Chrome, não o Samsung Internet, então o teste definitivo deve ser feito no app instalado.
 
-Plano de correção:
-- [ ] Declarar `color-scheme` de acordo com a paleta ativa (`light` nas claras, `dark` nas escuras) e atualizar a `theme-color` com o fundo da paleta.
-- [ ] Testar no Samsung Internet com o modo escuro ligado e no Chrome com "tema escuro para sites".
-- [ ] Se o Samsung Internet continuar recolorindo, avaliar: aviso no app com o caminho para desligar, ou sugerir uma paleta escura quando o sistema estiver em modo escuro.
-- [ ] Confirmar no app instalado (TWA) num Android real.
+**Caminho escolhido (09/12/2026): modo claro e escuro dentro de cada paleta.**
+Em vez de depender do navegador respeitar a vontade do site, o app passa a ter o próprio modo escuro. O usuário escolhe a **paleta** e, separado, o **modo**: Claro, Escuro ou Automático (segue o celular). Cada paleta mantém as mesmas cores base nos mesmos papéis (60% fundo, 30% cards, 10% botões); só o fundo ganha um tom ajustado de leve onde a paleta não tem um escuro adequado.
+
+| Família | Modo claro (atual) | Modo escuro (proposta) |
+|---|---|---|
+| Creme & Petróleo | fundo `#fef0dd`, cards `#1d646c`, botões `#f7a724` | **já existe como "Noturno Acolhedor"**: fundo `#002d37`, cards `#1d646c`, botões `#f7a724` |
+| Pêssego & Dupla Afetiva | fundo `#f8d8c1`, cards `#269991`, botões `#ea4f88` | fundo `#2e1208` (café escurecido), cards `#1d646c`, textos `#f8d8c1`, botões `#ea4f88` |
+| Areia & Café | fundo `#fef0dd`, cards `#d0bcac`, botões `#269991` | fundo `#2e1208`, cards `#461c0c`, textos `#fef0dd`, botões `#269991` |
+| Minimal Dark | precisa de versão clara | atual |
+| Paleta personalizada | precisa dos dois modos | precisa dos dois modos |
+
+As versões escuras propostas passam em todos os critérios de contraste (WCAG): texto principal acima de 12:1; botão contra o fundo acima de 4,9:1, contra 1,78:1 no Creme claro atual. Prévia aplicada no app em 09/12/2026.
+
+Por que resolve: no modo Automático, o app declara `color-scheme: light dark` e troca a paleta quando o celular muda de modo. Segundo a Samsung, quando o site tem modo escuro próprio, o Samsung Internet aplica o do site em vez do algoritmo dele. No modo Claro fixo, o app declara `only light`, que é a saída documentada do Chrome.
+
+Limites: com o modo Claro fixo e o celular em modo escuro, o Samsung Internet ainda pode escurecer a página; para esse caso, mostrar uma dica no app de como desligar. Componentes que hoje dependem de `isDark` precisam ser revisados.
+
+Plano de implementação:
+- [ ] `theme.ts`: cada paleta com os papéis do modo claro e do modo escuro, a partir das mesmas cores base; unir Creme & Petróleo e Noturno Acolhedor numa família.
+- [ ] Preferência de modo (Claro, Escuro, Automático) no seletor de tema, com Automático como padrão.
+- [ ] `color-scheme` (meta e CSS) e `theme-color` conforme o modo efetivo; ouvir a mudança de modo do celular.
+- [ ] Versão clara do Minimal Dark e os dois modos na paleta personalizada.
+- [ ] Revisar componentes que usam `isDark` e a barra de status.
+- [ ] Regressão visual cobrindo os dois modos de cada paleta.
+- [ ] Testar no Samsung Internet e no Chrome com modo escuro, e no app instalado (TWA), num Android real.
 
 ### Fase 3 de UX
+- [ ] **Modo claro e escuro por paleta** (ver "Cores diferentes no celular", acima). Fazer antes do item de contraste, porque redefine os papéis das cores.
 - [ ] **Contraste das cores da paleta como texto:** laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
 - [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
 - [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
