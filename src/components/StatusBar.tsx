@@ -33,29 +33,29 @@ export const StatusBar: React.FC<StatusBarProps> = ({ onOpenOfflineSync }) => {
         }
         className={`touch-target flex items-center space-x-1 px-2 py-0.5 rounded-md border text-xs font-bold transition cursor-pointer active:scale-95 ${
           syncStatus.isSyncing
-            ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border-[var(--color-accent-subtle-border)]'
+            ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border-[var(--color-accent-subtle-border)]'
             : !syncStatus.isOnline
-            ? 'bg-[var(--color-warning-subtle)] text-[var(--color-warning)] border-[var(--color-warning)]/30'
+            ? 'bg-[var(--color-warning-subtle)] text-[var(--color-warning-fg)] border-[var(--color-warning)]/30'
             : syncStatus.pendingCount > 0
-            ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border-[var(--color-accent-subtle-border)]'
-            : 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border-[var(--color-accent-subtle-border)]'
+            ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border-[var(--color-accent-subtle-border)]'
+            : 'bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border-[var(--color-accent-subtle-border)]'
         }`}
       >
         {syncStatus.isSyncing ? (
           <>
-            <RefreshCw className="w-3 h-3 animate-spin text-[var(--color-accent)]" />
+            <RefreshCw className="w-3 h-3 animate-spin text-[var(--color-accent-fg)]" />
             <span className="leading-none">Auto-Sync</span>
           </>
         ) : !syncStatus.isOnline ? (
           <>
-            <WifiOff className="w-3 h-3 text-[var(--color-warning)]" />
+            <WifiOff className="w-3 h-3 text-[var(--color-warning-fg)]" />
             <span className="leading-none">
               Offline Plus{syncStatus.pendingCount > 0 ? ` (${syncStatus.pendingCount})` : ''}
             </span>
           </>
         ) : syncStatus.pendingCount > 0 ? (
           <>
-            <RefreshCw className="w-3 h-3 text-[var(--color-accent)] animate-spin" />
+            <RefreshCw className="w-3 h-3 text-[var(--color-accent-fg)] animate-spin" />
             <span className="leading-none">Auto-Sync ({syncStatus.pendingCount})</span>
           </>
         ) : (

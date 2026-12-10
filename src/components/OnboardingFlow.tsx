@@ -327,7 +327,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           {step === 0 && (
             <div className="space-y-5 animate-in fade-in-50 duration-200">
               <div className="space-y-2.5 pt-1">
-                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
                   <Hand className="w-6 h-6" />
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-balance text-[var(--color-text-primary)]">
@@ -421,7 +421,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                         <div className="flex items-center gap-3">
                           <Icon
                             className={`w-4 h-4 ${
-                              isSelected ? 'text-[var(--color-accent)]' : 'opacity-80'
+                              isSelected ? 'text-[var(--color-accent-fg)]' : 'opacity-80'
                             }`}
                           />
                           <span className="text-sm font-semibold">{label}</span>
@@ -447,7 +447,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           {step === 1 && (
             <div className="space-y-5 animate-in fade-in-50 duration-200">
               <div className="space-y-2.5 pt-1">
-                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
                   <Baby className="w-6 h-6" />
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-balance text-[var(--color-text-primary)]">
@@ -539,7 +539,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           {step === 2 && (
             <div className="space-y-5 animate-in fade-in-50 duration-200">
               <div className="space-y-2.5 pt-1">
-                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
                   <Heart className="w-6 h-6" />
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-balance text-[var(--color-text-primary)]">
@@ -568,7 +568,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                       <div className="flex items-center gap-3.5 min-w-0">
                         <Icon
                           className={`w-5 h-5 shrink-0 ${
-                            isSelected ? 'text-[var(--color-accent)]' : 'opacity-75'
+                            isSelected ? 'text-[var(--color-accent-fg)]' : 'opacity-75'
                           }`}
                         />
                         <div className="min-w-0">
@@ -649,7 +649,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               {/* Cartão da Primeira Vitória */}
               <div className="p-5 rounded-3xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)] shrink-0">
                     <VictoryIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -664,7 +664,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
                 {state.firstVictoryDone ? (
                   <div className="p-3.5 rounded-2xl bg-[var(--color-success-subtle)] border border-[var(--color-success)]/40 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[var(--color-success)] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[var(--color-success)] text-[var(--color-on-success)] flex items-center justify-center shrink-0">
                       <Check className="w-4 h-4 stroke-[3]" />
                     </div>
                     <div className="min-w-0">
@@ -707,7 +707,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                   <button
                     type="button"
                     onClick={() => void pwaInstallService.promptInstall()}
-                    className="min-h-[40px] px-3.5 rounded-xl text-xs font-bold border border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent-subtle)] transition whitespace-nowrap shrink-0 cursor-pointer"
+                    className="min-h-[40px] px-3.5 rounded-xl text-xs font-bold border border-[var(--color-accent)] text-[var(--color-accent-fg)] hover:bg-[var(--color-accent-subtle)] transition whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Instalar
                   </button>

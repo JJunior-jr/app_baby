@@ -191,7 +191,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
       case 'diaper':
         return <Shirt className="w-4 h-4 text-teal-400" />;
       case 'bath':
-        return <Sparkles className="w-4 h-4 text-[var(--color-accent)]" />;
+        return <Sparkles className="w-4 h-4 text-[var(--color-accent-fg)]" />;
       default:
         return <Baby className="w-4 h-4 text-purple-400" />;
     }
@@ -230,10 +230,10 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
       <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-[var(--app-card-radius)] p-4 shadow-sm relative overflow-hidden space-y-2.5">
         <div className="flex items-center justify-between text-xs font-bold relative z-10">
           <span className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-[var(--color-accent)]" />
+            <Clock className="w-4 h-4 text-[var(--color-accent-fg)]" />
             <span>Progresso da Rotina Diária</span>
           </span>
-          <span className="text-[var(--color-success)] font-extrabold font-mono tracking-tight">{progressPercent}% Concluído</span>
+          <span className="text-[var(--color-success-fg)] font-extrabold font-mono tracking-tight">{progressPercent}% Concluído</span>
         </div>
 
         {/* Bar */}
@@ -255,12 +255,12 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
         <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)] rounded-[var(--app-card-radius)] p-3.5 shadow-sm transition-all flex items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0">
-              <Smartphone className="w-5 h-5 text-[var(--color-success)]" />
+              <Smartphone className="w-5 h-5 text-[var(--color-success-fg)]" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-xs font-bold">Sincronizar com seu Celular</h3>
-                <span className="text-[var(--color-success)] text-caption font-black uppercase tracking-wider">
+                <span className="text-[var(--color-success-fg)] text-caption font-black uppercase tracking-wider">
                   Novo
                 </span>
               </div>
@@ -380,7 +380,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
             key={routine.id}
             className={`p-3.5 rounded-[var(--app-card-radius)] border transition-all flex items-center justify-between relative overflow-hidden shadow-sm ${
               routine.completed
-                ? 'bg-[var(--color-secondary)]/75 border-[var(--color-success)]/40 text-[var(--color-card-text)] opacity-85'
+                ? 'bg-[var(--color-secondary)] border-[var(--color-success)]/40 text-[var(--color-card-text)] opacity-85'
                 : 'bg-[var(--color-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-card-text)]'
             }`}
           >
@@ -393,7 +393,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 className="transition active:scale-90 cursor-pointer"
               >
                 {routine.completed ? (
-                  <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] fill-emerald-950/60" />
+                  <CheckCircle2 className="w-5 h-5 text-[var(--color-success-fg)] fill-emerald-950/60" />
                 ) : (
                   <div className="w-5 h-5 rounded-full border-2 border-[var(--color-text-muted)] hover:border-[var(--color-accent)]" />
                 )}
@@ -401,7 +401,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
 
               <div className="min-w-0">
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs font-black text-[var(--color-accent)] font-mono tracking-tight">
+                  <span className="text-xs font-black text-[var(--color-accent-fg)] font-mono tracking-tight">
                     {routine.time}
                   </span>
                   <span className={`text-sm font-bold ${routine.completed ? 'opacity-65 line-through' : ''}`}>
@@ -423,7 +423,7 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                   type="button"
                   onClick={onOpenCalendarSync}
                   title="Sincronizar este horário com o calendário do celular (Google/Outlook/Android)"
-                  className="w-8 h-8 rounded-xl bg-[var(--color-dominant)]/15 hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-[var(--color-accent)] flex items-center justify-center transition cursor-pointer active:scale-95 shadow-xs"
+                  className="w-8 h-8 rounded-xl bg-[var(--color-dominant)]/15 hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-[var(--color-accent-fg)] flex items-center justify-center transition cursor-pointer active:scale-95 shadow-xs"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                 </button>
@@ -437,10 +437,10 @@ export const RoutinesScreen: React.FC<RoutinesScreenProps> = ({
                 type="button"
                 onClick={() => toggleNotify(routine.id)}
                 title={routine.notify ? 'Alarme ativado' : 'Alarme desativado'}
-                className="p-1 text-[var(--color-card-text)]/80 hover:text-[var(--color-warning)] transition cursor-pointer"
+                className="p-1 text-[var(--color-card-text)]/80 hover:text-[var(--color-warning-fg)] transition cursor-pointer"
               >
                 {routine.notify ? (
-                  <Bell className="w-4 h-4 text-[var(--color-warning)]" />
+                  <Bell className="w-4 h-4 text-[var(--color-warning-fg)]" />
                 ) : (
                   <BellOff className="w-4 h-4 text-[var(--color-card-text)]/80" />
                 )}

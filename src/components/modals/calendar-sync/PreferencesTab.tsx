@@ -89,7 +89,7 @@ export const PreferencesTab: React.FC<PreferencesTabProps> = ({ settings, handle
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--color-card-text)]">Alarme prévio no celular:</span>
-                  <span className="text-[var(--color-accent)] font-bold">
+                  <span className="text-[var(--color-accent-fg)] font-bold">
                     {settings.reminderMinutesBefore === 0
                       ? 'No momento exato'
                       : `${settings.reminderMinutesBefore} minutos antes`}

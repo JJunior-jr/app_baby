@@ -19,7 +19,7 @@ export const EventsTab: React.FC<EventsTabProps> = ({ routineEvents, handleExpor
                 <button
                   type="button"
                   onClick={handleExportAllToAndroid}
-                  className="text-[var(--color-success)] hover:text-[var(--color-success)] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-[var(--color-success-fg)] hover:text-[var(--color-success-fg)] text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Download className="w-3 h-3" />
                   <span>Sincronizar Todos (.ics)</span>
@@ -40,7 +40,7 @@ export const EventsTab: React.FC<EventsTabProps> = ({ routineEvents, handleExpor
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[var(--color-card-text)]">{ev.title}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/40 text-xs font-mono text-[var(--color-accent)] border border-[var(--color-border)]/5">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--color-dominant)]/40 text-xs font-mono text-[var(--color-accent-fg)] border border-[var(--color-border)]/5">
                           {ev.startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} -{' '}
                           {ev.endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
@@ -53,7 +53,7 @@ export const EventsTab: React.FC<EventsTabProps> = ({ routineEvents, handleExpor
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'google')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent-fg)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Enviar para Google Calendar"
                       >
                         <span>Google</span>
@@ -62,7 +62,7 @@ export const EventsTab: React.FC<EventsTabProps> = ({ routineEvents, handleExpor
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'microsoft')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 text-[var(--color-accent-fg)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Enviar para Microsoft Outlook"
                       >
                         <span>Outlook</span>
@@ -71,7 +71,7 @@ export const EventsTab: React.FC<EventsTabProps> = ({ routineEvents, handleExpor
                       <button
                         type="button"
                         onClick={() => handleOpenSingleEvent(ev, 'android')}
-                        className="px-2 py-1 rounded-lg bg-[var(--color-success)]/30 hover:bg-[var(--color-success)]/50 text-[var(--color-success)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-[var(--color-success)]/30 hover:bg-[var(--color-success)]/50 text-[var(--color-success-fg)] text-xs font-bold transition flex items-center gap-1 cursor-pointer"
                         title="Abrir no Calendário do Android"
                       >
                         <span>Android (.ics)</span>

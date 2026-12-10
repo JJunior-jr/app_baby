@@ -229,7 +229,7 @@ export default function App() {
           {guestSession && (
             <div className="px-3.5 py-2 bg-[var(--color-secondary)] border-b border-[var(--color-accent)]/40 flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 min-w-0">
-                <Shield className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                <Shield className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" />
                 <span className="text-[var(--color-card-text)]/80 truncate">
                   Convidado: <strong className="text-[var(--color-card-text)]">{guestSession.tokenLabel}</strong> · {guestSession.tokenCode}
                 </span>

@@ -49,7 +49,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
       case 'fralda':
         return <Shirt className="w-4 h-4 text-teal-300" />;
       default:
-        return <Clock className="w-4 h-4 text-[var(--color-accent)]" />;
+        return <Clock className="w-4 h-4 text-[var(--color-accent-fg)]" />;
     }
   };
 
@@ -68,7 +68,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
       {/* Main 3 Daily Metrics */}
       <section className="grid grid-cols-3 gap-2.5">
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-[var(--color-warning)]">
+          <div className="flex items-center gap-1.5 text-[var(--color-warning-fg)]">
             <Moon className="w-4 h-4" />
             <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Sono</span>
           </div>
@@ -78,7 +78,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
         </div>
 
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
+          <div className="flex items-center gap-1.5 text-[var(--color-accent-fg)]">
             <Baby className="w-4 h-4" />
             <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Mamadas</span>
           </div>
@@ -88,7 +88,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
         </div>
 
         <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-[var(--color-accent)]">
+          <div className="flex items-center gap-1.5 text-[var(--color-accent-fg)]">
             <Shirt className="w-4 h-4" />
             <span className="text-xs font-semibold text-[var(--color-card-text)]/80">Fraldas</span>
           </div>
@@ -108,7 +108,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
               className="bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] rounded-2xl p-3.5 text-left flex items-center justify-between cursor-pointer transition"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent-fg)] shrink-0">
                   <Images className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -118,7 +118,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-[var(--color-accent)] shrink-0 ml-2">Abrir</span>
+              <span className="text-xs font-semibold text-[var(--color-accent-fg)] shrink-0 ml-2">Abrir</span>
             </button>
           )}
 
@@ -129,7 +129,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
               className="bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] rounded-2xl p-3.5 text-left flex items-center justify-between cursor-pointer transition"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent-fg)] shrink-0">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -137,7 +137,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
                   <p className="text-xs text-[var(--color-card-text)]/70">Visualizar linha do tempo</p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-[var(--color-accent)] shrink-0 ml-2">Ver</span>
+              <span className="text-xs font-semibold text-[var(--color-accent-fg)] shrink-0 ml-2">Ver</span>
             </button>
           )}
 
@@ -148,7 +148,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
               className="bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] rounded-2xl p-3.5 text-left flex items-center justify-between cursor-pointer transition"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[var(--color-success)]/20 border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success)] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-success)]/20 border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success-fg)] shrink-0">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -156,7 +156,7 @@ export const DailySummaryGuestScreen: React.FC<DailySummaryGuestScreenProps> = (
                   <p className="text-xs text-[var(--color-card-text)]/70">Horários previstos do dia</p>
                 </div>
               </div>
-              <span className="text-xs font-semibold text-[var(--color-success)] shrink-0 ml-2">Abrir</span>
+              <span className="text-xs font-semibold text-[var(--color-success-fg)] shrink-0 ml-2">Abrir</span>
             </button>
           )}
         </section>

@@ -198,6 +198,54 @@ export function isColorDark(hexColor: string): boolean {
   return yiq < 140;
 }
 
+// ── Contraste: destaque usado como texto ─────────────────────────────
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+}
+function luminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+export function contrastRatio(a: string, b: string): number {
+  const x = luminance(a);
+  const y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function mixHex(a: string, b: string, t: number): string {
+  const ca = hexToRgb(a);
+  const cb = hexToRgb(b);
+  return '#' + ca.map((v, i) => Math.round(v + (cb[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+/**
+ * Devolve a cor `fg` ajustada para ser legível sobre `bg` (padrão WCAG AA, 4,5:1).
+ * Mantém o tom: só escurece ou clareia o mínimo necessário.
+ */
+export function readableOn(fg: string, bg: string, target = 4.5): string {
+  if (!/^#[0-9a-f]{6}$/i.test(fg) || !/^#[0-9a-f]{6}$/i.test(bg)) return fg;
+  if (contrastRatio(fg, bg) >= target) return fg;
+  let best: { color: string; t: number } | null = null;
+  for (const end of ['#000000', '#ffffff']) {
+    for (let step = 1; step <= 20; step++) {
+      const t = step / 20;
+      const c = mixHex(fg, end, t);
+      if (contrastRatio(c, bg) >= target) {
+        if (!best || t < best.t) best = { color: c, t };
+        break;
+      }
+    }
+  }
+  if (best) return best.color;
+  return contrastRatio('#000000', bg) > contrastRatio('#ffffff', bg) ? '#000000' : '#ffffff';
+}
+/** Cores de status fixas (iguais às de index.css). */
+const STATUS_COLORS = { success: '#10b981', warning: '#f59e0b', danger: '#ef4444' } as const;
+
+const isLightSurface = (hex: string) => /^#[0-9a-f]{6}$/i.test(hex) && luminance(hex) > 0.4;
+
 export const DEFAULT_PALETTES: PaletteTheme[] = [
   // 1. CREME SUAVE & PETRÓLEO (Recomendada)
   {
@@ -814,6 +862,18 @@ export const themeService = {
     root.style.setProperty('--color-accent', palette.accent);
     root.style.setProperty('--color-accent-hover', palette.accentHover);
     root.style.setProperty('--color-accent-border', palette.accentBorder || palette.accent);
+    // Destaque e cores de status como texto: uma versão legível para cada superfície.
+    const surfaces = { base: palette.dominant, card: palette.secondary, elevated: palette.secondaryElevated };
+    const textColors = { accent: palette.accent, ...STATUS_COLORS };
+    for (const [name, color] of Object.entries(textColors)) {
+      for (const [surface, bg] of Object.entries(surfaces)) {
+        root.style.setProperty(`--color-${name}-fg-${surface}`, readableOn(color, bg));
+      }
+    }
+    // Tom (claro/escuro) de cada superfície, usado pelo CSS para escurecer ícones claros.
+    root.setAttribute('data-tone-base', isLightSurface(palette.dominant) ? 'light' : 'dark');
+    root.setAttribute('data-tone-card', isLightSurface(palette.secondary) ? 'light' : 'dark');
+    root.setAttribute('data-tone-elevated', isLightSurface(palette.secondaryElevated) ? 'light' : 'dark');
     root.style.setProperty('--color-accent-text', palette.accentText);
 
     // 2. Apply Typography Variable

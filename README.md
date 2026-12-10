@@ -144,8 +144,8 @@ Plano de implementação:
 
 ### Fase 3 de UX
 - [x] **Modo claro e escuro por paleta** (ver "Cores diferentes no celular", acima). Fazer antes do item de contraste, porque redefine os papéis das cores.
-- [ ] **Contraste das paletas claras antigas:** em Pêssego & Dupla Afetiva e Areia Orgânica & Café o texto dos cards e do botão fica perto de 3,1:1; o botão mel do Creme & Petróleo quase some no creme (1,8:1). Avaliar junto com o item abaixo.
-- [ ] **Contraste das cores da paleta como texto:** laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
+- [ ] **Contraste das paletas claras antigas (cores da própria paleta):** em Pêssego & Dupla Afetiva e Areia Orgânica & Café o texto dos cards e do botão fica perto de 3,1:1; o botão mel do Creme & Petróleo quase some no creme (1,8:1). Avaliar junto com o item abaixo.
+- [x] **Contraste das cores da paleta como texto** (feito: `--color-accent-fg` e equivalentes de status, calculados por superfície; ícones claros escurecem só em superfície clara; texto abaixo de 3:1 caiu de 105 para 24 casos na auditoria): laranja, verde e amarelo sobre creme ou teal ficam entre 1,6 e 2,7 (WCAG). Possível solução: tokens de "texto de destaque" calculados para contraste mínimo. Incluir os ícones da playlist de ruído branco, que usam tons claros fixos (`text-sky-300`, `text-violet-300` etc., em `whiteNoiseAudio.ts`) e tendem a ficar fracos na paleta clara.
 - [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
 - [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
 - [x] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.

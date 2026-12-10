@@ -108,7 +108,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
     if (name.includes('Comeu') || icon === 'utensils') return <Utensils className="w-5 h-5 text-purple-300" />;
     if (name.includes('Fralda') || icon === 'shirt') return <Shirt className="w-5 h-5 text-teal-300" />;
     if (name.includes('Sono') || icon === 'moon') return <Moon className="w-5 h-5 text-indigo-300" />;
-    if (name.includes('Tommy') || icon === 'target') return <Target className="w-5 h-5 text-[var(--color-accent)]" />;
+    if (name.includes('Tommy') || icon === 'target') return <Target className="w-5 h-5 text-[var(--color-accent-fg)]" />;
     return <Smile className="w-5 h-5 text-purple-300" />;
   };
 
@@ -249,7 +249,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
             <h1 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight flex items-center gap-1.5">
               <span>Gerenciar Atividades & Lembretes</span>
               {activeRemindersCount > 0 && (
-                <span className="text-[var(--color-accent)] text-xs font-bold">
+                <span className="text-[var(--color-accent-fg)] text-xs font-bold">
                   ({activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''})
                 </span>
               )}
@@ -263,7 +263,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
         {/* Guidance Banner */}
         <div className="px-5 pt-3 shrink-0">
           <div className="bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] rounded-[var(--app-card-radius)] p-3 flex items-start space-x-2.5">
-            <div className="w-7 h-7 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent)] mt-0.5">
+            <div className="w-7 h-7 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-center shrink-0 text-[var(--color-accent-fg)] mt-0.5">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="text-xs opacity-90 leading-relaxed">
@@ -318,18 +318,18 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           {act.name}
                         </h3>
                         {act.isDefault ? (
-                          <span className="text-caption font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
+                          <span className="text-caption font-extrabold px-1.5 py-0.5 rounded bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border border-[var(--color-accent-subtle-border)] shrink-0">
                             PADRÃO
                           </span>
                         ) : (
-                          <span className="text-caption font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent)] shrink-0">
+                          <span className="text-caption font-medium px-1.5 py-0.5 rounded bg-[var(--color-accent)]/30 text-[var(--color-accent-fg)] shrink-0">
                             PERSONALIZADA
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 mt-0.5 text-xs min-w-0">
                         {isEnabled ? (
-                          <span className="text-[var(--color-success)] font-bold flex items-center gap-1 truncate">
+                          <span className="text-[var(--color-success-fg)] font-bold flex items-center gap-1 truncate">
                             <BellRing className="w-3 h-3 shrink-0" />
                             <span className="truncate">A cada {formatMinutesHuman(currentMinutes)}</span>
                             <ChevronDown
@@ -360,7 +360,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           })
                         }
                         title="Excluir atividade"
-                        className="p-1.5 text-[var(--color-danger)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30 rounded-xl transition shrink-0 cursor-pointer"
+                        className="p-1.5 text-[var(--color-danger-fg)] hover:text-[var(--color-danger-fg)] hover:bg-[var(--color-danger)]/30 rounded-xl transition shrink-0 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4 stroke-[2]" />
                       </button>
@@ -393,7 +393,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                     {/* Header of Interval Section */}
                     <div className="flex items-center justify-between text-xs pt-1">
                       <span className="font-bold flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                        <Clock className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                         <span>Intervalo da Notificação:</span>
                       </span>
                       <span className="text-xs opacity-75 font-medium">
@@ -421,7 +421,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                             <span className="text-xs">{preset.label}</span>
                             {isRecommended && (
                               <span className={`text-caption font-extrabold tracking-tight whitespace-nowrap ${
-                                isSelected ? 'opacity-90' : 'text-[var(--color-warning)]'
+                                isSelected ? 'opacity-90' : 'text-[var(--color-warning-fg)]'
                               }`}>
                                 ★ Recomendado
                               </span>
@@ -474,7 +474,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                           
                           {/* Live hours conversion */}
                           <div className="flex-1 text-right">
-                            <span className="text-[var(--color-accent)] text-xs font-bold">
+                            <span className="text-[var(--color-accent-fg)] text-xs font-bold">
                               = {formatMinutesHuman(reminderConfig.customMinutes || 60)}
                             </span>
                           </div>
@@ -504,9 +504,9 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
 
                     {/* Pediatric Objective / Purpose Callout */}
                     <div className="bg-[var(--color-dominant)]/15 border border-[var(--color-border)] rounded-xl p-2.5 flex items-start space-x-2">
-                      <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning)] shrink-0 mt-0.5" />
+                      <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning-fg)] shrink-0 mt-0.5" />
                       <div className="text-xs opacity-85 leading-snug">
-                        <span className="font-bold text-[var(--color-warning)]">Objetivo da notificação: </span>
+                        <span className="font-bold text-[var(--color-warning-fg)]">Objetivo da notificação: </span>
                         {reminderConfig.objectiveExplanation ||
                           'Garante acompanhamento regular dos horários e mantém a rotina previsível para a criança.'}
                       </div>
@@ -517,7 +517,7 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleTestAlert(act)}
-                        className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-[var(--color-accent)] text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-[var(--color-accent-fg)] text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
                       >
                         <Bell className="w-3.5 h-3.5" />
                         <span>Testar notificação de {act.name}</span>

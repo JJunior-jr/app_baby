@@ -213,7 +213,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
 
           {/* Explanatory Rule Banner 60/30/10 */}
           <div className="p-3 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-accent)]/20 text-xs text-[var(--color-card-text)]/80 space-y-2">
-            <div className="flex items-center justify-between text-[var(--color-accent)] font-bold">
+            <div className="flex items-center justify-between text-[var(--color-accent-fg)] font-bold">
               <div className="flex items-center space-x-2">
                 <Palette className="w-4 h-4" />
                 <span>Harmonia 60 / 30 / 10 & Escolha Livre</span>
@@ -231,7 +231,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 <span className="block text-xs text-[var(--color-card-text)]/80 font-medium">Fundo Dominante</span>
               </div>
               <div className="p-2 rounded-xl bg-[var(--color-secondary-elevated)] border border-[var(--color-border)]/10 gooey-card-hover cursor-default">
-                <span className="block text-xs font-black text-[var(--color-accent)]">30%</span>
+                <span className="block text-xs font-black text-[var(--color-accent-fg)]">30%</span>
                 <span className="block text-xs text-[var(--color-card-text)]/80 font-medium">Cards & Estrutura</span>
               </div>
               <div className="p-2 rounded-xl bg-[var(--color-accent)] border border-[var(--color-accent)] gooey-card-hover cursor-default">
@@ -256,7 +256,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                 }}
                 className="touch-target text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] flex items-center gap-1 cursor-pointer transition px-2.5 py-1 rounded-lg gooey-btn"
               >
-                <Layers className="w-3 h-3 text-[var(--color-accent)]" />
+                <Layers className="w-3 h-3 text-[var(--color-accent-fg)]" />
                 <span>{palettes.some((p) => isCardExpanded(p.id)) ? 'Recolher todos' : 'Expandir todos'}</span>
               </button>
             </div>
@@ -296,7 +296,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                           </span>
                         )}
                         {isSelected && (
-                          <Check className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" title="Ativa" />
+                          <Check className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" title="Ativa" />
                         )}
                       </div>
 
@@ -429,7 +429,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                             />
                             60% Fundo:
                           </span>
-                          <span className="font-mono text-[var(--color-accent)] font-semibold text-xs">{p.dominant}</span>
+                          <span className="font-mono text-[var(--color-accent-fg)] font-semibold text-xs">{p.dominant}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -450,7 +450,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success-fg)]" />}
                               </button>
                             );
                           })}
@@ -467,7 +467,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                             />
                             30% Cards & Estrutura:
                           </span>
-                          <span className="font-mono text-[var(--color-accent)] font-semibold text-xs">{p.secondary}</span>
+                          <span className="font-mono text-[var(--color-accent-fg)] font-semibold text-xs">{p.secondary}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -488,7 +488,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success-fg)]" />}
                               </button>
                             );
                           })}
@@ -505,7 +505,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                             />
                             10% Botão / CTA:
                           </span>
-                          <span className="font-mono text-[var(--color-accent)] font-semibold text-xs">{p.accent}</span>
+                          <span className="font-mono text-[var(--color-accent-fg)] font-semibold text-xs">{p.accent}</span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {p.colors.map((c, idx) => {
@@ -526,7 +526,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                                   style={{ backgroundColor: c.hex }}
                                 />
                                 <span className="truncate max-w-[65px]">{c.name}</span>
-                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success)]" />}
+                                {isRoleActive && <Check className="w-2 h-2 text-[var(--color-success-fg)]" />}
                               </button>
                             );
                           })}
@@ -598,11 +598,11 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
             }}
           >
             <div className="flex items-center justify-between">
-              <span className="text-caption font-extrabold uppercase tracking-wider text-[var(--color-accent)] flex items-center gap-1.5">
+              <span className="text-caption font-extrabold uppercase tracking-wider text-[var(--color-accent-fg)] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Fonte Ativa: {currentFont.name}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/15 text-[var(--color-accent)] text-xs font-bold border border-[var(--color-accent)]/30">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--color-accent)]/15 text-[var(--color-accent-fg)] text-xs font-bold border border-[var(--color-accent)]/30">
                 {currentFont.category}
               </span>
             </div>
@@ -663,7 +663,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     </div>
 
                     {isSelected ? (
-                      <span className="text-xs font-extrabold text-[var(--color-accent)] flex items-center gap-1">
+                      <span className="text-xs font-extrabold text-[var(--color-accent-fg)] flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" />
                         Em uso
                       </span>
@@ -684,7 +684,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
                     style={{ fontFamily: font.family }}
                   >
                     <span className="text-[var(--color-card-text)] font-bold">{font.sample}</span>
-                    <span className="text-[var(--color-accent)] text-xs font-semibold">13:35 (BR)</span>
+                    <span className="text-[var(--color-accent-fg)] text-xs font-semibold">13:35 (BR)</span>
                   </div>
                 </div>
               );
@@ -700,10 +700,10 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           <div className="p-3.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
-                <Box className="w-4 h-4 text-[var(--color-accent)]" />
+                <Box className="w-4 h-4 text-[var(--color-accent-fg)]" />
                 Arredondamento dos Cantos (Cards & Botões)
               </span>
-              <span className="text-xs text-[var(--color-accent)] font-mono font-bold">
+              <span className="text-xs text-[var(--color-accent-fg)] font-mono font-bold">
                 {currentRadius.name}
               </span>
             </div>
@@ -742,10 +742,10 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           <div className="p-3.5 rounded-2xl bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
-                <SunMedium className="w-4 h-4 text-[var(--color-warning)]" />
+                <SunMedium className="w-4 h-4 text-[var(--color-warning-fg)]" />
                 Intensidade de Brilho dos Medidores (Glow)
               </span>
-              <span className="text-xs text-[var(--color-warning)] font-mono font-bold">
+              <span className="text-xs text-[var(--color-warning-fg)] font-mono font-bold">
                 {currentGlow.name}
               </span>
             </div>
@@ -785,7 +785,7 @@ export const ThemeSelector: React.FC<ThemeSelectorProps> = ({
           {/* Preview Completo ao Vivo */}
           <div className="p-3 rounded-2xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/10 space-y-2 gooey-card-hover">
             <span className="text-xs font-bold text-[var(--color-card-text)]/80 flex items-center gap-1">
-              <Layers className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+              <Layers className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
               Prévia do Layout Customizado
             </span>
             <div

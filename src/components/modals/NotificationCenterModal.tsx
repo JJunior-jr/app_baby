@@ -142,8 +142,8 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         {/* Header */}
         <div className="px-5 pt-5 pb-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-secondary)]/60">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
-              <BellRing className="w-5 h-5 text-[var(--color-accent)] animate-pulse" />
+            <div className="w-10 h-10 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
+              <BellRing className="w-5 h-5 text-[var(--color-accent-fg)] animate-pulse" />
             </div>
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] leading-tight">
@@ -169,18 +169,18 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           <div
             className={`p-4 rounded-2xl border transition-all ${
               permission === 'granted'
-                ? 'bg-[var(--color-success)]/15 border-[var(--color-success)]/40 text-[var(--color-success)]'
+                ? 'bg-[var(--color-success)]/15 border-[var(--color-success)]/40 text-[var(--color-success-fg)]'
                 : permission === 'denied'
-                ? 'bg-[var(--color-danger)]/15 border-[var(--color-danger)]/40 text-[var(--color-danger)]'
-                : 'bg-[var(--color-warning)]/15 border-[var(--color-warning)]/40 text-[var(--color-warning)]'
+                ? 'bg-[var(--color-danger)]/15 border-[var(--color-danger)]/40 text-[var(--color-danger-fg)]'
+                : 'bg-[var(--color-warning)]/15 border-[var(--color-warning)]/40 text-[var(--color-warning-fg)]'
             }`}
           >
             <div className="flex items-start justify-between">
               <div className="flex items-start space-x-2.5">
                 {permission === 'granted' ? (
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 text-[var(--color-success)] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 text-[var(--color-success-fg)] shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 mt-0.5 text-[var(--color-warning)] shrink-0" />
+                  <AlertCircle className="w-4 h-4 mt-0.5 text-[var(--color-warning-fg)] shrink-0" />
                 )}
                 <div>
                   <h4 className="font-bold text-sm text-[var(--color-text-primary)]">
@@ -215,7 +215,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   onClick={handleTestNotification}
                   className="px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] font-semibold text-xs flex items-center space-x-1.5 transition active:scale-95 cursor-pointer"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                  <Volume2 className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                   <span>{testSent ? 'Enviando Alerta...' : 'Testar Notificação Agora'}</span>
                 </button>
               )}
@@ -226,7 +226,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[var(--color-text-primary)] text-xs uppercase tracking-wider flex items-center space-x-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                 <span>Atalhos Rápidos de Alarme</span>
               </span>
               <div className="flex items-center space-x-1 bg-[var(--color-secondary)] border border-[var(--color-border)] p-0.5 rounded-lg">
@@ -268,11 +268,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="text-base">💤</span>
-                    <span className="text-xs font-bold text-[var(--color-accent)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-bold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
                       +45 min
                     </span>
                   </div>
-                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent)] transition">
+                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent-fg)] transition">
                     Fim de Soneca
                   </span>
                   <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Janela padrão 45m</span>
@@ -293,11 +293,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="text-base">🌙</span>
-                    <span className="text-xs font-bold text-[var(--color-accent)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-bold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
                       +1h 30m
                     </span>
                   </div>
-                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent)] transition">
+                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent-fg)] transition">
                     Soneca Longa
                   </span>
                   <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Ciclo duplo 90m</span>
@@ -318,11 +318,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="text-base">🍼</span>
-                    <span className="text-xs font-bold text-[var(--color-accent)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-bold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/20 px-1.5 py-0.5 rounded">
                       +2h 30m
                     </span>
                   </div>
-                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent)] transition">
+                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-accent-fg)] transition">
                     Próxima Mamada
                   </span>
                   <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Intervalo de leite</span>
@@ -343,11 +343,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="text-base">🧷</span>
-                    <span className="text-xs font-bold text-[var(--color-warning)] bg-[var(--color-warning)]/20 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-bold text-[var(--color-warning-fg)] bg-[var(--color-warning)]/20 px-1.5 py-0.5 rounded">
                       +2 horas
                     </span>
                   </div>
-                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-warning)] transition">
+                  <span className="font-bold text-[var(--color-card-text)] text-xs group-hover:text-[var(--color-warning-fg)] transition">
                     Troca de Fralda
                   </span>
                   <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Checagem de higiene</span>
@@ -417,14 +417,14 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[var(--color-text-primary)] text-xs uppercase tracking-wider flex items-center space-x-1.5">
-                <Clock className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                <Clock className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                 <span>Alarmes Ativos ({pendingReminders.length})</span>
               </span>
               {reminders.length > 0 && (
                 <button
                   type="button"
                   onClick={() => notificationService.clearAllReminders()}
-                  className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] transition"
+                  className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-danger-fg)] transition"
                 >
                   Limpar todos
                 </button>
@@ -454,7 +454,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                           {reminder.title}
                         </h5>
                         <div className="flex items-center space-x-2 mt-0.5">
-                          <span className="text-xs text-[var(--color-accent)] font-bold">
+                          <span className="text-xs text-[var(--color-accent-fg)] font-bold">
                             {formatCountdown(reminder.targetTimestamp)}
                           </span>
                           <span className="text-xs text-[var(--color-card-text)]/60">· Som & Vibração</span>
@@ -465,7 +465,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                       type="button"
                       onClick={() => notificationService.cancelReminder(reminder.id)}
                       title="Cancelar este alarme"
-                      className="w-7 h-7 rounded-lg bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/20 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] flex items-center justify-center transition cursor-pointer"
+                      className="w-7 h-7 rounded-lg bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/20 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger-fg)] flex items-center justify-center transition cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

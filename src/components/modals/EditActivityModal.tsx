@@ -180,7 +180,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
       case 'comeu':
         return <Utensils className="w-5 h-5 text-rose-400" />;
       default:
-        return <Sparkles className="w-5 h-5 text-[var(--color-accent)]" />;
+        return <Sparkles className="w-5 h-5 text-[var(--color-accent-fg)]" />;
     }
   };
 
@@ -206,7 +206,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                 <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight">
                   Editar Atividade
                 </h2>
-                <span className="text-caption font-extrabold uppercase tracking-wider text-[var(--color-accent)]">
+                <span className="text-caption font-extrabold uppercase tracking-wider text-[var(--color-accent-fg)]">
                   · {activity.type}
                 </span>
               </div>
@@ -259,7 +259,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
           <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-[var(--color-accent)]" />
+                <Calendar className="w-3 h-3 text-[var(--color-accent-fg)]" />
                 <span>Data</span>
               </label>
               <input
@@ -273,7 +273,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
             <div>
               <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[var(--color-accent)]" />
+                <Clock className="w-3 h-3 text-[var(--color-accent-fg)]" />
                 <span>Horário</span>
               </label>
               <input
@@ -305,7 +305,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
             <div>
               <label className="block text-caption font-bold text-[var(--color-text-secondary)] uppercase tracking-wider mb-1 flex items-center gap-1">
-                <User className="w-3 h-3 text-[var(--color-accent)]" />
+                <User className="w-3 h-3 text-[var(--color-accent-fg)]" />
                 <span>Responsável</span>
               </label>
               <input
@@ -343,7 +343,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {activity.type === 'sono' && (
             <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] space-y-2.5">
-              <span className="text-xs font-bold text-[var(--color-warning)] block">
+              <span className="text-xs font-bold text-[var(--color-warning-fg)] block">
                 Detalhes do Sono
               </span>
               <div className="flex items-center justify-between">
@@ -366,7 +366,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
                   type="checkbox"
                   checked={isInProgress}
                   onChange={(e) => setIsInProgress(e.target.checked)}
-                  className="rounded border-[var(--color-border)] text-[var(--color-accent)] focus:ring-[var(--color-accent)]"
+                  className="rounded border-[var(--color-border)] text-[var(--color-accent-fg)] focus:ring-[var(--color-accent)]"
                 />
                 <span>Bebê ainda dormindo (Em andamento)</span>
               </label>
@@ -375,7 +375,7 @@ export const EditActivityModal: React.FC<EditActivityModalProps> = ({
 
           {activity.type === 'fralda' && (
             <div className="bg-[var(--color-secondary)] text-[var(--color-card-text)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] space-y-2">
-              <span className="text-xs font-bold text-[var(--color-accent)] block">
+              <span className="text-xs font-bold text-[var(--color-accent-fg)] block">
                 Tipo de Fralda
               </span>
               <div className="grid grid-cols-3 gap-1.5">

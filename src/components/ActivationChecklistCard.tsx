@@ -40,7 +40,7 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
       {/* Header & Progress Bar */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)] shrink-0">
             <Award className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -91,7 +91,7 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
               <span
                 className={`w-5 h-5 rounded-full flex items-center justify-center border shrink-0 ${
                   item.done
-                    ? 'bg-[var(--color-success)] border-[var(--color-success)] text-white'
+                    ? 'bg-[var(--color-success)] border-[var(--color-success)] text-[var(--color-on-success)]'
                     : 'border-[var(--color-border)]'
                 }`}
               >
@@ -123,7 +123,7 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
           <button
             type="button"
             onClick={() => void pwaInstallService.promptInstall()}
-            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-subtle)] text-[var(--color-accent)] text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Instalar app no dispositivo (PWA)</span>

@@ -260,7 +260,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4.5 no-scrollbar">
           {/* Heading */}
           <section className="flex items-center gap-3.5 pt-1">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
               <Utensils className="w-7 h-7" />
             </div>
             <div>
@@ -304,7 +304,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                   setFilterByTyped(false);
                   setIsDropdownOpen((prev) => !prev);
                 }}
-                className="text-xs font-semibold text-[var(--color-accent)] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[var(--color-accent-fg)] hover:underline cursor-pointer"
               >
                 Lista de {MEAL_LABELS[mealType]} ({currentCount})
               </button>
@@ -418,7 +418,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                             type="button"
                             aria-label={`Remover ${item.name} da lista`}
                             onClick={(e) => handleDeleteSavedFood(e, item.id)}
-                            className="p-2 mr-1 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] hover:bg-[var(--color-dominant)]/30 transition shrink-0 cursor-pointer"
+                            className="p-2 mr-1 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-danger-fg)] hover:bg-[var(--color-dominant)]/30 transition shrink-0 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -456,7 +456,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                             ))}
                           </div>
                         </div>
-                        <span className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] shrink-0">
+                        <span className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border border-[var(--color-accent-subtle-border)] shrink-0">
                           + {MEAL_LABELS[mealType]}
                         </span>
                       </button>
@@ -473,7 +473,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                         handleSaveFoodToCatalog();
                         setIsDropdownOpen(false);
                       }}
-                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-subtle-border)] hover:opacity-90 transition cursor-pointer"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border border-[var(--color-accent-subtle-border)] hover:opacity-90 transition cursor-pointer"
                     >
                       <BookmarkPlus className="w-3.5 h-3.5" />
                       <span>Salvar &ldquo;{foodName.trim()}&rdquo; na lista de {MEAL_LABELS[mealType]}</span>
@@ -490,7 +490,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                   <>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[var(--color-card-text)] flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                        <Check className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
                         <span>
                           {justSavedToast
                             ? 'Salvo na lista suspensa!'
@@ -552,7 +552,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
                             onClick={() => handleToggleDraftMeal(m)}
                             className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition cursor-pointer border ${
                               active
-                                ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border-[var(--color-accent-subtle-border)]'
+                                ? 'bg-[var(--color-accent-subtle)] text-[var(--color-accent-fg)] border-[var(--color-accent-subtle-border)]'
                                 : 'bg-[var(--color-dominant)]/50 text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)]'
                             }`}
                           >

@@ -85,7 +85,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
         className={`${className} min-h-[44px] ${error ? 'border-[var(--color-danger)]' : ''}`}
       />
       {error && (
-        <span id={errorId} role="alert" className="text-xs font-semibold leading-snug text-[var(--color-danger)]">
+        <span id={errorId} role="alert" className="text-xs font-semibold leading-snug text-[var(--color-danger-fg)]">
           {error}
         </span>
       )}

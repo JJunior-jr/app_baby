@@ -313,7 +313,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
       return {
         label: 'Fralda Limpa & Seca',
         badge: 'Confortável',
-        textColor: 'text-[var(--color-success)]',
+        textColor: 'text-[var(--color-success-fg)]',
         borderColor: 'border-[var(--color-success)]/40',
         bgColor: 'bg-[var(--color-success)]/15',
         glowColor: 'rgba(16, 185, 129, 0.5)',
@@ -325,7 +325,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
       return {
         label: 'Hora de Verificar',
         badge: 'Checar Umidade',
-        textColor: 'text-[var(--color-warning)]',
+        textColor: 'text-[var(--color-warning-fg)]',
         borderColor: 'border-[var(--color-warning)]/40',
         bgColor: 'bg-[var(--color-warning)]/15',
         glowColor: 'rgba(245, 158, 11, 0.5)',
@@ -337,7 +337,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
       return {
         label: 'Troca Recomendada',
         badge: 'Intervalo Ideal',
-        textColor: 'text-[var(--color-warning)]',
+        textColor: 'text-[var(--color-warning-fg)]',
         borderColor: 'border-[var(--color-warning)]/40',
         bgColor: 'bg-[var(--color-warning)]/15',
         glowColor: 'rgba(249, 115, 22, 0.6)',
@@ -348,7 +348,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
     return {
       label: 'Trocar Imediatamente',
       badge: 'Evitar Assaduras',
-      textColor: 'text-[var(--color-danger)]',
+      textColor: 'text-[var(--color-danger-fg)]',
       borderColor: 'border-[var(--color-danger)]/50',
       bgColor: 'bg-[var(--color-danger)]/20',
       glowColor: 'rgba(244, 63, 94, 0.7)',
@@ -527,7 +527,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             }`}
           >
             {/* Top Label */}
-            <span className="text-xs sm:text-sm font-semibold text-[var(--color-accent)] tracking-wide mb-0.5">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--color-accent-fg)] tracking-wide mb-0.5">
               Última troca de fralda
             </span>
 
@@ -542,7 +542,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
               >
                 {hours.toString().padStart(2, '0')}h {mins.toString().padStart(2, '0')}m
               </span>
-              <span className="block text-caption text-[var(--color-accent)] font-bold uppercase tracking-widest mt-0.5">
+              <span className="block text-caption text-[var(--color-accent-fg)] font-bold uppercase tracking-widest mt-0.5">
                 desde a última troca
               </span>
             </div>
@@ -570,17 +570,17 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             isControlsExpanded ? 'mt-1 mb-0.5' : 'mt-1.5 mb-1.5'
           }`}
         >
-          <span className="text-[var(--color-accent)] flex items-center gap-1">
+          <span className="text-[var(--color-accent-fg)] flex items-center gap-1">
             <Droplets className="w-3 h-3" /> {counts24h.xixi}
           </span>
           <span className="opacity-40">·</span>
-          <span className="text-[var(--color-warning)] flex items-center gap-1">
+          <span className="text-[var(--color-warning-fg)] flex items-center gap-1">
             <Sparkles className="w-3 h-3" /> {counts24h.coco}
           </span>
           {counts24h.ambos > 0 && (
             <>
               <span className="opacity-40">·</span>
-              <span className="text-[var(--color-success)] flex items-center gap-1">
+              <span className="text-[var(--color-success-fg)] flex items-center gap-1">
                 <Crown className="w-3 h-3" /> {counts24h.ambos}
               </span>
             </>
@@ -615,7 +615,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                 <span className="text-xs opacity-75 font-normal">
                   · Expandir
                 </span>
-                <ChevronUp className="w-3.5 h-3.5 text-[var(--color-accent)] group-hover:translate-y-[-1px] transition-transform" />
+                <ChevronUp className="w-3.5 h-3.5 text-[var(--color-accent-fg)] group-hover:translate-y-[-1px] transition-transform" />
               </button>
             </motion.div>
           ) : (
@@ -681,7 +681,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                   className="p-2.5 h-[84px] rounded-xl flex flex-col items-center justify-between text-center transition-all duration-150 active:scale-95 cursor-pointer bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] shadow-sm group select-none"
                 >
                   <div className="h-5 flex items-center justify-center space-x-1.5 w-full text-center">
-                    <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)] group-hover:scale-110 transition-transform" />
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning-fg)] group-hover:scale-110 transition-transform" />
                     <span className="text-caption font-bold uppercase tracking-tight">
                       Cocô
                     </span>
@@ -710,7 +710,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                     }`}
                   >
                     <div className="h-5 flex items-center justify-center space-x-1.5 w-full text-center">
-                      <Crown className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                      <Crown className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                       <span className="text-caption font-bold uppercase tracking-tight">
                         Ambos
                       </span>
@@ -739,7 +739,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                       >
                         <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-2 mb-2.5">
                           <div className="flex items-center space-x-2">
-                            <Crown className="w-4 h-4 text-[var(--color-accent)]" />
+                            <Crown className="w-4 h-4 text-[var(--color-accent-fg)]" />
                             <div>
                               <h4 className="text-xs font-bold">Opções da Troca</h4>
                               <p className="text-xs opacity-80">Ações rápidas e detalhes</p>
@@ -757,19 +757,19 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                           className="w-full mb-2 p-2.5 rounded-xl bg-[var(--color-accent)]/30 hover:bg-[var(--color-accent)]/50 border border-[var(--color-accent)]/40 text-left flex items-center justify-between transition cursor-pointer active:scale-98"
                         >
                           <div className="flex items-center space-x-2.5">
-                            <Crown className="w-4 h-4 text-[var(--color-accent)]" />
+                            <Crown className="w-4 h-4 text-[var(--color-accent-fg)]" />
                             <div>
                               <span className="text-xs font-bold block">Registrar Ambos</span>
                               <span className="text-xs opacity-80">Xixi e cocô juntos</span>
                             </div>
                           </div>
-                          <Check className="w-4 h-4 text-[var(--color-accent)]" />
+                          <Check className="w-4 h-4 text-[var(--color-accent-fg)]" />
                         </button>
 
                         {/* Option 2: Anti-rash cream toggle */}
                         <div className="mb-2.5 p-2.5 rounded-xl bg-[var(--color-dominant)]/15 border border-[var(--color-border)] flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <ShieldCheck className="w-4 h-4 text-[var(--color-success)]" />
+                            <ShieldCheck className="w-4 h-4 text-[var(--color-success-fg)]" />
                             <div>
                               <span className="text-xs font-semibold block">
                                 Pomada antiassaduras
@@ -803,7 +803,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
                           }}
                           className="w-full py-2 px-3 rounded-xl bg-[var(--color-dominant)]/15 hover:bg-[var(--color-dominant)]/25 border border-[var(--color-border)] text-xs font-bold flex items-center justify-center space-x-1.5 transition active:scale-95 cursor-pointer"
                         >
-                          <Edit3 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                          <Edit3 className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                           <span>Detalhar Cor, Consistência e Notas</span>
                         </button>
                       </motion.div>
@@ -837,8 +837,8 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
               isSleeping
                 ? 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
                 : isDaytime
-                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-warning)]'
-                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
+                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-warning-fg)]'
+                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent-fg)]'
             }`}
           >
             <div className="flex flex-col items-center justify-center">
@@ -863,7 +863,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isNursingActive
                 ? 'bg-[var(--color-accent)]/80 hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
-                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent-fg)]'
             }`}
           >
             <Baby className={`w-5 h-5 ${isNursingActive ? 'text-white' : 'text-pink-300'}`} />
@@ -875,7 +875,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
             type="button"
             onClick={onOpenFormulaDrawer}
             title="Registrar Mamadeira"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent-fg)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Milk className="w-5 h-5 text-cyan-300" />
           </button>
@@ -886,7 +886,7 @@ export const DiaperGaugeView: React.FC<DiaperGaugeViewProps> = ({
               type="button"
               onClick={onOpenMealModal}
               title="Registrar Alimentação / Comeu"
-              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent-fg)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
             >
               <Utensils className="w-5 h-5 text-rose-400" />
             </button>

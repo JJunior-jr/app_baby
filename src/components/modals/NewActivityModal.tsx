@@ -110,10 +110,10 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
           {/* Activity Name with Floating Label */}
           <section className="pt-1">
             <div className="relative bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] border-2 border-[var(--color-accent)] p-3.5 flex items-center space-x-3 shadow-sm">
-              <label className="absolute -top-2.5 left-4 bg-[var(--color-dominant)] px-2 text-xs font-medium text-[var(--color-accent)] tracking-tight rounded">
+              <label className="absolute -top-2.5 left-4 bg-[var(--color-dominant)] px-2 text-xs font-medium text-[var(--color-accent-fg)] tracking-tight rounded">
                 Nome da Atividade
               </label>
-              <Pencil className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <Pencil className="w-4 h-4 text-[var(--color-accent-fg)] shrink-0" />
               <input
                 type="text"
                 value={name}
@@ -138,7 +138,7 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
                     : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)]/75 hover:opacity-90'
                 }`}
               >
-                <Clock className={`w-7 h-7 mb-2 ${type === 'time' ? 'text-[var(--color-accent)]' : 'text-[var(--color-card-text)]/70'}`} />
+                <Clock className={`w-7 h-7 mb-2 ${type === 'time' ? 'text-[var(--color-accent-fg)]' : 'text-[var(--color-card-text)]/70'}`} />
                 <span className="text-sm font-bold text-[var(--color-card-text)]">Com Tempo</span>
                 <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Início/Fim</span>
               </button>
@@ -153,7 +153,7 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
                     : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)]/75 hover:opacity-90'
                 }`}
               >
-                <Touchpad className={`w-7 h-7 mb-2 ${type === 'instant' ? 'text-[var(--color-accent)]' : 'text-[var(--color-card-text)]/70'}`} />
+                <Touchpad className={`w-7 h-7 mb-2 ${type === 'instant' ? 'text-[var(--color-accent-fg)]' : 'text-[var(--color-card-text)]/70'}`} />
                 <span className="text-sm font-bold text-[var(--color-card-text)]">Instantânea</span>
                 <span className="text-xs text-[var(--color-card-text)]/70 mt-0.5">Único Clique</span>
               </button>

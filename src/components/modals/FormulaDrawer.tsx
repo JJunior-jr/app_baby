@@ -82,7 +82,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)]">
+            <div className="w-10 h-10 rounded-xl bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent-fg)]">
               <Milk className="w-5 h-5" />
             </div>
             <div>
@@ -157,7 +157,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
               <span className="text-3xl font-black text-[var(--color-card-text)] tracking-tight font-mono">
                 {offeredMl}
               </span>
-              <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
+              <span className="text-xs font-bold text-[var(--color-accent-fg)] ml-1.5 uppercase">ml</span>
               <span className="block text-xs text-[var(--color-card-text)]/70">
                 {lastOfferedMl !== null && offeredMl === lastOfferedMl ? 'mesmo volume da última mamadeira' : 'volume preparado'}
               </span>
@@ -198,7 +198,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         {/* SECTION 2: Quanto sobrou na mamadeira (Mesmo padrão!) */}
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-[var(--color-accent)] flex items-center gap-1.5">
+            <label className="text-xs font-bold text-[var(--color-accent-fg)] flex items-center gap-1.5">
               <span>2. Quanto sobrou na mamadeira?</span>
               <span className="text-xs text-[var(--color-text-secondary)] font-normal">(sobra)</span>
             </label>
@@ -212,7 +212,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent-fg)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -221,7 +221,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
               <span className="text-3xl font-black text-[var(--color-card-text)] tracking-tight font-mono">
                 {safeLeftover}
               </span>
-              <span className="text-xs font-bold text-[var(--color-accent)] ml-1.5 uppercase">ml</span>
+              <span className="text-xs font-bold text-[var(--color-accent-fg)] ml-1.5 uppercase">ml</span>
               <span className="block text-xs text-[var(--color-card-text)]/70">
                 {safeLeftover === 0 ? 'Nada sobrou (tomou tudo!)' : 'restante descartado / guardado'}
               </span>
@@ -230,7 +230,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
             <button
               type="button"
               onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
+              className="w-9 h-9 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 text-[var(--color-accent-fg)] flex items-center justify-center transition active:scale-95 border border-[var(--color-accent)]/30"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -262,7 +262,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
         <div className="mt-4 bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-3.5 space-y-2 text-[var(--color-card-text)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-lg bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 flex items-center justify-center text-[var(--color-accent)]">
+              <div className="w-8 h-8 rounded-lg bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 flex items-center justify-center text-[var(--color-accent-fg)]">
                 <Milk className="w-4 h-4" />
               </div>
               <div>
@@ -270,18 +270,18 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
                   Total consumido pelo bebê
                 </span>
                 <span className="text-base font-extrabold text-[var(--color-card-text)]">
-                  {consumedMl} ml <span className="text-[var(--color-accent)] text-sm font-bold">({consumedPercentage}%)</span>
+                  {consumedMl} ml <span className="text-[var(--color-accent-fg)] text-sm font-bold">({consumedPercentage}%)</span>
                 </span>
               </div>
             </div>
 
             {safeLeftover === 0 ? (
-              <span className="text-[var(--color-success)] text-xs font-extrabold flex items-center gap-1">
+              <span className="text-[var(--color-success-fg)] text-xs font-extrabold flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 100% Ingerido
               </span>
             ) : (
-              <span className="text-[var(--color-warning)] text-xs font-bold">
+              <span className="text-[var(--color-warning-fg)] text-xs font-bold">
                 Sobrou {safeLeftover} ml
               </span>
             )}
@@ -304,7 +304,7 @@ export const FormulaDrawer: React.FC<FormulaDrawerProps> = ({
           <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/70 pt-0.5">
             <span>Ofertado: <b className="text-[var(--color-card-text)]">{offeredMl} ml</b></span>
             <span>Sobrou: <b className="text-[var(--color-card-text)]">{safeLeftover} ml</b></span>
-            <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl} ml</b></span>
+            <span>Bebido: <b className="text-[var(--color-success-fg)]">{consumedMl} ml</b></span>
           </div>
         </div>
 

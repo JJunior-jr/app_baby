@@ -137,10 +137,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <div>
                       <div className="flex items-center space-x-1.5">
                         <span className="text-sm font-bold text-[var(--color-card-text)]">{currentUser?.name || 'Papai'}</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
                       </div>
                       <span className="text-xs text-[var(--color-card-text)]/70 block">{currentUser?.email || 'jacsonsajr.study@gmail.com'}</span>
-                      <span className="text-xs text-[var(--color-accent)] font-medium mt-0.5 block">
+                      <span className="text-xs text-[var(--color-accent-fg)] font-medium mt-0.5 block">
                         Bebê: {resolvedBaby.name} · Role: {currentUser?.role || 'admin_parent'}
                       </span>
                     </div>
@@ -149,7 +149,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="button"
                     onClick={handleLogout}
                     title="Sair da conta"
-                    className="p-2 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] transition cursor-pointer"
+                    className="p-2 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger-fg)] transition cursor-pointer"
                   >
                     <LogOut className="w-5 h-5" />
                   </button>
@@ -168,7 +168,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                             onClose();
                             onOpenOnboarding();
                           }}
-                          className="text-xs font-bold text-[var(--color-accent)] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-bold text-[var(--color-accent-fg)] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Sparkles className="w-3 h-3" />
                           <span>Editar guia inicial</span>
@@ -204,13 +204,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <section className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[var(--color-text-secondary)] flex items-center space-x-1.5">
-                    <Key className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                    <Key className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
                     <span>Token JWT Ativo (Bearer)</span>
                   </span>
                   <button
                     type="button"
                     onClick={copyToken}
-                    className="text-xs text-[var(--color-accent)] hover:underline flex items-center space-x-1 cursor-pointer"
+                    className="text-xs text-[var(--color-accent-fg)] hover:underline flex items-center space-x-1 cursor-pointer"
                   >
                     {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? 'Copiado!' : 'Copiar'}</span>
@@ -225,7 +225,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {parsedToken && (
                 <section className="space-y-2">
                   <span className="text-xs font-bold text-[var(--color-text-secondary)]">Payload Decodificado (Claims):</span>
-                  <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-success)]">
+                  <div className="bg-[var(--color-secondary)] p-3 rounded-[var(--app-card-radius)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-success-fg)]">
                     <pre className="overflow-x-auto whitespace-pre-wrap text-xs">
                       {JSON.stringify(parsedToken.payload, null, 2)}
                     </pre>
@@ -244,7 +244,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <span className="font-bold text-[var(--color-card-text)] block">Proteção de Rotas com FastAPI:</span>
                 <p className="text-xs text-[var(--color-card-text)]/75">
                   Todas as requisições de atividades e agendamentos incluem automaticamente o header{' '}
-                  <code className="bg-[var(--color-dominant)] px-1 py-0.5 rounded text-[var(--color-accent)] font-mono text-xs">
+                  <code className="bg-[var(--color-dominant)] px-1 py-0.5 rounded text-[var(--color-accent-fg)] font-mono text-xs">
                     Authorization: Bearer &lt;token&gt;
                   </code>
                   , garantindo isolamento total por usuário e bebê.
@@ -280,7 +280,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onClose();
                     onOpenGuestTokenEntry();
                   }}
-                  className="w-full py-3 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-accent)] flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-accent-fg)] flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <Key className="w-3.5 h-3.5" />
                   <span>Entrar com Token de Convidado (Avós / Babá)</span>

@@ -153,7 +153,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         {/* Header with Title and Close */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent)]">
+            <div className="w-8 h-8 rounded-xl bg-[var(--color-accent-subtle)] border border-[var(--color-accent-subtle-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
               <CalendarIcon className="w-4 h-4" />
             </div>
             <div>
@@ -261,7 +261,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                     : item.isCurrentMonth
                     ? 'text-[var(--color-text-primary)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-card-text)] active:scale-95'
                     : 'text-[var(--color-text-secondary)]/50 hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-secondary)]/40'
-                } ${isToday && !isSelected ? 'border border-[var(--color-accent)] font-bold text-[var(--color-accent)]' : ''}`}
+                } ${isToday && !isSelected ? 'border border-[var(--color-accent)] font-bold text-[var(--color-accent-fg)]' : ''}`}
               >
                 <span className="text-xs leading-none">{item.dayNum}</span>
 
@@ -308,10 +308,10 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
               className="w-full py-2.5 px-3 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm active:scale-[0.99]"
             >
               <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-[var(--color-success)] shrink-0" />
+                <Smartphone className="w-4 h-4 text-[var(--color-success-fg)] shrink-0" />
                 <span className="text-left">Sincronizar com Agenda do Celular</span>
               </div>
-              <span className="text-xs text-[var(--color-accent)] font-semibold">
+              <span className="text-xs text-[var(--color-accent-fg)] font-semibold">
                 Google • Outlook • Android
               </span>
             </button>

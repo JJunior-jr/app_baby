@@ -160,10 +160,10 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
     Icon: React.ComponentType<{ className?: string }>;
     iconColor: string;
   }> = [
-    { id: 'ruim', label: 'Ruim', Icon: Frown, iconColor: 'text-[var(--color-danger)]' },
-    { id: 'regular', label: 'Regular', Icon: Meh, iconColor: 'text-[var(--color-warning)]' },
-    { id: 'bom', label: 'Bom', Icon: Smile, iconColor: 'text-[var(--color-success)]' },
-    { id: 'excelente', label: 'Excelente', Icon: Sparkles, iconColor: 'text-[var(--color-accent)]' },
+    { id: 'ruim', label: 'Ruim', Icon: Frown, iconColor: 'text-[var(--color-danger-fg)]' },
+    { id: 'regular', label: 'Regular', Icon: Meh, iconColor: 'text-[var(--color-warning-fg)]' },
+    { id: 'bom', label: 'Bom', Icon: Smile, iconColor: 'text-[var(--color-success-fg)]' },
+    { id: 'excelente', label: 'Excelente', Icon: Sparkles, iconColor: 'text-[var(--color-accent-fg)]' },
   ];
 
   return (
@@ -187,7 +187,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
           onClick={handleSave}
           className={`w-full py-3.5 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] cursor-pointer ${
             isRegisteredGreen || isInProgress
-              ? 'bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-card-text)] border border-[var(--color-success)]/50'
+              ? 'bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-on-success)] border border-[var(--color-success)]/50'
               : 'hover:opacity-95'
           }`}
           style={{
@@ -387,8 +387,8 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
             <div
               className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
                 isPlayingWhiteNoise
-                  ? 'bg-[var(--color-danger)]/15 border-[var(--color-danger)]/35 text-[var(--color-danger)]'
-                  : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)] text-[var(--color-accent)]'
+                  ? 'bg-[var(--color-danger)]/15 border-[var(--color-danger)]/35 text-[var(--color-danger-fg)]'
+                  : 'bg-[var(--color-dominant)]/15 border-[var(--color-border)] text-[var(--color-accent-fg)]'
               }`}
             >
               {renderWhiteNoiseIcon(isPlayingWhiteNoise ? currentTrack.id : 'rain', 'w-5 h-5')}
@@ -399,7 +399,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
                   Ruído Branco & Playlist
                 </span>
                 {isPlayingWhiteNoise && (
-                  <span className="text-caption px-1.5 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success)] font-bold uppercase shrink-0">
+                  <span className="text-caption px-1.5 py-0.5 rounded bg-[var(--color-success)]/20 text-[var(--color-success-fg)] font-bold uppercase shrink-0">
                     Tocando
                   </span>
                 )}
