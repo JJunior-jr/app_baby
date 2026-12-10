@@ -47,7 +47,7 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
             <h3 className="text-sm font-bold text-[var(--color-card-text)] truncate">
               {milestoneTitle}
             </h3>
-            <p className="text-xs text-[var(--color-text-secondary)]">
+            <p className="text-xs text-[var(--color-card-text)]/80">
               Painel {percent}% completo · {completedCount} de {items.length} passos
             </p>
           </div>
@@ -56,7 +56,7 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
           type="button"
           onClick={onDismiss}
           aria-label="Dispensar checklist de primeiros passos"
-          className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-card-text)] hover:bg-[var(--color-dominant)]/25 transition cursor-pointer shrink-0"
+          className="p-1.5 rounded-lg text-[var(--color-card-text)]/80 hover:text-[var(--color-card-text)] hover:bg-[var(--color-dominant)]/25 transition cursor-pointer shrink-0"
           title="Ocultar por agora"
         >
           <X className="w-4 h-4" />
@@ -83,8 +83,8 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
             onClick={() => onActionStep(item.id)}
             className={`w-full min-h-[48px] px-3 py-2.5 rounded-xl border flex items-center justify-between gap-2.5 text-left transition cursor-pointer ${
               item.done
-                ? 'bg-[var(--color-dominant)]/30 border-[var(--color-border)] opacity-80'
-                : 'bg-[var(--color-dominant)]/60 border-[var(--color-border)] hover:border-[var(--color-accent)]'
+                ? 'bg-[var(--color-secondary)] border-[var(--color-border)]'
+                : 'bg-[var(--color-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent)]'
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -100,18 +100,18 @@ export const ActivationChecklistContent: React.FC<ActivationChecklistContentProp
               <div className="min-w-0">
                 <span
                   className={`text-xs font-bold block truncate ${
-                    item.done ? 'line-through text-[var(--color-text-secondary)]' : 'text-[var(--color-card-text)]'
+                    item.done ? 'line-through text-[var(--color-card-text)]/80' : 'text-[var(--color-card-text)]'
                   }`}
                 >
                   {item.title}
                 </span>
-                <span className="text-[11px] text-[var(--color-text-secondary)] block truncate">
+                <span className="text-caption text-[var(--color-card-text)]/80 block truncate">
                   {item.done ? item.rewardLabel : item.subtitle}
                 </span>
               </div>
             </div>
             {!item.done && (
-              <ChevronRight className="w-4 h-4 text-[var(--color-text-secondary)] shrink-0" />
+              <ChevronRight className="w-4 h-4 text-[var(--color-card-text)]/80 shrink-0" />
             )}
           </button>
         ))}
