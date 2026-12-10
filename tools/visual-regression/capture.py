@@ -1,10 +1,11 @@
-"""Captura telas do app com relógio congelado e animações desligadas.
+"""Captura telas do app com relógio congelado, animações desligadas e onboarding concluído.
 Uso: python3 capture.py <porta> <pasta_saida>"""
 import sys, os, re, datetime
 from playwright.sync_api import sync_playwright
 FIXED = datetime.datetime(2026, 12, 7, 21, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
 NOANIM = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}"
-SEED = """(()=>{const k='baby_john_activities_v2';const l=JSON.parse(localStorage.getItem(k)||'[]');l.slice(0,4).forEach((a,i)=>{a.dateStr='2026-12-07';a.timestamp='2026-12-07T1'+i+':00:00';a.timeStr='1'+i+':00'});localStorage.setItem(k,JSON.stringify(l));})()"""
+SEED = """(()=>{const k='baby_john_activities_v2';const l=JSON.parse(localStorage.getItem(k)||'[]');l.slice(0,4).forEach((a,i)=>{a.dateStr='2026-12-07';a.timestamp='2026-12-07T1'+i+':00:00';a.timeStr='1'+i+':00'});localStorage.setItem(k,JSON.stringify(l));
+localStorage.setItem('baby_john_onboarding_v1',JSON.stringify({status:'completed',currentStep:0,userName:'Ana',relationship:'mae',babyName:'John',babyBirthDate:'2026-08-07',babyGender:'masculino',focusAreas:['sono','amamentacao'],firstVictoryDone:true}));})()"""
 def screens(pg):
     tab = lambda n: pg.get_by_label(n, exact=True).first.click()
     def lista():
@@ -26,16 +27,24 @@ def screens(pg):
     yield "modal-fralda", lambda: pg.get_by_label("Diário", exact=True).first.click() or pg.wait_for_timeout(500) or pg.get_by_label("Registrar nova atividade").click() or pg.wait_for_timeout(400) or pg.get_by_label("Fralda: registrar com detalhes").click()
     yield "modal-refeicao", lambda: sheet("Comeu")
     yield "drawer-formula", lambda: (lista(), pg.locator("[title=\"Escolher fórmula em drawer\"]:visible, [aria-label=\"Escolher fórmula em drawer\"]:visible").first.click())
+    def abrir_item(item):
+        # O menu de Configurações é um acordeão: abre as seções até o item ficar visível.
+        alvo = pg.get_by_text(item, exact=True)
+        for secao in ["Central & Alertas", "Aparência", "Sistema", "Família & Pacotes"]:
+            if alvo.count() and alvo.first.is_visible(): break
+            cab = pg.get_by_text(re.compile("^" + re.escape(secao) + "$", re.I))
+            if cab.count(): cab.first.click(); pg.wait_for_timeout(350)
+        alvo.first.click()
     def menu(item=None):
         lista(); pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(); pg.wait_for_timeout(500)
-        if item: pg.get_by_text(item, exact=True).first.click()
+        if item: abrir_item(item)
     yield "configuracoes", lambda: menu()
     yield "notificacoes", lambda: menu("Notificações")
     yield "tema-cores", lambda: menu("Cores 60/30/10")
     yield "calendario", lambda: menu("Calendário")
     yield "calendario-rotina", lambda: (menu("Calendário"), pg.wait_for_timeout(500), pg.get_by_role("button", name=re.compile(r"^Rotina")).first.click())
     yield "calendario-alarmes", lambda: (menu("Calendário"), pg.wait_for_timeout(500), pg.get_by_role("button", name=re.compile(r"^Alarmes")).first.click())
-    yield "lembretes", lambda: (lista(), pg.locator("[title=\"Abrir Menu Lateral de Configurações\"]:visible").first.click(), pg.wait_for_timeout(400), pg.get_by_text("Lembretes", exact=True).first.click())
+    yield "lembretes", lambda: menu("Lembretes")
 if __name__ == '__main__':
     port, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
