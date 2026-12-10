@@ -3,7 +3,7 @@
  * Cache de assets estáticos offline, notificações em segundo plano e ciclo de vida.
  */
 
-const CACHE_NAME = 'babyjohn-v2';
+const CACHE_NAME = 'babyjohn-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -36,35 +36,54 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Estratégia de Fetch: Stale-While-Revalidate para navegação offline fluida
+// Estratégia de fetch
+// - Páginas (navegação) e arquivos sem hash: rede primeiro, cache só se estiver offline.
+//   Assim uma versão nova aparece no próximo carregamento, e não uma depois.
+// - Arquivos do build com hash no nome (/assets/*): cache primeiro, porque nunca mudam.
+// - Servidor de desenvolvimento do Vite (/src, /node_modules, /@vite...): sem cache.
+const DEV_PREFIXES = ['/@vite', '/@react-refresh', '/@fs', '/@id', '/src/', '/node_modules/'];
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  if (DEV_PREFIXES.some((p) => url.pathname.startsWith(p))) return;
 
-  // Ignorar requisições do Vite Dev Server HMR ou APIs externas dinâmicas
-  if (url.pathname.startsWith('/@vite') || url.pathname.startsWith('/@react-refresh')) {
+  const isHashedAsset = url.pathname.startsWith('/assets/');
+
+  if (isHashedAsset) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then(
+          (cached) =>
+            cached ||
+            fetch(event.request).then((res) => {
+              if (res && res.status === 200 && res.type === 'basic') cache.put(event.request, res.clone());
+              return res;
+            })
+        )
+      )
+    );
     return;
   }
 
   event.respondWith(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.match(event.request).then((cachedResponse) => {
-        const fetchPromise = fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() => {
-            // Se estiver offline e sem rede, retorna resposta cached ou o index.html da SPA
-            return cachedResponse || caches.match('/index.html') || caches.match('/');
-          });
-
-        return cachedResponse || fetchPromise;
-      });
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(event.request).then(
+          (cached) =>
+            cached ||
+            (event.request.mode === 'navigate' ? caches.match('/index.html').then((r) => r || caches.match('/')) : undefined)
+        )
+      )
   );
 });
 
