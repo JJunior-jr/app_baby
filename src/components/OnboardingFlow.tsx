@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Baby,
   Calendar,
@@ -16,8 +16,6 @@ import {
   Users,
 } from 'lucide-react';
 import { AVATAR_CATALOG, AvatarDisplay, DEFAULT_AVATAR_ID } from '../services/avatars';
-import { getAvatarVideo } from '../config/kidAvatars';
-import { VideoInterlude } from './VideoInterlude';
 import {
   BabyGender,
   FocusAreaId,
@@ -133,10 +131,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   onFinish,
   onSkip,
 }) => {
-  // Vídeo do mascote em tela cheia (ver src/config/kidAvatars.ts → videos).
-  const [interlude, setInterlude] = useState<{ src: string; poster?: string; label: string; onDone: () => void } | null>(null);
-  // Avatar cujo vídeo de escolha já tocou (não repete ao voltar e avançar de novo).
-  const playedChoiceVideoFor = useRef<string | null>(null);
   const [state, setState] = useState<OnboardingState>(() => {
     const saved = onboardingService.getState();
     return {
@@ -248,39 +242,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     }
   };
 
-  const completeAndEnter = () => {
+  const handleCompleteAndEnter = () => {
     syncProfileToApp();
     onboardingService.completeOnboarding();
     onFinish(state.focusAreas);
-  };
-
-  const handleCompleteAndEnter = () => {
-    const video = getAvatarVideo(state.avatarId, 'onboardingEnd');
-    if (!video) return completeAndEnter();
-    syncProfileToApp();
-    setInterlude({
-      ...video,
-      label: 'Vídeo de boas-vindas',
-      onDone: () => {
-        setInterlude(null);
-        completeAndEnter();
-      },
-    });
-  };
-
-  /** Avança da etapa do avatar; se o mascote escolhido tiver vídeo, toca antes. */
-  const handleContinue = () => {
-    const video = step === 0 ? getAvatarVideo(state.avatarId, 'afterChoice') : null;
-    if (!video || playedChoiceVideoFor.current === state.avatarId) return goToStep(step + 1);
-    playedChoiceVideoFor.current = state.avatarId;
-    setInterlude({
-      ...video,
-      label: 'Vídeo do mascote escolhido',
-      onDone: () => {
-        setInterlude(null);
-        goToStep(1);
-      },
-    });
   };
 
   const babyDisplayName = state.babyName.trim() || 'bebê';
@@ -757,7 +722,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           {step < 3 ? (
             <button
               type="button"
-              onClick={handleContinue}
+              onClick={() => goToStep(step + 1)}
               className="w-full min-h-[48px] py-3.5 px-4 rounded-2xl text-sm font-bold shadow-md transition active:scale-[0.99] cursor-pointer"
               style={{
                 backgroundColor: 'var(--color-accent)',
@@ -792,9 +757,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
           )}
         </footer>
       </div>
-      {interlude && (
-        <VideoInterlude src={interlude.src} poster={interlude.poster} label={interlude.label} onDone={interlude.onDone} />
-      )}
     </div>
   );
 };
