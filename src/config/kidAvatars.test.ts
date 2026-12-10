@@ -34,9 +34,19 @@ describe('vídeos dos avatares', () => {
     }
   });
 
-  it('a coruja tem os dois vídeos e quem não tem vídeo recebe null', () => {
-    expect(getAvatarVideo('kid_coruja', 'afterChoice')?.src).toMatch(/coruja-escolha\.mp4$/);
-    expect(getAvatarVideo('kid_coruja', 'onboardingEnd')?.src).toMatch(/coruja-final\.mp4$/);
-    expect(getAvatarVideo('kid_coelho', 'afterChoice')).toBeNull();
+  it('quem não tem vídeo configurado recebe null e URLs seguem a pasta pública', () => {
+    for (const a of KID_AVATARS) {
+      if (!a.videos?.afterChoice) {
+        expect(getAvatarVideo(a.id, 'afterChoice')).toBeNull();
+      } else {
+        expect(getAvatarVideo(a.id, 'afterChoice')?.src).toContain(a.videos.afterChoice.src);
+      }
+      if (!a.videos?.onboardingEnd) {
+        expect(getAvatarVideo(a.id, 'onboardingEnd')).toBeNull();
+      } else {
+        expect(getAvatarVideo(a.id, 'onboardingEnd')?.src).toContain(a.videos.onboardingEnd.src);
+      }
+    }
+    expect(getAvatarVideo('id-inexistente', 'afterChoice')).toBeNull();
   });
 });

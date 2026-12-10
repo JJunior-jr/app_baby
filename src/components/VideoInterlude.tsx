@@ -1,90 +1,103 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Volume2, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX, X } from 'lucide-react';
 
 interface VideoInterludeProps {
   src: string;
   poster?: string;
-  /** Texto para leitores de tela. */
   label: string;
-  /** Chamado quando o vídeo termina, é pulado ou não consegue tocar. */
   onDone: () => void;
 }
 
-/**
- * Vídeo em tela cheia entre etapas (ex.: mascote escolhido no onboarding).
- * Tenta tocar com som; se o navegador bloquear, toca sem som e mostra "Ativar som".
- */
-export const VideoInterlude: React.FC<VideoInterludeProps> = ({ src, poster, label, onDone }) => {
-  const ref = useRef<HTMLVideoElement>(null);
-  const done = useRef(false);
-  const [muted, setMuted] = useState(false);
+export const VideoInterlude: React.FC<VideoInterludeProps> = ({
+  src,
+  poster,
+  label,
+  onDone,
+}) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const doneRef = useRef(false);
+  const [isMuted, setIsMuted] = useState(false);
 
-  const finish = () => {
-    if (done.current) return;
-    done.current = true;
+  const finish = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
     onDone();
-  };
+  }, [onDone]);
 
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    v.play().catch(() => {
-      v.muted = true;
-      setMuted(true);
-      v.play().catch(finish);
-    });
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && finish();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        finish();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [finish]);
 
-  return createPortal(
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        el.muted = true;
+        setIsMuted(true);
+        el.play().catch(() => {
+          // If playback is still blocked, keep poster/skip button visible.
+        });
+      });
+    }
+  }, [src]);
+
+  const toggleMute = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const nextMuted = !el.muted;
+    el.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
+  return (
     <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={label}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black"
     >
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        playsInline
-        preload="auto"
-        onEnded={finish}
-        onError={finish}
-        className="w-full h-full object-contain"
-      />
-      <div className="absolute top-0 inset-x-0 flex justify-end gap-2 p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        {muted && (
+      <div className="relative w-full max-w-[430px] h-full max-h-[100dvh] flex items-center justify-center overflow-hidden bg-black">
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          playsInline
+          autoPlay
+          muted={isMuted}
+          onEnded={finish}
+          onError={finish}
+          aria-label={label}
+          className="w-full h-full object-contain"
+        />
+
+        <div className="absolute top-4 right-4 flex items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              const v = ref.current;
-              if (!v) return;
-              v.muted = false;
-              setMuted(false);
-              void v.play();
-            }}
-            className="touch-target inline-flex items-center gap-1.5 rounded-full bg-black/60 text-white text-sm font-bold px-4 py-2 border border-white/30 cursor-pointer"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Ativar som' : 'Silenciar vídeo'}
+            className="min-w-[44px] min-h-[44px] rounded-full bg-black/60 text-white border border-white/20 flex items-center justify-center hover:bg-black/80 transition cursor-pointer"
           >
-            <Volume2 className="w-4 h-4" aria-hidden="true" />
-            Ativar som
+            {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
           </button>
-        )}
-        <button
-          type="button"
-          onClick={finish}
-          aria-label="Pular vídeo"
-          className="touch-target inline-flex items-center gap-1.5 rounded-full bg-black/60 text-white text-sm font-bold px-4 py-2 border border-white/30 cursor-pointer"
-        >
-          Pular
-          <X className="w-4 h-4" aria-hidden="true" />
-        </button>
+
+          <button
+            type="button"
+            onClick={finish}
+            className="min-h-[44px] px-4 rounded-full bg-black/60 text-white border border-white/20 text-xs font-bold flex items-center gap-1.5 hover:bg-black/80 transition cursor-pointer"
+          >
+            <span>Pular</span>
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
-    </div>,
-    document.body
+    </div>
   );
 };

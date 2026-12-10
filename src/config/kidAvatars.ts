@@ -35,15 +35,7 @@ export interface AvatarVideoFile {
 export const KID_AVATARS: KidAvatarConfig[] = [
   { id: 'kid_coelho', label: 'Coelho', file: 'coelho.webp' },
   { id: 'kid_ovelha', label: 'Ovelha', file: 'ovelha.webp' },
-  {
-    id: 'kid_coruja',
-    label: 'Coruja',
-    file: 'coruja.webp',
-    videos: {
-      afterChoice: { src: 'coruja-escolha.mp4', poster: 'coruja-escolha.jpg' },
-      onboardingEnd: { src: 'coruja-final.mp4', poster: 'coruja-final.jpg' },
-    },
-  },
+  { id: 'kid_coruja', label: 'Coruja', file: 'coruja.webp' },
   { id: 'kid_porquinho', label: 'Porquinho', file: 'porquinho.webp' },
   { id: 'kid_girafa', label: 'Girafa', file: 'girafa.webp' },
   { id: 'kid_cavalo', label: 'Cavalo', file: 'cavalo.webp' },
