@@ -106,7 +106,6 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
   const [quickOffered, setQuickOffered] = useState<number>(120);
   const [quickLeftover, setQuickLeftover] = useState<number>(0);
   const [isAdjust24hOpen, setIsAdjust24hOpen] = useState(false);
-  const [customMinutesInput, setCustomMinutesInput] = useState('');
   const [centerDisplayMode, setCenterDisplayMode] = useState<'24h' | 'mamadeira'>('24h');
   const [bottle24hMl, setBottle24hMl] = useState<number>(() => {
     try {
@@ -155,28 +154,6 @@ export const BreastfeedingGaugeView: React.FC<BreastfeedingGaugeViewProps> = ({
   const popoverRef = useRef<HTMLDivElement>(null);
   const bottomPopoverRef = useRef<HTMLDivElement>(null);
   const adjustRef = useRef<HTMLDivElement>(null);
-
-  const handleApplyCustomMinutes = (multiplier: 1 | -1) => {
-    const mins = parseInt(customMinutesInput, 10);
-    if (isNaN(mins) || mins <= 0) return;
-    if (onAdjust24hNursingSeconds) {
-      onAdjust24hNursingSeconds(mins * 60 * multiplier);
-    }
-    setCustomMinutesInput('');
-    setIsAdjust24hOpen(false);
-  };
-
-  const handleSetExactTotalMinutes = () => {
-    const mins = parseInt(customMinutesInput, 10);
-    if (isNaN(mins) || mins < 0) return;
-    const targetSeconds = mins * 60;
-    const diff = targetSeconds - total24hNursingSeconds;
-    if (onAdjust24hNursingSeconds) {
-      onAdjust24hNursingSeconds(diff);
-    }
-    setCustomMinutesInput('');
-    setIsAdjust24hOpen(false);
-  };
 
   // Close popovers when clicking outside
   useEffect(() => {

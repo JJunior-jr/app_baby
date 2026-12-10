@@ -78,7 +78,6 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
 }) => {
   // Sleep time adjustment state
   const [isAdjustSleepOpen, setIsAdjustSleepOpen] = useState(false);
-  const [customMinutesInput, setCustomMinutesInput] = useState('');
   const adjustRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
