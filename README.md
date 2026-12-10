@@ -86,6 +86,39 @@ tools/
 
 ## Pendências
 
+### Quebra do layout no timer do ruído branco
+
+- No momento em que escolhe um dos tempo o de '60m' quebra o layout e fica pra fora do card (player principal)do que esta tocando
+
+### Dados do header mockados
+
+- O header que simula as infos de um mobile estão mockados? verificar quais daquelas infos são necessárias para o app e quais foram criadas para simular um mobile
+
+### Vídeos dos mascotes mais imersivos
+
+- Hoje os vídeos abrem como algo à parte do app (tela cheia, fundo preto). A ideia é que aconteçam **dentro do ambiente do app**, com a identidade visual e a interface ao redor.
+- Exemplo: no vídeo da escolha, em vez da corujinha sorrir num fundo branco, ela deveria aparecer no fundo do próprio app e sorrir ali, como se estivesse dentro dele, e não um vídeo que rolou depois de um gatilho.
+
+**Protótipo (10/12/2026):** [`docs/prototipos/prototipo-coruja.html`](docs/prototipos/prototipo-coruja.html) (abrir no Chrome/Edge) e [imagem dos dois modelos](docs/prototipos/prototipo-coruja-modelos.png). Usa a risada real com o fundo removido (vídeo WebM com transparência), sobre as cores da paleta.
+
+Duas opções para decidir:
+
+| | Modelo A · Cena sobre o app | Modelo B · Dentro da etapa |
+|---|---|---|
+| Quando | Ao tocar em **Continuar** | No momento em que o avatar é **escolhido** |
+| O que acontece | A coruja sai do próprio cartão, cresce no centro com o onboarding esmaecido atrás, ri (brilho, confete e balão sincronizados com a risada) e volta para o cartão; então entra a próxima etapa | A coruja fica num círculo no topo da etapa e reage ali mesmo (ri, o círculo brilha, aparece um balão); depois fica parada no círculo |
+| Fluxo | Interrompe por ~8 s (momento de destaque) | Não cobre a tela; Continuar segue direto |
+| Sensação | Mais cinematográfico | Personagem "morando" no app; cada mascote reage ao ser escolhido |
+
+Também dá para combinar: reação do B na escolha e cena do A só no final do onboarding (família de corujas).
+
+**Técnica e limites:**
+- Fundo removido quadro a quadro (rembg, modelo isnet-general-use) e vídeo em WebM VP9 com canal alfa: toca no Chrome/Edge/Android (onde roda o app da Play Store). Safari/iPhone precisam de HEVC com alfa ou de uma imagem no lugar.
+- A interface reage no momento da risada lendo o tempo do vídeo (`timeupdate`; risada entre 1,5 s e 5,2 s).
+- As asas encostam nas bordas do vídeo original e saem cortadas; no protótipo as laterais foram suavizadas.
+
+**Como gerar os próximos vídeos:** fundo liso (verde ou cor sólida, sem cenário), câmera parada, mascote centralizado e **menor que o quadro** (sem encostar nas bordas), começo e fim na mesma pose neutra do avatar, trechos curtos de 2 a 5 s, um por ação (ex.: parado em loop, escolhido/risada, despedida).
+
 ### Layout em paisagem (rotação do celular)
 Fica para quando todas as telas estiverem prontas. Diagnóstico de 08/12/2026, em 844×390:
 
