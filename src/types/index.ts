@@ -101,6 +101,7 @@ export interface UserProfile {
   avatarUrl?: string;
   relationship?: 'mae' | 'pai' | 'avo' | 'tio' | 'cuidador';
   babyGender?: 'feminino' | 'masculino' | 'nao_informado';
+  customActivities?: CustomActivityDefinition[];
 }
 
 export interface DailySummary {

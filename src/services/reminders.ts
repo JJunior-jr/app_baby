@@ -50,24 +50,6 @@ export const DEFAULT_ACTIVITY_REMINDERS: Record<string, ActivityReminderConfig> 
     recommendedHours: 4,
     objectiveExplanation: 'Mantém horários estruturados para refeições principais e lanchinhos ao longo do dia.',
   },
-  'def-5': {
-    activityId: 'def-5',
-    activityName: 'Tommy time botao estantaneo',
-    enabled: false,
-    intervalType: '4h',
-    customMinutes: 240,
-    recommendedHours: 4,
-    objectiveExplanation: 'Estimula o tempo de bruços para fortalecer o pescoço, costas e membros do bebê.',
-  },
-  'def-6': {
-    activityId: 'def-6',
-    activityName: 'Tammy time',
-    enabled: false,
-    intervalType: 'custom',
-    customMinutes: 120,
-    recommendedHours: 2,
-    objectiveExplanation: 'Exercícios guiados e estímulo motor no tapetinho em horários de vigília ativa.',
-  },
 };
 
 /**

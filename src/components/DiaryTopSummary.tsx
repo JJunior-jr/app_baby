@@ -486,9 +486,6 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                     Sono & Vigília
                   </span>
                 </div>
-                <span className="text-caption font-extrabold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
-                  24h
-                </span>
               </div>
 
               <div className="space-y-1 relative z-10">

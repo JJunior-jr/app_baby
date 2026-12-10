@@ -114,28 +114,6 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
     }
   }, [selectedDate]);
 
-  // Format selected date for display label
-  const formattedDateLabel = useMemo(() => {
-    try {
-      const parts = selectedDate.split('-');
-      if (parts.length === 3) {
-        const d = parseInt(parts[2], 10);
-        const m = parseInt(parts[1], 10);
-        const monthShortNames = [
-          'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-          'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'
-        ];
-        const dateObj = new Date(parseInt(parts[0], 10), m - 1, d, 12);
-        const dayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-        const dayName = dayNames[dateObj.getDay()];
-        return `${dayName}, ${d} ${monthShortNames[m - 1]}`;
-      }
-    } catch {
-      // fallback
-    }
-    return selectedDate;
-  }, [selectedDate]);
-
   // Toggle filter by clicking summary icons
   const handleToggleFilter = (filterType: string) => {
     const nextFilter = selectedFilter === filterType ? 'all' : filterType;
@@ -216,16 +194,6 @@ export const DiaryScreen: React.FC<DiaryScreenProps> = ({
         >
           <Filter className="w-3.5 h-3.5" />
           <span>{getFilterLabel()}</span>
-        </button>
-
-        {/* Date scope button - opens calendar */}
-        <button
-          type="button"
-          onClick={() => setIsCalendarModalOpen(true)}
-          className="flex items-center space-x-1.5 px-3.5 py-2 min-h-[36px] touch-target rounded-xl bg-[var(--color-secondary)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] shrink-0 hover:border-[var(--color-border-hover)] transition cursor-pointer shadow-sm"
-        >
-          <Calendar className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
-          <span>{formattedDateLabel}</span>
         </button>
 
         {!readOnly && onOpenSharing && (

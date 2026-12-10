@@ -41,6 +41,7 @@ import {
 import { showToast as showGlobalToast } from '../../services/toastStore';
 import { ConfirmFromRequest, ConfirmRequest } from './ConfirmDialog';
 import { NumberField } from '../NumberField';
+import { getCustomActivityIcon } from '../../utils/customActivityIcons';
 
 interface ManageActivitiesModalProps {
   isOpen: boolean;
@@ -104,12 +105,12 @@ export const ManageActivitiesModal: React.FC<ManageActivitiesModalProps> = ({
   const showToast = (msg: string) => showGlobalToast(msg);
 
   const renderIcon = (name: string, icon: string) => {
-    if (name.includes('Amamentação') || icon === 'baby') return <Baby className="w-5 h-5 text-indigo-300" />;
-    if (name.includes('Comeu') || icon === 'utensils') return <Utensils className="w-5 h-5 text-purple-300" />;
-    if (name.includes('Fralda') || icon === 'shirt') return <Shirt className="w-5 h-5 text-teal-300" />;
-    if (name.includes('Sono') || icon === 'moon') return <Moon className="w-5 h-5 text-indigo-300" />;
-    if (name.includes('Tommy') || icon === 'target') return <Target className="w-5 h-5 text-[var(--color-accent-fg)]" />;
-    return <Smile className="w-5 h-5 text-purple-300" />;
+    if (name.includes('Amamentação')) return <Baby className="w-5 h-5 text-indigo-300" />;
+    if (name.includes('Comeu')) return <Utensils className="w-5 h-5 text-purple-300" />;
+    if (name.includes('Fralda')) return <Shirt className="w-5 h-5 text-teal-300" />;
+    if (name.includes('Sono')) return <Moon className="w-5 h-5 text-indigo-300" />;
+    const CustomIcon = getCustomActivityIcon(icon);
+    return <CustomIcon className="w-5 h-5 text-[var(--color-accent-fg)]" />;
   };
 
   const getOrCreateReminder = (act: CustomActivityDefinition): ActivityReminderConfig => {

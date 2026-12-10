@@ -19,7 +19,6 @@ import {
   Sun,
   Milk,
   Droplets,
-  Activity,
   Bell,
   Gauge,
   Share2,
@@ -46,6 +45,7 @@ import {
 } from '../services/onboarding';
 import { ActivationChecklistContent } from './ActivationChecklistCard';
 import { resolveBabyProfile } from '../utils/babyName';
+import { getCustomActivityIcon } from '../utils/customActivityIcons';
 
 interface HomeScreenProps {
   currentUser: UserProfile | null;
@@ -140,9 +140,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const [homeViewType, setHomeViewType] = useState<'list' | 'gauge'>(() => {
     try {
       const saved = localStorage.getItem('babyjohn_home_view');
-      return (saved === 'list' || saved === 'gauge') ? (saved as 'list' | 'gauge') : 'gauge';
+      return (saved === 'list' || saved === 'gauge') ? (saved as 'list' | 'gauge') : 'list';
     } catch {
-      return 'gauge';
+      return 'list';
     }
   });
 
@@ -1369,118 +1369,68 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </span>
           </motion.button>
 
-          {/* Tommy time (instant) */}
-          <motion.button
-            type="button"
-            onClick={() => {
-              onQuickTrack('custom', 'Tommy time');
-              showToast('Tommy time registrado!');
-            }}
-            whileTap={{ scale: 0.88, y: 1 }}
-            whileHover={{ scale: 1.08, y: -2 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden cursor-pointer"
-          >
-            <div
-              className="w-14 h-14 rounded-xl border flex items-center justify-center relative shadow-sm transition-colors"
-              style={{
-                backgroundColor: 'var(--color-secondary)',
-                borderColor: 'var(--color-border)',
-                color: 'var(--color-card-text)',
-              }}
-            >
-              <Activity className="w-6 h-6 relative z-10" />
-              <span
-                className="absolute top-1 right-1 w-4 h-4 rounded-full text-xs font-extrabold flex items-center justify-center shadow-md z-20"
-                style={{
-                  backgroundColor: 'var(--color-accent)',
-                  color: 'var(--color-accent-text)',
-                }}
-              >
-                <Bell className="w-2.5 h-2.5" />
-              </span>
-            </div>
-            <span
-              className="text-xs font-medium max-w-[76px] truncate text-center"
-              style={{ color: 'var(--color-text-primary)' }}
-            >
-              Tommy tim...
-            </span>
-          </motion.button>
+          {/* User-created custom activities saved in user profile */}
+          {(() => {
+            const userCustomActivities = customActivities.filter((c) => !c.isDefault);
+            if (userCustomActivities.length === 0) {
+              return (
+                <p
+                  className="text-xs opacity-70 leading-snug max-w-[240px]"
+                  style={{ color: 'var(--color-text-secondary)' }}
+                >
+                  Crie botões rápidos para atividades personalizadas e eles ficarão salvos no seu perfil.
+                </p>
+              );
+            }
 
-          {/* Tammy time (timer) */}
-          <motion.button
-            type="button"
-            onClick={() => {
-              onQuickTrack('custom', 'Tammy time');
-              showToast('Tammy time registrado!');
-            }}
-            whileTap={{ scale: 0.88, y: 1 }}
-            whileHover={{ scale: 1.08, y: -2 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-            className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative group focus:outline-hidden cursor-pointer"
-          >
-            <div
-              className="w-14 h-14 rounded-xl border flex items-center justify-center relative shadow-sm transition-colors"
-              style={{
-                backgroundColor: 'var(--color-secondary)',
-                borderColor: 'var(--color-border)',
-                color: 'var(--color-card-text)',
-              }}
-            >
-              <Baby className="w-6 h-6 relative z-10" />
-              <span
-                className="absolute top-1 right-1 w-4 h-4 rounded-full text-xs font-extrabold flex items-center justify-center shadow-md z-20"
-                style={{
-                  backgroundColor: 'var(--color-accent)',
-                  color: 'var(--color-accent-text)',
-                }}
-              >
-                <Bell className="w-2.5 h-2.5" />
-              </span>
-            </div>
-            <span
-              className="text-xs font-medium max-w-[76px] truncate text-center"
-              style={{ color: 'var(--color-text-primary)' }}
-            >
-              Tammy time
-            </span>
-          </motion.button>
-
-          {/* Any other dynamically defined activities */}
-          {customActivities
-            .filter((c) => !['Tommy time botao estantaneo', 'Tammy time', 'Amamentação', 'Comeu', 'Fralda', 'Sono'].includes(c.name))
-            .map((custom) => (
-              <motion.button
-                key={custom.id}
-                type="button"
-                onClick={() => {
-                  onQuickTrack('custom', custom.name);
-                  showToast(`${custom.name} registrada!`);
-                }}
-                whileTap={{ scale: 0.88, y: 1 }}
-                whileHover={{ scale: 1.08, y: -2 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                className="flex flex-col items-center justify-center shrink-0 space-y-1.5 focus:outline-hidden cursor-pointer"
-              >
-                <div
-                  className="w-14 h-14 rounded-xl border flex items-center justify-center shadow-sm relative transition-colors"
-                  style={{
-                    backgroundColor: 'var(--color-secondary)',
-                    borderColor: 'var(--color-border)',
-                    color: 'var(--color-card-text)',
+            return userCustomActivities.map((custom) => {
+              const hasReminder = Boolean(remindersService.get(custom.id)?.enabled);
+              const CustomIcon = getCustomActivityIcon(custom.icon);
+              return (
+                <motion.button
+                  key={custom.id}
+                  type="button"
+                  onClick={() => {
+                    onQuickTrack('custom', custom.name);
+                    showToast(`${custom.name} registrada!`);
                   }}
+                  whileTap={{ scale: 0.88, y: 1 }}
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 18 }}
+                  className="flex flex-col items-center justify-center shrink-0 space-y-1.5 relative focus:outline-hidden cursor-pointer"
                 >
-                  <Sparkles className="w-6 h-6 relative z-10" />
-                </div>
-                <span
-                  className="text-xs font-medium max-w-[76px] truncate text-center"
-                  style={{ color: 'var(--color-text-primary)' }}
-                >
-                  {custom.name}
-                </span>
-              </motion.button>
-            ))}
+                  <div
+                    className="w-14 h-14 rounded-xl border flex items-center justify-center shadow-sm relative transition-colors"
+                    style={{
+                      backgroundColor: 'var(--color-secondary)',
+                      borderColor: 'var(--color-border)',
+                      color: 'var(--color-card-text)',
+                    }}
+                  >
+                    <CustomIcon className="w-6 h-6 relative z-10" />
+                    {hasReminder && (
+                      <span
+                        className="absolute top-1 right-1 w-4 h-4 rounded-full text-xs font-extrabold flex items-center justify-center shadow-md z-20"
+                        style={{
+                          backgroundColor: 'var(--color-accent)',
+                          color: 'var(--color-accent-text)',
+                        }}
+                      >
+                        <Bell className="w-2.5 h-2.5" />
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    className="text-xs font-medium max-w-[76px] truncate text-center"
+                    style={{ color: 'var(--color-text-primary)' }}
+                    title={custom.name}
+                  >
+                    {custom.name}
+                  </span>
+                </motion.button>
+              );
+            });
+          })()}
         </div>
       </section>
 

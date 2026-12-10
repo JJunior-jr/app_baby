@@ -194,8 +194,6 @@ const INITIAL_CUSTOM_ACTIVITIES: CustomActivityDefinition[] = [
   { id: 'def-2', name: 'Comeu', type: 'instant', icon: 'utensils', isDefault: true, description: 'Atividade instantânea' },
   { id: 'def-3', name: 'Fralda', type: 'instant', icon: 'shirt', isDefault: true, description: 'Atividade instantânea' },
   { id: 'def-4', name: 'Sono', type: 'time', icon: 'moon', isDefault: true, description: 'Atividade com tempo' },
-  { id: 'def-5', name: 'Tommy time botao estantaneo', type: 'instant', icon: 'target', isDefault: false, description: 'Atividade instantânea' },
-  { id: 'def-6', name: 'Tammy time', type: 'time', icon: 'smile', isDefault: false, description: 'Atividade com tempo' },
 ];
 
 function getStoredActivities(): ActivityItem[] {
@@ -232,21 +230,71 @@ function saveStoredActivities(activities: ActivityItem[]): void {
   localStorage.setItem(ACTIVITIES_STORAGE_KEY, JSON.stringify(activities));
 }
 
+const LEGACY_SAMPLE_CUSTOM_IDS = new Set(['def-5', 'def-6']);
+
+function getCustomActivitiesStorageKey(): string {
+  const user = authService.getCurrentUser();
+  const userScope = (user?.email || user?.id || 'default').toLowerCase();
+  return `${CUSTOM_ACTIVITIES_STORAGE_KEY}_${userScope}`;
+}
+
 function getStoredCustomActivities(): CustomActivityDefinition[] {
-  const json = localStorage.getItem(CUSTOM_ACTIVITIES_STORAGE_KEY) || localStorage.getItem('roti_hub_custom_activities_v2');
+  const userKey = getCustomActivitiesStorageKey();
+  const user = authService.getCurrentUser();
+  const profileCustoms = Array.isArray(user?.customActivities) ? user.customActivities : null;
+
+  let json = localStorage.getItem(userKey);
+  if (!json && profileCustoms) {
+    const merged = [...INITIAL_CUSTOM_ACTIVITIES, ...profileCustoms.filter((c) => !c.isDefault)];
+    localStorage.setItem(userKey, JSON.stringify(merged));
+    return merged;
+  }
+
   if (!json) {
-    localStorage.setItem(CUSTOM_ACTIVITIES_STORAGE_KEY, JSON.stringify(INITIAL_CUSTOM_ACTIVITIES));
+    // Migração única do armazenamento global antigo (removendo os exemplos antigos Tommy/Tammy)
+    const legacyJson =
+      localStorage.getItem(CUSTOM_ACTIVITIES_STORAGE_KEY) ||
+      localStorage.getItem('roti_hub_custom_activities_v2');
+    if (legacyJson) {
+      try {
+        const parsed: CustomActivityDefinition[] = JSON.parse(legacyJson);
+        const migrated = parsed.filter((c) => !LEGACY_SAMPLE_CUSTOM_IDS.has(c.id));
+        const finalMigrated = migrated.length > 0 ? migrated : INITIAL_CUSTOM_ACTIVITIES;
+        localStorage.setItem(userKey, JSON.stringify(finalMigrated));
+        if (user) {
+          authService.updateProfile({
+            customActivities: finalMigrated.filter((c) => !c.isDefault),
+          });
+        }
+        return finalMigrated;
+      } catch {}
+    }
+
+    localStorage.setItem(userKey, JSON.stringify(INITIAL_CUSTOM_ACTIVITIES));
     return INITIAL_CUSTOM_ACTIVITIES;
   }
+
   try {
-    return JSON.parse(json);
+    const parsed: CustomActivityDefinition[] = JSON.parse(json);
+    const cleaned = parsed.filter((c) => !LEGACY_SAMPLE_CUSTOM_IDS.has(c.id));
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(userKey, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
     return INITIAL_CUSTOM_ACTIVITIES;
   }
 }
 
 function saveStoredCustomActivities(customList: CustomActivityDefinition[]): void {
-  localStorage.setItem(CUSTOM_ACTIVITIES_STORAGE_KEY, JSON.stringify(customList));
+  const userKey = getCustomActivitiesStorageKey();
+  localStorage.setItem(userKey, JSON.stringify(customList));
+  const user = authService.getCurrentUser();
+  if (user) {
+    authService.updateProfile({
+      customActivities: customList.filter((c) => !c.isDefault),
+    });
+  }
 }
 
 /** Leitura síncrona de todo o histórico salvo, sem filtros (usada para sugestões). */

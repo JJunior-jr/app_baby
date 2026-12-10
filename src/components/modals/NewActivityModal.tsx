@@ -4,44 +4,18 @@ import {
   Clock,
   Touchpad,
   Pencil,
-  Baby,
-  Utensils,
-  Droplets,
-  Moon,
-  Shield,
-  Car,
-  Heart,
-  Smile,
-  Target,
-  Sparkles,
-  Home,
   Check,
-  Package,
 } from 'lucide-react';
 import { CustomActivityDefinition } from '../../types';
 import { useAppStore } from '../../services/store';
 import { resolveBabyProfile } from '../../utils/babyName';
+import { CUSTOM_ACTIVITY_ICONS } from '../../utils/customActivityIcons';
 
 interface NewActivityModalProps {
   isOpen: boolean;
   onClose: () => void;
   onCreate: (def: Omit<CustomActivityDefinition, 'id'>) => void;
 }
-
-const AVAILABLE_ICONS = [
-  { id: 'baby', icon: Baby },
-  { id: 'utensils', icon: Utensils },
-  { id: 'droplets', icon: Droplets },
-  { id: 'moon', icon: Moon },
-  { id: 'shield', icon: Shield },
-  { id: 'car', icon: Car },
-  { id: 'smile', icon: Smile },
-  { id: 'target', icon: Target },
-  { id: 'heart', icon: Heart },
-  { id: 'sparkles', icon: Sparkles },
-  { id: 'home', icon: Home },
-  { id: 'package', icon: Package },
-];
 
 export const NewActivityModal: React.FC<NewActivityModalProps> = ({
   isOpen,
@@ -162,25 +136,35 @@ export const NewActivityModal: React.FC<NewActivityModalProps> = ({
 
           {/* Choose Icon Grid */}
           <section className="space-y-2.5">
-            <h3 className="text-sm font-semibold text-[var(--color-text-secondary)]">Escolha um Ícone</h3>
-            <div className="grid grid-cols-6 sm:grid-cols-6 gap-2.5">
-              {AVAILABLE_ICONS.map(({ id, icon: IconComp }) => {
-                const isSelected = selectedIcon === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setSelectedIcon(id)}
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${
-                      isSelected
-                        ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] scale-105 shadow-md'
-                        : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)]'
-                    }`}
-                  >
-                    <IconComp className="w-5 h-5 stroke-[2]" />
-                  </button>
-                );
-              })}
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[var(--color-text-secondary)]">Escolha um Ícone</h3>
+              <span className="text-xs text-[var(--color-text-secondary)] opacity-80">
+                {CUSTOM_ACTIVITY_ICONS.length} opções
+              </span>
+            </div>
+            <div className="max-h-[248px] overflow-y-auto p-1.5 -m-1.5 no-scrollbar">
+              <div className="grid grid-cols-6 gap-2.5">
+                {CUSTOM_ACTIVITY_ICONS.map(({ id, label, icon: IconComp }) => {
+                  const isSelected = selectedIcon === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setSelectedIcon(id)}
+                      title={label}
+                      aria-label={label}
+                      aria-pressed={isSelected}
+                      className={`w-full aspect-square max-w-[48px] mx-auto rounded-2xl flex items-center justify-center transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--color-accent)] text-[var(--color-accent-text)] scale-105 shadow-md'
+                          : 'bg-[var(--color-secondary)] border border-[var(--color-border)] text-[var(--color-card-text)] hover:border-[var(--color-accent)]'
+                      }`}
+                    >
+                      <IconComp className="w-5 h-5 stroke-[2]" />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </section>
         </div>

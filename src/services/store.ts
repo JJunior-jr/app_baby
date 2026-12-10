@@ -202,7 +202,7 @@ if (typeof window !== 'undefined') {
 
 export const useAppStore = create<AppState>((set, get) => ({
   // Navigation & View Defaults
-  activeTab: 'diario',
+  activeTab: 'inicio',
   selectedDate: getBrazilDateString(),
   selectedFilter: 'all',
   currentPalette: themeService.getCurrentPalette(),
@@ -248,7 +248,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   setSelectedFilter: (filter) => set({ selectedFilter: filter }),
-  setCurrentUser: (user) => set({ currentUser: user }),
+  setCurrentUser: (user) => {
+    set({ currentUser: user });
+    void get().loadData();
+  },
   updateUserProfile: (patch) => {
     const updated = authService.updateProfile(patch);
     set({ currentUser: updated });
@@ -744,6 +747,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     onboardingService.markPersonalized();
     set((state) => ({
       customActivities: [...state.customActivities, created],
+      currentUser: authService.getCurrentUser() ?? state.currentUser,
     }));
   },
 
@@ -751,6 +755,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     await apiService.deleteCustomActivity(id);
     set((state) => ({
       customActivities: state.customActivities.filter((c) => c.id !== id),
+      currentUser: authService.getCurrentUser() ?? state.currentUser,
     }));
   },
 
