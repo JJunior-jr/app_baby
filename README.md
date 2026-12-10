@@ -86,6 +86,14 @@ tools/
 
 ## Pendências
 
+### Quebra do layout no timer do ruído branco
+
+- No momento em que escolhe um dos tempo o de '60m' quebra o layout e fica pra fora do card (player principal)do que esta tocando
+
+### Dados do header mockados
+
+- O header que simula as infos de um mobile estão mockados? verificar quais daquelas infos são necessárias para o app e quais foram criadas para simular um mobile
+
 ### Layout em paisagem (rotação do celular)
 Fica para quando todas as telas estiverem prontas. Diagnóstico de 08/12/2026, em 844×390:
 
