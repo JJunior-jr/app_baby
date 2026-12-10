@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Heart, Droplets, Clock, ArrowLeftRight, Baby, Plus, Minus, Sparkles } from 'lucide-react';
-import { ChoiceChips, TextArea } from '../ui';
+import { ChoiceChips, TextArea, DraftNotice } from '../ui';
+import { useDraftState, clearDraft } from '../../hooks/useDraftState';
 import { Button, IconButton } from '../ui';
 import { FeedingMode } from '../../types';
 import { BaseModal } from './BaseModal';
@@ -44,7 +45,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
   const [leftoverMl, setLeftoverMl] = useState<number>(0);
   const [milkType, setMilkType] = useState<'formula' | 'leite_materno'>('formula');
   const [feeling, setFeeling] = useState<string>('Amamentação tranquila');
-  const [notes, setNotes] = useState<string>('');
+  const [notes, setNotes, notesDraft] = useDraftState('amamentacao', 'notes');
 
   // Tesler: sugere o último volume da mamadeira e o lado oposto ao da última mamada.
   const [sideHint, setSideHint] = useState<ReturnType<typeof getSuggestedBreastSide>>(null);
@@ -94,6 +95,8 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
       feeling,
       notes,
     });
+    clearDraft('amamentacao');
+    notesDraft.reset();
     onClose();
   };
 
@@ -413,6 +416,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             placeholder="Como foi a amamentação?"
           />
         </div>
+        {notesDraft.restored && <DraftNotice onDiscard={notesDraft.reset} />}
 
         {/* Feelings Selector */}
         <ChoiceChips

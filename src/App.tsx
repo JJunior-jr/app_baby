@@ -1,4 +1,5 @@
 
+import { ActiveSessionPill } from './components/ActiveSessionPill';
 import React, { useEffect, useMemo, Suspense, lazy } from 'react';
 import { StatusBar } from './components/StatusBar';
 import { BottomNav, TabType } from './components/BottomNav';
@@ -339,6 +340,9 @@ export default function App() {
         <div className="shrink-0 z-30 w-full px-3 pb-3 pt-1 pointer-events-none">
           <div className="pointer-events-auto w-full max-w-[400px] landscape:max-w-[480px] sm:max-w-[440px] mx-auto">
             <ToastHost />
+            <div className="flex justify-center">
+              <ActiveSessionPill hidden={activeTab === 'inicio'} onOpen={() => setActiveTab('inicio')} />
+            </div>
             <BottomNav
               activeTab={activeTab}
               onTabChange={setActiveTab}

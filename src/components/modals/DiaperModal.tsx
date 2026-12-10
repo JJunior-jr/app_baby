@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, Edit3, Sparkles, Check, Droplets, Crown } from 'lucide-react';
-import { ChoiceChips, TextArea } from '../ui';
+import { ChoiceChips, TextArea, DraftNotice } from '../ui';
+import { useDraftState, clearDraft } from '../../hooks/useDraftState';
 import { Button } from '../ui';
 import { BaseModal } from './BaseModal';
 
@@ -27,7 +28,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
   const [diaperType, setDiaperType] = useState<'xixi' | 'coco' | 'ambos'>('ambos');
   const [stoolColor, setStoolColor] = useState<string>('#d69917');
   const [consistency, setConsistency] = useState<'Normal' | 'Ressecado' | 'Líquido' | 'Com muco'>('Normal');
-  const [notes, setNotes] = useState<string>('');
+  const [notes, setNotes, notesDraft] = useDraftState('fralda', 'notes');
 
   const handleSave = () => {
     onSave({
@@ -36,6 +37,8 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       consistency: diaperType !== 'xixi' ? consistency : undefined,
       notes,
     });
+    clearDraft('fralda');
+    notesDraft.reset();
     onClose();
   };
 
@@ -157,6 +160,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             placeholder="Algum detalhe importante?"
           />
         </div>
+        {notesDraft.restored && <DraftNotice onDiscard={notesDraft.reset} />}
 
         {/* Consistency Options  */}
         {diaperType !== 'xixi' && (
