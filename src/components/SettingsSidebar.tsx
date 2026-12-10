@@ -121,7 +121,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
             {/* Header Bar */}
             <div className="p-3 sm:p-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-secondary)] relative z-10 shrink-0">
               <div className="flex items-center space-x-2 min-w-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)] shrink-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent-fg)] shrink-0">
                   <Sliders className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -153,7 +153,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
               <div className="p-2 sm:p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] space-y-1.5 shadow-sm">
                 <div className="flex items-center justify-between text-xs sm:text-xs font-bold text-[var(--color-card-text)]">
                   <span className="flex items-center gap-1 truncate">
-                    <Sparkles className="w-3 h-3 text-[var(--color-accent)] shrink-0" />
+                    <Sparkles className="w-3 h-3 text-[var(--color-accent-fg)] shrink-0" />
                     Tema: {currentPalette.name}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -206,7 +206,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                     >
                       <div className="flex items-center space-x-2 min-w-0">
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                           <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -230,7 +230,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
                     >
                       <div className="flex items-center space-x-2 min-w-0">
-                        <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                        <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" />
                         <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
                           Entrar com Token
                         </span>
@@ -247,7 +247,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                       className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
                     >
                       <div className="flex items-center space-x-2 min-w-0">
-                        <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                        <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" />
                         <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">
                           Boas-vindas &amp; Avatar
                         </span>
@@ -271,7 +271,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {totalPending > 0 && (
-                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-extrabold">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent-fg)] font-extrabold">
                         {totalPending} pendente{totalPending > 1 ? 's' : ''}
                       </span>
                     )}
@@ -296,7 +296,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                       <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -313,11 +313,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {pendingAlarmsCount > 0 ? (
-                      <span className="text-xs text-[var(--color-accent)] font-bold">
+                      <span className="text-xs text-[var(--color-accent-fg)] font-bold">
                         {pendingAlarmsCount}
                       </span>
                     ) : (
-                      <span className="text-xs text-[var(--color-success)] font-semibold hidden sm:inline">
+                      <span className="text-xs text-[var(--color-success-fg)] font-semibold hidden sm:inline">
                         Ativo
                       </span>
                     )}
@@ -335,13 +335,13 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                       {isSyncing ? (
-                        <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin text-[var(--color-accent)]" />
+                        <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin text-[var(--color-accent-fg)]" />
                       ) : !isOnline ? (
-                        <WifiOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-warning)]" />
+                        <WifiOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-warning-fg)]" />
                       ) : (
-                        <Cloud className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-accent)]" />
+                        <Cloud className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-accent-fg)]" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -356,22 +356,22 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {isSyncing ? (
-                      <span className="text-xs text-[var(--color-accent)] font-bold flex items-center gap-1">
+                      <span className="text-xs text-[var(--color-accent-fg)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
                         Gravando
                       </span>
                     ) : syncPendingCount > 0 ? (
-                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning-fg)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)] animate-pulse" />
                         {syncPendingCount} pendente{syncPendingCount > 1 ? 's' : ''}
                       </span>
                     ) : !isOnline ? (
-                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-warning-fg)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-warning)]" />
                         Offline
                       </span>
                     ) : (
-                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-success)] font-bold flex items-center gap-1">
+                      <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-success-fg)] font-bold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)]" />
                         Nuvem OK
                       </span>
@@ -390,7 +390,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                       <MessageSquareHeart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -404,7 +404,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
-                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-bold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent-fg)] font-bold">
                       Feedback
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-[var(--color-card-text)]/60 group-hover:text-[var(--color-card-text)] transition" />
@@ -421,7 +421,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-warning)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-warning)]/20 text-[var(--color-warning)] flex items-center justify-center shrink-0 border border-[var(--color-warning)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-warning)]/20 text-[var(--color-warning-fg)] flex items-center justify-center shrink-0 border border-[var(--color-warning)]/40">
                       <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -436,7 +436,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
                   <div className="flex items-center space-x-1.5 shrink-0 ml-1">
                     {activeRemindersCount > 0 ? (
-                      <span className="text-xs text-[var(--color-accent)] font-bold">
+                      <span className="text-xs text-[var(--color-accent-fg)] font-bold">
                         {activeRemindersCount} ativo{activeRemindersCount > 1 ? 's' : ''}
                       </span>
                     ) : (
@@ -482,7 +482,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                       <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -507,7 +507,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-accent)]/20 text-[var(--color-accent-fg)] flex items-center justify-center shrink-0 border border-[var(--color-accent)]/40">
                       <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -532,7 +532,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-warning)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-warning)]/20 text-[var(--color-warning)] flex items-center justify-center shrink-0 border border-[var(--color-warning)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-warning)]/20 text-[var(--color-warning-fg)] flex items-center justify-center shrink-0 border border-[var(--color-warning)]/40">
                       <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -581,7 +581,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 sm:p-2.5 rounded-2xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-success)]/40 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-success)]/20 text-[var(--color-success)] flex items-center justify-center shrink-0 border border-[var(--color-success)]/40">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--color-success)]/20 text-[var(--color-success-fg)] flex items-center justify-center shrink-0 border border-[var(--color-success)]/40">
                       <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -606,11 +606,11 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-accent)]/30 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" />
                     <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">Permissões</span>
                   </div>
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent)] font-semibold">
+                    <span className="text-caption whitespace-nowrap shrink-0 text-[var(--color-accent-fg)] font-semibold">
                       Checar
                     </span>
                     <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />
@@ -627,7 +627,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
                   className="w-full p-2 rounded-xl bg-[var(--color-secondary)]/80 hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] hover:border-[var(--color-warning)]/30 flex items-center justify-between transition cursor-pointer text-left group"
                 >
                   <div className="flex items-center space-x-2 min-w-0">
-                    <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning)] shrink-0" />
+                    <HelpCircle className="w-3.5 h-3.5 text-[var(--color-warning-fg)] shrink-0" />
                     <span className="text-xs sm:text-xs text-[var(--color-card-text)] truncate">Guia VPS Docker</span>
                   </div>
                   <ChevronRight className="w-3 h-3 text-[var(--color-card-text)]/60" />

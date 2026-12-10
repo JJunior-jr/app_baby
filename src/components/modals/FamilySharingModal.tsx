@@ -230,7 +230,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
               onClick={onOpenGuestEntry}
               className="min-h-[40px] px-3 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-card-text)] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+              <KeyRound className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
               <span>Digitar token</span>
             </button>
             <button
@@ -310,7 +310,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
               {/* Plan gate notice when on Gratuito */}
               {currentPlan.allowedScopes.length === 0 ? (
                 <div className="bg-[var(--color-secondary)] border border-[var(--color-warning)]/40 rounded-[var(--app-card-radius)] p-5 space-y-3 text-center text-[var(--color-card-text)]">
-                  <Lock className="w-8 h-8 text-[var(--color-warning)] mx-auto" />
+                  <Lock className="w-8 h-8 text-[var(--color-warning-fg)] mx-auto" />
                   <div className="space-y-1">
                     <h3 className="text-sm font-bold text-[var(--color-card-text)]">
                       Compartilhamento por token indisponível no pacote {currentPlan.name}
@@ -454,7 +454,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                   <p className="text-xs font-bold text-[var(--color-text-primary)] flex items-center gap-1.5">
                                     <span>{scope.label}</span>
                                     {!unlocked && (
-                                      <span className="text-xs font-medium text-[var(--color-warning)]">
+                                      <span className="text-xs font-medium text-[var(--color-warning-fg)]">
                                         · Pacote {SUBSCRIPTION_PLANS[scope.minPlan].name}
                                       </span>
                                     )}
@@ -466,7 +466,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
 
                                 <div className="shrink-0 mt-0.5">
                                   {!unlocked ? (
-                                    <Lock className="w-4 h-4 text-[var(--color-warning)]" />
+                                    <Lock className="w-4 h-4 text-[var(--color-warning-fg)]" />
                                   ) : (
                                     <div
                                       className={`w-5 h-5 rounded-md border flex items-center justify-center ${
@@ -511,7 +511,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                     <span className="truncate">
                                       {alb.title} ({alb.photos.length} fotos)
                                     </span>
-                                    {isChosen && <Check className="w-4 h-4 text-[var(--color-accent)] shrink-0" />}
+                                    {isChosen && <Check className="w-4 h-4 text-[var(--color-accent-fg)] shrink-0" />}
                                   </button>
                                 );
                               })}
@@ -554,8 +554,8 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                       </div>
 
                       {tokenError && (
-                        <div className="flex items-start gap-2 p-2.5 rounded-xl bg-[var(--color-danger)]/50 border border-[var(--color-danger)]/40 text-xs text-[var(--color-danger)]">
-                          <AlertCircle className="w-4 h-4 text-[var(--color-danger)] shrink-0 mt-0.5" />
+                        <div className="flex items-start gap-2 p-2.5 rounded-xl bg-[var(--color-danger)]/50 border border-[var(--color-danger)]/40 text-xs text-[var(--color-danger-fg)]">
+                          <AlertCircle className="w-4 h-4 text-[var(--color-danger-fg)] shrink-0 mt-0.5" />
                           <span>{tokenError}</span>
                         </div>
                       )}
@@ -601,7 +601,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                 </span>
                                 <span
                                   className={`text-xs font-semibold ${
-                                    tok.status === 'active' ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'
+                                    tok.status === 'active' ? 'text-[var(--color-success-fg)]' : 'text-[var(--color-warning-fg)]'
                                   }`}
                                 >
                                   {tok.status === 'active' ? 'Ativo' : 'Pausado'}
@@ -619,11 +619,11 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopy(tok.id, tok.code)}
-                              className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] hover:border-[var(--color-accent)] text-xs font-mono font-bold text-[var(--color-accent)] flex items-center gap-1.5 cursor-pointer shrink-0"
+                              className="px-3 py-1.5 rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] hover:border-[var(--color-accent)] text-xs font-mono font-bold text-[var(--color-accent-fg)] flex items-center gap-1.5 cursor-pointer shrink-0"
                             >
                               <span>{tok.code}</span>
                               {copiedId === tok.id ? (
-                                <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                                <Check className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -661,7 +661,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                               className="min-h-[40px] px-3 rounded-xl bg-[var(--color-secondary-elevated)] hover:opacity-90 border border-[var(--color-border)] text-[var(--color-card-text)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                             >
                               {copiedId === `${tok.id}-link` ? (
-                                <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                                <Check className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
                               ) : (
                                 <Link2 className="w-3.5 h-3.5" />
                               )}
@@ -697,7 +697,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                                 })
                               }
                               aria-label="Revogar token"
-                              className="min-h-[40px] px-2.5 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/60 border border-[var(--color-border)] hover:border-[var(--color-danger)]/40 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger)] cursor-pointer"
+                              className="min-h-[40px] px-2.5 rounded-xl bg-[var(--color-secondary-elevated)] hover:bg-[var(--color-danger)]/60 border border-[var(--color-border)] hover:border-[var(--color-danger)]/40 text-[var(--color-card-text)]/70 hover:text-[var(--color-danger-fg)] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -737,7 +737,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                         <div className="flex items-center gap-2">
                           <h4 className="text-sm font-bold text-[var(--color-card-text)]">{plan.name}</h4>
                           {isSelected && (
-                            <span className="text-xs font-bold text-[var(--color-accent)]">· Plano atual</span>
+                            <span className="text-xs font-bold text-[var(--color-accent-fg)]">· Plano atual</span>
                           )}
                         </div>
                         <p className="text-xs text-[var(--color-card-text)]/80 mt-0.5">{plan.tagline}</p>
@@ -750,7 +750,7 @@ export const FamilySharingModal: React.FC<FamilySharingModalProps> = ({
                     <ul className="space-y-1.5 text-xs text-[var(--color-card-text)]/90">
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[var(--color-success)] shrink-0 mt-0.5" />
+                          <Check className="w-3.5 h-3.5 text-[var(--color-success-fg)] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}

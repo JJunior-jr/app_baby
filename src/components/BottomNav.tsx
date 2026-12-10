@@ -111,7 +111,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             <div
               className={`relative z-10 transition-all duration-300 flex items-center justify-center mb-0.5 ${
                 isActive
-                  ? 'text-[var(--color-accent)] scale-110 -translate-y-0.5'
+                  ? 'text-[var(--color-accent-fg)] scale-110 -translate-y-0.5'
                   : 'text-[var(--color-card-text)]/65 group-hover:text-[var(--color-card-text)] group-hover:scale-105'
               }`}
             >

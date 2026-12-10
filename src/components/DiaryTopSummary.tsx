@@ -298,14 +298,14 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
       {/* Header Bar: Title + Live Status Badge + Toggle */}
       <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-[var(--color-border)] relative z-10">
         <div className="flex items-center space-x-2">
-          <div className="w-6 h-6 rounded-lg bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
-            <Zap className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <div className="w-6 h-6 rounded-lg bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
+            <Zap className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
           </div>
           <span className="text-xs font-bold text-[var(--color-card-text)] tracking-tight">
             Resumo & Status do Bebê
           </span>
           {/* Live pulsing dot */}
-          <span className="inline-flex items-center text-xs font-bold text-[var(--color-success)]">
+          <span className="inline-flex items-center text-xs font-bold text-[var(--color-success-fg)]">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse mr-1.5 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
             Ao Vivo
           </span>
@@ -318,7 +318,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
           className="touch-target p-1 rounded-lg text-[var(--color-card-text)]/70 hover:text-[var(--color-card-text)] hover:bg-[var(--color-secondary-elevated)] transition active:scale-95 cursor-pointer"
         >
           {isCollapsed ? (
-            <ChevronDown className="w-4 h-4 text-[var(--color-accent)]" />
+            <ChevronDown className="w-4 h-4 text-[var(--color-accent-fg)]" />
           ) : (
             <ChevronUp className="w-4 h-4 text-[var(--color-card-text)]/70" />
           )}
@@ -333,7 +333,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             {/* Live Timer 1: Tempo sem mamar */}
             <div className="relative overflow-hidden rounded-xl bg-[var(--color-dominant)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm">
               <div className="flex items-center justify-between mb-1.5 relative z-10">
-                <span className="text-caption font-bold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
+                <span className="text-caption font-bold text-[var(--color-accent-fg)] uppercase tracking-wider flex items-center gap-1">
                   <Baby className="w-3 h-3 text-purple-400" />
                   Sem mamar
                 </span>
@@ -350,7 +350,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
               </div>
 
               <div className="mt-1 flex items-center text-xs text-[var(--color-text-secondary)] relative z-10">
-                <Clock className="w-2.5 h-2.5 mr-1 text-[var(--color-accent)] shrink-0" />
+                <Clock className="w-2.5 h-2.5 mr-1 text-[var(--color-accent-fg)] shrink-0" />
                 <span className="truncate">
                   Última às{' '}
                   <strong className="text-[var(--color-text-primary)] font-semibold">
@@ -366,8 +366,8 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                 <span
                   className={`text-caption font-bold uppercase tracking-wider flex items-center gap-1 ${
                     liveDynamicMetrics.liveSleepStatus.isSleeping
-                      ? 'text-[var(--color-accent)]'
-                      : 'text-[var(--color-warning)]'
+                      ? 'text-[var(--color-accent-fg)]'
+                      : 'text-[var(--color-warning-fg)]'
                   }`}
                 >
                   {liveDynamicMetrics.liveSleepStatus.isSleeping ? (
@@ -419,7 +419,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             <div className="rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-2 relative z-10">
                 <div className="flex items-center space-x-1.5">
-                  <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)]">
+                  <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent-fg)]">
                     <Droplets className="w-3 h-3 text-cyan-400" />
                   </div>
                   <span className="text-xs font-bold text-[var(--color-card-text)] whitespace-nowrap truncate">
@@ -427,7 +427,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                   </span>
                 </div>
                 {nutritionMetrics.totalOfferedMl > 0 && (
-                  <span className="text-caption font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
+                  <span className="text-caption font-extrabold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
                     {nutritionMetrics.percentage}%
                   </span>
                 )}
@@ -444,7 +444,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-[var(--color-card-text)]/75 text-xs">Consumido:</span>
-                  <span className="font-extrabold text-[var(--color-accent)] whitespace-nowrap shrink-0 text-right">
+                  <span className="font-extrabold text-[var(--color-accent-fg)] whitespace-nowrap shrink-0 text-right">
                     {nutritionMetrics.totalConsumedMl > 0
                       ? `${nutritionMetrics.totalConsumedMl} ml`
                       : '0 ml'}
@@ -468,7 +468,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
 
               {/* Extra note if peito */}
               {nutritionMetrics.breastfeedCount > 0 && (
-                <div className="mt-1.5 text-xs text-[var(--color-accent)] font-medium truncate relative z-10">
+                <div className="mt-1.5 text-xs text-[var(--color-accent-fg)] font-medium truncate relative z-10">
                   + {nutritionMetrics.breastfeedCount}x peito (
                   {nutritionMetrics.breastMinutes} min)
                 </div>
@@ -479,14 +479,14 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
             <div className="rounded-[var(--app-card-radius)] bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] p-2.5 flex flex-col justify-between shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-2 relative z-10">
                 <div className="flex items-center space-x-1.5">
-                  <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-warning)]">
+                  <div className="w-5 h-5 rounded-md bg-[var(--color-dominant)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-warning-fg)]">
                     <Moon className="w-3 h-3 text-amber-400" />
                   </div>
                   <span className="text-xs font-bold text-[var(--color-card-text)] whitespace-nowrap truncate">
                     Sono & Vigília
                   </span>
                 </div>
-                <span className="text-caption font-extrabold text-[var(--color-accent)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
+                <span className="text-caption font-extrabold text-[var(--color-accent-fg)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/40 px-1.5 py-0.5 rounded-md shrink-0 whitespace-nowrap">
                   24h
                 </span>
               </div>
@@ -497,7 +497,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                     <Moon className="w-2.5 h-2.5 text-amber-400" />
                     Sono Total:
                   </span>
-                  <span className="font-extrabold text-[var(--color-warning)] whitespace-nowrap shrink-0 text-right">
+                  <span className="font-extrabold text-[var(--color-warning-fg)] whitespace-nowrap shrink-0 text-right">
                     {sleepMetrics.sleepFormatted}
                   </span>
                 </div>
@@ -506,7 +506,7 @@ export const DiaryTopSummary: React.FC<DiaryTopSummaryProps> = ({
                     <Sun className="w-2.5 h-2.5 text-emerald-400" />
                     Acordado Total:
                   </span>
-                  <span className="font-extrabold text-[var(--color-success)] whitespace-nowrap shrink-0 text-right">
+                  <span className="font-extrabold text-[var(--color-success-fg)] whitespace-nowrap shrink-0 text-right">
                     {sleepMetrics.awakeFormatted}
                   </span>
                 </div>

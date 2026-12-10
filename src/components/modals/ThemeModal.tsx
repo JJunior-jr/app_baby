@@ -22,28 +22,28 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
           title: 'Aparência · Cores 60/30/10',
           subtitle: 'Paletas de cores e distribuição harmônica',
           icon: Palette,
-          color: 'text-[var(--color-accent)]',
+          color: 'text-[var(--color-accent-fg)]',
         };
       case 'typography':
         return {
           title: 'Aparência · Tipografia',
           subtitle: 'Escolha a família de fontes do aplicativo',
           icon: Type,
-          color: 'text-[var(--color-accent)]',
+          color: 'text-[var(--color-accent-fg)]',
         };
       case 'shapes':
         return {
           title: 'Aparência · Formas & Brilho',
           subtitle: 'Ajuste o arredondamento dos cantos e brilho',
           icon: Box,
-          color: 'text-[var(--color-warning)]',
+          color: 'text-[var(--color-warning-fg)]',
         };
       default:
         return {
           title: 'Aparência',
           subtitle: 'Personalize a estética do aplicativo',
           icon: Palette,
-          color: 'text-[var(--color-accent)]',
+          color: 'text-[var(--color-accent-fg)]',
         };
     }
   };

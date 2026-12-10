@@ -114,7 +114,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
     >
       {/* Activity Heading */}
       <section className="flex items-center space-x-3.5 pt-1">
-        <div className="w-12 h-12 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/80 border border-[var(--color-border)]/60 flex items-center justify-center text-[var(--color-accent)]">
+        <div className="w-12 h-12 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)]/80 border border-[var(--color-border)]/60 flex items-center justify-center text-[var(--color-accent-fg)]">
           <Baby className="w-7 h-7" />
         </div>
         <div>
@@ -182,7 +182,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   setRightMinutes(temp);
                 }}
                 title="Alternar minutos de lado"
-                className="text-[var(--color-card-text)]/80 hover:text-[var(--color-accent)] transition p-2 cursor-pointer"
+                className="text-[var(--color-card-text)]/80 hover:text-[var(--color-accent-fg)] transition p-2 cursor-pointer"
               >
                 <ArrowLeftRight className="w-5 h-5 stroke-[2.2]" />
               </button>
@@ -211,7 +211,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Diminuir 1 minuto no peito esquerdo"
                   onClick={() => setLeftMinutes((prev) => Math.max(0, prev - 1))}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Minus className="w-4 h-4" />
                 </IconButton>
@@ -219,7 +219,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Aumentar 1 minuto no peito esquerdo"
                   onClick={() => setLeftMinutes((prev) => prev + 1)}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Plus className="w-4 h-4" />
                 </IconButton>
@@ -230,7 +230,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Diminuir 1 minuto no peito direito"
                   onClick={() => setRightMinutes((prev) => Math.max(0, prev - 1))}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Minus className="w-4 h-4" />
                 </IconButton>
@@ -238,7 +238,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Aumentar 1 minuto no peito direito"
                   onClick={() => setRightMinutes((prev) => prev + 1)}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Plus className="w-4 h-4" />
                 </IconButton>
@@ -249,7 +249,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           {/* Total Duration Card */}
           <section className="bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-[var(--app-card-radius)] px-4 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
-              <Clock className="w-4 h-4 text-[var(--color-accent)]" />
+              <Clock className="w-4 h-4 text-[var(--color-accent-fg)]" />
               <span className="text-sm font-semibold text-[var(--color-card-text)]/80">Tempo Total</span>
             </div>
             <span className="text-base font-black text-[var(--color-card-text)] tracking-tight">{leftMinutes + rightMinutes} min</span>
@@ -280,7 +280,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           {/* SECTION 1: Quanto você ofertou */}
           <div className="bg-[var(--color-secondary)]/90 rounded-[var(--app-card-radius)] border border-[var(--color-border)]/80 p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[var(--color-accent)]">
+              <label className="text-xs font-bold text-[var(--color-accent-fg)]">
                 1. Quanto você ofertou?
               </label>
               <span className="text-xs font-bold text-[var(--color-card-text)] font-mono bg-[var(--color-accent)]/50 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
@@ -293,13 +293,13 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Diminuir 10 ml oferecidos"
                   onClick={() => setOfferedMl((prev) => Math.max(10, prev - 10))}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Minus className="w-4 h-4" />
                 </IconButton>
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{offeredMl}</span>
-                <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
+                <span className="text-xs font-bold text-[var(--color-accent-fg)] ml-1">ml</span>
                 {lastOfferedMl !== null && offeredMl === lastOfferedMl && (
                   <span className="block text-caption text-[var(--color-card-text)]/80">igual à última mamadeira</span>
                 )}
@@ -308,7 +308,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Aumentar 10 ml oferecidos"
                   onClick={() => setOfferedMl((prev) => prev + 10)}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Plus className="w-4 h-4" />
                 </IconButton>
@@ -335,7 +335,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
           {/* SECTION 2: Quanto sobrou na mamadeira */}
           <div className="bg-[var(--color-secondary)]/90 rounded-[var(--app-card-radius)] border border-[var(--color-accent)]/30 p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[var(--color-accent)]">
+              <label className="text-xs font-bold text-[var(--color-accent-fg)]">
                 2. Quanto sobrou na mamadeira?
               </label>
               <span className="text-xs font-bold text-[var(--color-card-text)] font-mono bg-[var(--color-accent)]/50 px-2 py-0.5 rounded-lg border border-[var(--color-accent)]/30">
@@ -348,13 +348,13 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Diminuir 5 ml de sobra"
                   onClick={() => setLeftoverMl((prev) => Math.max(0, prev - 5))}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Minus className="w-4 h-4" />
                 </IconButton>
               <div className="text-center">
                 <span className="text-2xl font-black text-[var(--color-card-text)] font-mono">{safeLeftover}</span>
-                <span className="text-xs font-bold text-[var(--color-accent)] ml-1">ml</span>
+                <span className="text-xs font-bold text-[var(--color-accent-fg)] ml-1">ml</span>
                 <span className="block text-xs text-[var(--color-card-text)]/80">
                   {safeLeftover === 0 ? 'Tomou tudo!' : 'sobra'}
                 </span>
@@ -363,7 +363,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
                   variant="secondary"
                   aria-label="Aumentar 5 ml de sobra"
                   onClick={() => setLeftoverMl((prev) => Math.min(offeredMl, prev + 5))}
-                  className="text-[var(--color-accent)]"
+                  className="text-[var(--color-accent-fg)]"
                 >
                   <Plus className="w-4 h-4" />
                 </IconButton>
@@ -392,11 +392,11 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--color-card-text)] flex items-center gap-1.5">
                 <span>🍼 Ingerido pelo bebê:</span>
-                <span className="text-[var(--color-accent)] font-extrabold text-sm font-mono">{consumedMl} ml</span>
-                <span className="text-[var(--color-accent)] text-xs">({consumedPercentage}%)</span>
+                <span className="text-[var(--color-accent-fg)] font-extrabold text-sm font-mono">{consumedMl} ml</span>
+                <span className="text-[var(--color-accent-fg)] text-xs">({consumedPercentage}%)</span>
               </span>
               {safeLeftover === 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success)] text-xs font-bold flex items-center gap-1">
+                <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-success)]/20 text-[var(--color-success-fg)] text-xs font-bold flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   100%
                 </span>
@@ -413,7 +413,7 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
             <div className="flex items-center justify-between text-xs text-[var(--color-card-text)]/80">
               <span>Ofertado: <b className="text-[var(--color-card-text)]/80">{offeredMl}ml</b></span>
               <span>Sobrou: <b className="text-[var(--color-card-text)]/80">{safeLeftover}ml</b></span>
-              <span>Bebido: <b className="text-[var(--color-success)]">{consumedMl}ml</b></span>
+              <span>Bebido: <b className="text-[var(--color-success-fg)]">{consumedMl}ml</b></span>
             </div>
           </div>
         </section>
@@ -466,11 +466,11 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
 /** Rótulo do lado; marca o lado sugerido (oposto ao da última mamada). */
 const SideLabel: React.FC<{ label: string; suggested: boolean }> = ({ label, suggested }) => (
   <span className="flex flex-col items-center gap-0.5">
-    <span className="text-xs font-bold text-[var(--color-accent)] tracking-wide">{label}</span>
+    <span className="text-xs font-bold text-[var(--color-accent-fg)] tracking-wide">{label}</span>
     {/* O espaço do selo é sempre reservado, para os dois lados ficarem alinhados. */}
     <span
       aria-hidden={!suggested}
-      className={`text-caption font-bold uppercase tracking-wider px-1.5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] ${suggested ? '' : 'invisible'}`}
+      className={`text-caption font-bold uppercase tracking-wider px-1.5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-fg)] ${suggested ? '' : 'invisible'}`}
       title={suggested ? 'A última mamada foi só no outro lado' : undefined}
     >
       Comece por aqui

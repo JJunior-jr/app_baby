@@ -61,7 +61,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             }}
             className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-warning)]/35 hover:border-[var(--color-warning)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-[var(--color-warning)] group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-warning-fg)] group-hover:scale-105 transition-transform">
               <Moon className="w-8 h-8 fill-current drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
@@ -77,7 +77,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             }}
             className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-accent-fg)] group-hover:scale-105 transition-transform">
               <Baby className="w-8 h-8 drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
@@ -93,7 +93,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
               aria-label="Fralda: registrar com detalhes"
               className="flex-1 flex flex-col justify-between items-start w-full px-4 pt-4 pb-1 text-left cursor-pointer"
             >
-              <div className="text-[var(--color-accent)] group-hover:scale-105 transition-transform">
+              <div className="text-[var(--color-accent-fg)] group-hover:scale-105 transition-transform">
                 <svg className="w-7 h-7 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
                 <circle cx="9" cy="6" r="2.2"></circle>
                 <path d="M6 11h6v4H6z"></path>
@@ -135,7 +135,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             }}
             className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-danger)]/35 hover:border-[var(--color-danger)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
-            <div className="text-[var(--color-danger)] group-hover:scale-105 transition-transform">
+            <div className="text-[var(--color-danger-fg)] group-hover:scale-105 transition-transform">
               <Utensils className="w-8 h-8 drop-shadow-sm" />
             </div>
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">

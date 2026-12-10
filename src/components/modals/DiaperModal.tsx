@@ -53,7 +53,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
     >
       {/* Activity Heading */}
       <section className="flex items-center gap-3.5 pt-1">
-        <div className="w-12 h-12 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success)]">
+        <div className="w-12 h-12 rounded-xl bg-[var(--color-success)]/15 border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success-fg)]">
           <Sparkles className="w-6 h-6" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
       {/* Timestamp Card */}
       <section className="bg-[var(--color-secondary)] rounded-[var(--app-card-radius)] p-4 flex items-center justify-between border border-[var(--color-border)]">
         <div className="flex items-center gap-3.5">
-          <div className="text-[var(--color-success)]">
+          <div className="text-[var(--color-success-fg)]">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
@@ -95,7 +95,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             {
               label: (
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Sparkles className={`w-4 h-4 shrink-0 ${diaperType === 'coco' ? 'text-white' : 'text-[var(--color-warning)]'}`} />
+                  <Sparkles className={`w-4 h-4 shrink-0 ${diaperType === 'coco' ? 'text-white' : 'text-[var(--color-warning-fg)]'}`} />
                   <span>Cocô</span>
                 </span>
               ),
@@ -104,7 +104,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             {
               label: (
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Crown className={`w-4 h-4 shrink-0 ${diaperType === 'ambos' ? 'text-white' : 'text-[var(--color-accent)]'}`} />
+                  <Crown className={`w-4 h-4 shrink-0 ${diaperType === 'ambos' ? 'text-white' : 'text-[var(--color-accent-fg)]'}`} />
                   <span>Ambos</span>
                 </span>
               ),

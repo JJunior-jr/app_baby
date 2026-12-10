@@ -24,7 +24,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                 }}
               >
                 <div className="flex items-center space-x-2 text-[var(--color-card-text)] font-bold">
-                  <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
+                  <Sparkles className="w-4 h-4 text-[var(--color-warning-fg)]" />
                   <span>Sincronize com a sua rotina no smartphone</span>
                 </div>
                 <p className="text-xs text-[var(--color-card-text)]/80 leading-relaxed">
@@ -45,13 +45,13 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                   <div className="flex items-center space-x-2.5">
                     <div className="w-8 h-8 rounded-xl bg-[var(--color-secondary)] flex items-center justify-center shadow-sm">
                       {/* Google G / Calendar colored visual */}
-                      <span className="text-sm font-black text-[var(--color-accent)]">G</span>
+                      <span className="text-sm font-black text-[var(--color-accent-fg)]">G</span>
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h3 className="text-xs font-bold text-[var(--color-card-text)]">Google Calendar</h3>
                         {settings.googleConnected && (
-                          <span className="text-[var(--color-accent)] text-xs font-semibold">
+                          <span className="text-[var(--color-accent-fg)] text-xs font-semibold">
                             ● Conectado
                           </span>
                         )}
@@ -65,7 +65,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                     onClick={() => handleToggleProvider('google')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       settings.googleConnected
-                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30'
+                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger-fg)] hover:bg-[var(--color-danger)]/30'
                         : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
                     }`}
                   >
@@ -80,7 +80,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                   <button
                     type="button"
                     onClick={() => handleOpenSingleEvent(routineEvents[0], 'google')}
-                    className="text-[var(--color-accent)] hover:text-[var(--color-accent)] flex items-center gap-1 font-semibold cursor-pointer"
+                    className="text-[var(--color-accent-fg)] hover:text-[var(--color-accent-fg)] flex items-center gap-1 font-semibold cursor-pointer"
                   >
                     <span>Testar no Google</span>
                     <ExternalLink className="w-3 h-3" />
@@ -105,7 +105,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                       <div className="flex items-center gap-1.5">
                         <h3 className="text-xs font-bold text-[var(--color-card-text)]">Microsoft Outlook</h3>
                         {settings.microsoftConnected && (
-                          <span className="text-[var(--color-accent)] text-xs font-semibold">
+                          <span className="text-[var(--color-accent-fg)] text-xs font-semibold">
                             ● Conectado
                           </span>
                         )}
@@ -119,7 +119,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                     onClick={() => handleToggleProvider('microsoft')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       settings.microsoftConnected
-                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger)] hover:bg-[var(--color-danger)]/30'
+                        ? 'bg-[var(--color-danger)]/20 text-[var(--color-danger-fg)] hover:bg-[var(--color-danger)]/30'
                         : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] text-[var(--color-card-text)] shadow'
                     }`}
                   >
@@ -134,7 +134,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                   <button
                     type="button"
                     onClick={() => handleOpenSingleEvent(routineEvents[0], 'microsoft')}
-                    className="text-[var(--color-accent)] hover:text-[var(--color-accent)] flex items-center gap-1 font-semibold cursor-pointer"
+                    className="text-[var(--color-accent-fg)] hover:text-[var(--color-accent-fg)] flex items-center gap-1 font-semibold cursor-pointer"
                   >
                     <span>Testar no Outlook</span>
                     <ExternalLink className="w-3 h-3" />
@@ -161,7 +161,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                           Calendário Nativo do Android / iOS
                         </h3>
                         {settings.androidConnected && (
-                          <span className="text-[var(--color-success)] text-xs font-semibold">
+                          <span className="text-[var(--color-success-fg)] text-xs font-semibold">
                             ● Pronto
                           </span>
                         )}
@@ -176,7 +176,7 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                     type="button"
                     onClick={handleExportAllToAndroid}
                     disabled={isExporting}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-card-text)] shadow transition cursor-pointer flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-on-success)] shadow transition cursor-pointer flex items-center gap-1"
                   >
                     <Download className="w-3 h-3" />
                     <span>{isExporting ? 'Exportando...' : 'Abrir no Celular'}</span>
@@ -188,9 +188,9 @@ export const ProvidersTab: React.FC<ProvidersTabProps> = ({ settings, isExportin
                   direto para o aplicativo de agenda nativo do seu smartphone.
                 </p>
 
-                <div className="p-2 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-xs text-[var(--color-success)]">
+                <div className="p-2 rounded-xl bg-[var(--color-dominant)]/40 border border-[var(--color-border)]/5 flex items-center justify-between text-xs text-[var(--color-success-fg)]">
                   <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
                     Formato universal padrão RFC 5545 compatível com qualquer celular
                   </span>
                 </div>

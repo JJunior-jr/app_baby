@@ -199,7 +199,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-[var(--color-text-primary)] tracking-tight leading-tight flex items-center gap-1.5">
                 <span>Integração de Calendário</span>
-                <span className="text-[var(--color-success)] text-caption font-black uppercase tracking-wider">
+                <span className="text-[var(--color-success-fg)] text-caption font-black uppercase tracking-wider">
                   Celular
                 </span>
               </h2>
@@ -289,12 +289,12 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
         <div className="mx-5 mt-2.5 p-2.5 rounded-[var(--app-card-radius)] bg-[var(--color-secondary)] border border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-card-text)] shadow-sm shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-7 h-7 rounded-xl bg-[var(--color-success)]/20 border border-[var(--color-success)]/30 flex items-center justify-center shrink-0">
-              <Clock className="w-3.5 h-3.5 text-[var(--color-success)]" />
+              <Clock className="w-3.5 h-3.5 text-[var(--color-success-fg)]" />
             </div>
             <div>
               <div className="font-bold text-xs text-[var(--color-card-text)] flex items-center gap-1.5 leading-tight">
                 <span>Relógio & Calendário Sincronizados</span>
-                <span className="text-xs px-1.5 py-0.2 rounded-full bg-[var(--color-success)]/15 text-[var(--color-success)] border border-[var(--color-success)]/40 font-mono font-bold">
+                <span className="text-xs px-1.5 py-0.2 rounded-full bg-[var(--color-success)]/15 text-[var(--color-success-fg)] border border-[var(--color-success)]/40 font-mono font-bold">
                   {getBrazilTimeString()}
                 </span>
               </div>
@@ -307,7 +307,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             type="button"
             onClick={handleSyncGeoTimezone}
             disabled={isGeoSyncing}
-            className="px-2.5 py-1 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 border border-[var(--color-success)]/40 text-xs font-bold text-[var(--color-success)] transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
+            className="px-2.5 py-1 rounded-xl bg-[var(--color-success)]/20 hover:bg-[var(--color-success)]/30 border border-[var(--color-success)]/40 text-xs font-bold text-[var(--color-success-fg)] transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
           >
             <RefreshCw className={`w-3 h-3 ${isGeoSyncing ? 'animate-spin' : ''}`} />
             <span>{isGeoSyncing ? 'Buscando...' : 'GPS Sync'}</span>
@@ -355,7 +355,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             type="button"
             onClick={handleExportAllToAndroid}
             disabled={isExporting}
-            className="flex-1 py-3 rounded-2xl font-bold text-xs bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-card-text)] shadow-lg flex items-center justify-center gap-1.5 transition cursor-pointer active:scale-[0.99]"
+            className="flex-1 py-3 rounded-2xl font-bold text-xs bg-[var(--color-success)] hover:bg-[var(--color-success)] text-[var(--color-on-success)] shadow-lg flex items-center justify-center gap-1.5 transition cursor-pointer active:scale-[0.99]"
           >
             <Download className="w-4 h-4" />
             <span>Sincronizar no Calendário do Celular</span>
@@ -365,7 +365,7 @@ export const CalendarSyncModal: React.FC<CalendarSyncModalProps> = ({
             onClick={onClose}
             style={{
               backgroundColor: 'var(--color-secondary)',
-              color: 'var(--color-text-primary)',
+              color: 'var(--color-card-text)',
               borderColor: 'var(--color-border)',
             }}
             className="px-4 py-3 rounded-2xl font-bold text-xs border hover:opacity-80 transition cursor-pointer"

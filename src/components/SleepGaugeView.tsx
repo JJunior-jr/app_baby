@@ -267,7 +267,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-[200px] cursor-pointer group"
           >
             {/* Top Label */}
-            <span className="text-xs font-semibold text-[var(--color-text-secondary)] tracking-wide mb-0.5 group-hover:text-[var(--color-accent)] transition">
+            <span className="text-xs font-semibold text-[var(--color-text-secondary)] tracking-wide mb-0.5 group-hover:text-[var(--color-accent-fg)] transition">
               {isSleeping
                 ? displayMode === 'clock'
                   ? isDaytime ? 'Soneca diurna' : 'Sono noturno'
@@ -280,7 +280,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
               <span className="text-[40px] sm:text-[44px] font-black tracking-tight text-[var(--color-text-primary)] leading-none font-mono">
                 {displayMode === 'clock' ? currentTimeStr : formatTimer(sleepSeconds)}
               </span>
-              <span className="block text-caption text-[var(--color-accent)] font-bold uppercase tracking-wider font-mono mt-1">
+              <span className="block text-caption text-[var(--color-accent-fg)] font-bold uppercase tracking-wider font-mono mt-1">
                 {displayMode === 'clock' ? 'horário (BR)' : 'cronômetro'}
               </span>
             </div>
@@ -334,7 +334,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
           onClick={onOpenSleepModal}
           className="touch-target mt-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-xs text-[var(--color-card-text)] flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer"
         >
-          <Info className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <Info className="w-3.5 h-3.5 text-[var(--color-accent-fg)]" />
           <span>
             {isSleeping
               ? isDaytime ? 'Detalhes da Soneca' : 'Detalhes do Sono'
@@ -364,8 +364,8 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
               isSleeping
                 ? 'bg-[var(--color-accent)] hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
                 : isDaytime
-                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-warning)]'
-                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
+                  ? 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-warning-fg)]'
+                  : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent-fg)]'
             }`}
           >
             {/* Sun or Moon icon */}
@@ -391,7 +391,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             className={`relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl transition duration-150 active:scale-95 cursor-pointer border shadow-sm ${
               isNursingActive
                 ? 'bg-[var(--color-accent)]/80 hover:bg-[var(--color-accent)] border-[var(--color-accent)] text-[var(--color-card-text)]'
-                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent)]'
+                : 'bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border-[var(--color-border)] text-[var(--color-accent-fg)]'
             }`}
           >
             <Baby className={`w-5 h-5 ${isNursingActive ? 'text-white' : 'text-pink-300'}`} />
@@ -403,7 +403,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onOpenFormulaDrawer}
             title="Registrar Mamadeira"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent-fg)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Milk className="w-5 h-5 text-cyan-300" />
           </button>
@@ -413,7 +413,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
             type="button"
             onClick={onSwitchToDiaperGauge || onOpenDiaperModal}
             title="Ir para Medidor de Fralda"
-            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+            className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent-fg)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
           >
             <Droplets className="w-5 h-5 text-teal-300" />
           </button>
@@ -424,7 +424,7 @@ export const SleepGaugeView: React.FC<SleepGaugeViewProps> = ({
               type="button"
               onClick={onOpenMealModal}
               title="Registrar Alimentação / Comeu"
-              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
+              className="relative flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-elevated)] border border-[var(--color-border)] text-[var(--color-accent-fg)] transition duration-150 active:scale-95 cursor-pointer shadow-sm"
             >
               <Utensils className="w-5 h-5 text-rose-400" />
             </button>

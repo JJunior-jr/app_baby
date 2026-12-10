@@ -655,11 +655,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="text-xs text-[var(--color-card-text)] font-medium leading-relaxed">
         {activeBreastSide ? (
           <span>
-            Amamentação no <strong className="text-[var(--color-accent)] font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-[var(--color-warning)] font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
+            Amamentação no <strong className="text-[var(--color-accent-fg)] font-bold">Lado {activeBreastSide === 'left' ? 'Esquerdo' : 'Direito'}</strong> em andamento há <strong className="font-mono text-[var(--color-warning-fg)] font-bold">{formatNursingTime(nursingSeconds)}</strong> min.
           </span>
         ) : (
           <span>
-            Registro de <strong className="text-[var(--color-accent)] font-bold">sono</strong> ativo em andamento há <strong className="font-mono text-[var(--color-warning)] font-bold">{formatSleepTime(sleepSeconds)}</strong>.
+            Registro de <strong className="text-[var(--color-accent-fg)] font-bold">sono</strong> ativo em andamento há <strong className="font-mono text-[var(--color-warning-fg)] font-bold">{formatSleepTime(sleepSeconds)}</strong>.
           </span>
         )}
       </div>
@@ -683,7 +683,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             setShowReopenPopover(false);
             setActiveSessionPromptDismissed(true);
           }}
-          className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--color-success)] hover:bg-[var(--color-success)] border border-[var(--color-success)]/50 text-[var(--color-card-text)] text-xs font-bold shadow-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
+          className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--color-success)] hover:bg-[var(--color-success)] border border-[var(--color-success)]/50 text-[var(--color-on-success)] text-xs font-bold shadow-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5"
         >
           <Check className="w-4 h-4 shrink-0" />
           <span>Concluir & Salvar</span>
@@ -962,9 +962,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         >
           <div className="flex items-center space-x-2">
             {!syncStatus.isOnline ? (
-              <WifiOff className="w-4 h-4 text-[var(--color-warning)] shrink-0" />
+              <WifiOff className="w-4 h-4 text-[var(--color-warning-fg)] shrink-0" />
             ) : (
-              <RefreshCw className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <RefreshCw className="w-4 h-4 text-[var(--color-accent-fg)] shrink-0" />
             )}
             <span className="text-xs font-medium leading-snug">
               {!syncStatus.isOnline
@@ -1021,7 +1021,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={handleSleepClick}
               className={`w-full rounded-xl p-3.5 flex flex-col gap-3 cursor-pointer border transition-all text-left relative overflow-hidden select-none group shadow-sm ${
                 sleepAnimation
-                  ? 'bg-[var(--color-success)] text-[var(--color-card-text)] border-[var(--color-success)] ring-2 ring-emerald-400/60'
+                  ? 'bg-[var(--color-success)] text-[var(--color-on-success)] border-[var(--color-success)] ring-2 ring-emerald-400/60'
                   : isSleeping
                     ? 'border-[var(--color-success)]/40'
                     : ''
@@ -1038,14 +1038,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             >
               {sleepAnimation ? (
                 <div className="flex items-center space-x-3 w-full justify-center py-1 relative z-10">
-                  <div className="w-8 h-8 rounded-full bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-success)] shadow-sm">
+                  <div className="w-8 h-8 rounded-full bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-success-fg)] shadow-sm">
                     <CheckCircle2 className="w-5 h-5 fill-current stroke-white" />
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-bold uppercase tracking-wider text-[var(--color-card-text)]">
                       Registrado!
                     </span>
-                    <span className="text-xs text-[var(--color-success)] font-medium">
+                    <span className="text-xs text-[var(--color-success-fg)] font-medium">
                       {isDaytime ? 'Soneca' : 'Sono noturno'} iniciado com sucesso
                     </span>
                   </div>
@@ -1067,7 +1067,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         </span>
                         <div className="mt-1 flex items-center gap-1.5 text-xs font-medium opacity-85 min-w-0">
                           {isSleeping ? (
-                            <span className="inline-flex items-center gap-1.5 text-[var(--color-success)] min-w-0 truncate whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5 text-[var(--color-success-fg)] min-w-0 truncate whitespace-nowrap">
                               <PulsingDot color="emerald" className="relative shrink-0" size="sm" />
                               <span className="truncate">
                                 {isDaytime ? 'Soneca' : 'Sono'} em andamento · {formatSleepTime(sleepSeconds)}
@@ -1127,7 +1127,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           : 'Configurar Horário Manualmente'
                       }
                     >
-                      <Info className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                      <Info className="w-3.5 h-3.5 text-[var(--color-accent-fg)] shrink-0" />
                       <span className="truncate">
                         {isSleeping ? 'Detalhes do sono' : 'Horário manual'}
                       </span>
@@ -1172,8 +1172,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
 
                 {activeBreastSide && (
-                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-secondary)]/80 border border-[var(--color-warning)]/40 text-[var(--color-warning)] font-mono text-xs font-bold whitespace-nowrap">
-                    <Clock className="w-3.5 h-3.5 text-[var(--color-warning)]" />
+                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-secondary)]/80 border border-[var(--color-warning)]/40 text-[var(--color-warning-fg)] font-mono text-xs font-bold whitespace-nowrap">
+                    <Clock className="w-3.5 h-3.5 text-[var(--color-warning-fg)]" />
                     <span>{formatNursingTime(nursingSeconds)}</span>
                   </span>
                 )}
@@ -1284,7 +1284,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   transition={{ type: 'spring', stiffness: 500, damping: 18 }}
                   className="flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-[var(--color-secondary)]/65 hover:bg-[var(--color-secondary)]/85 border border-[var(--color-border)]/15 text-[var(--color-card-text)]/80 text-xs font-bold shadow-sm cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning-fg)]" />
                   <span>Cocô</span>
                 </motion.button>
               </div>
@@ -1492,15 +1492,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--color-card-text)]">
             <div className="flex items-center space-x-2">
-              <span className="text-[var(--color-accent)]">💤 0</span>
-              <div className="flex items-center space-x-1 text-[var(--color-success)]">
+              <span className="text-[var(--color-accent-fg)]">💤 0</span>
+              <div className="flex items-center space-x-1 text-[var(--color-success-fg)]">
                 <CheckCircle2 className="w-3.5 h-3.5 fill-current text-[var(--color-secondary)]" />
                 <span className="text-[var(--color-card-text)]">D2 · Rotina variada</span>
               </div>
             </div>
             <div className="flex items-center space-x-2">
               <span className="text-[var(--color-text-secondary)] font-normal">2/2</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-[var(--color-accent)]/30 text-[var(--color-accent)] text-xs font-extrabold flex items-center gap-0.5">
+              <span className="px-1.5 py-0.5 rounded-md bg-[var(--color-accent-subtle)] border border-[var(--color-accent)]/30 text-[var(--color-accent-fg)] text-xs font-extrabold flex items-center gap-0.5">
                 ⭐ Nv. 1
               </span>
             </div>
