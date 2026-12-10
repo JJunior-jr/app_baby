@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { KID_AVATARS } from './kidAvatars';
+import { KID_AVATARS, getAvatarVideo } from './kidAvatars';
 import { AVATAR_CATALOG, getAvatarById, DEFAULT_AVATAR_ID } from '../services/avatars';
 
 describe('avatares kid', () => {
@@ -20,5 +20,23 @@ describe('avatares kid', () => {
   it('quem tinha avatar antigo continua vendo o seu', () => {
     expect(getAvatarById('av_urso').id).toBe('av_urso');
     expect(getAvatarById('id-inexistente').id).toBe(DEFAULT_AVATAR_ID);
+  });
+});
+
+describe('vídeos dos avatares', () => {
+  it('todo vídeo configurado tem o arquivo (e a capa) em public/videos/kids', () => {
+    for (const a of KID_AVATARS) {
+      for (const v of Object.values(a.videos ?? {})) {
+        if (!v) continue;
+        expect(existsSync(resolve(__dirname, '../../public/videos/kids', v.src)), v.src).toBe(true);
+        if (v.poster) expect(existsSync(resolve(__dirname, '../../public/videos/kids', v.poster)), v.poster).toBe(true);
+      }
+    }
+  });
+
+  it('a coruja tem os dois vídeos e quem não tem vídeo recebe null', () => {
+    expect(getAvatarVideo('kid_coruja', 'afterChoice')?.src).toMatch(/coruja-escolha\.mp4$/);
+    expect(getAvatarVideo('kid_coruja', 'onboardingEnd')?.src).toMatch(/coruja-final\.mp4$/);
+    expect(getAvatarVideo('kid_coelho', 'afterChoice')).toBeNull();
   });
 });
