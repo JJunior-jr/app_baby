@@ -8,7 +8,24 @@
     <meta property="og:title" content="Baby John - Diário do Bebê" />
     <meta property="og:description" content="Aplicativo mobile para registro e agendamento diário da rotina do bebê John, com autenticação JWT, timeline interativa e estrutura para FastAPI e Docker." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0c0d16" />
+    <meta name="theme-color" content="#fef0dd" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Aplica o esquema de cor e o fundo antes do app carregar (ver services/theme.ts).
+      // Sem isso, navegadores com "modo escuro forçado" podem recolorir a página.
+      (function () {
+        try {
+          var c = JSON.parse(localStorage.getItem('baby_john_color_scheme_cache') || 'null');
+          var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var scheme = c ? c.scheme : 'light dark';
+          var bg = c ? c.bg : dark ? '#002d37' : '#fef0dd';
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
+          document.querySelector('meta[name="theme-color"]').content = bg;
+          document.documentElement.style.colorScheme = scheme;
+          document.documentElement.style.backgroundColor = bg;
+        } catch (e) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
