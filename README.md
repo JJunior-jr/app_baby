@@ -40,6 +40,7 @@ Requisitos: Node.js 20 ou superior.
 npm install
 npm run dev       # http://localhost:3000
 npm run lint      # checagem de tipos (tsc --noEmit)
+npm test          # testes automatizados (Vitest)
 npm run build     # gera dist/
 npm run preview   # serve o build
 ```
@@ -79,6 +80,7 @@ tools/
 ## Qualidade
 
 - `npm run lint` (TypeScript).
+- `npm test` (Vitest).
 - `tools/visual-regression/`: captura 19 telas em 2 paletas com relógio congelado e compara pixel a pixel; também detecta texto cortado (`overflow.py`) e contraste baixo (`contrast.py`). Ver o README da pasta.
 - Mudanças entram por pull request, com captura antes/depois quando afetam a interface.
 
@@ -156,6 +158,6 @@ Plano de implementação:
 - [ ] **Backend real:** integrar a API (FastAPI da branch `bd_feat`) atrás da interface de `services/api.ts`.
 - [ ] **Autenticação:** hoje o JWT é gerado no cliente e a senha não é verificada. Precisa de autenticação no servidor antes de usuários reais.
 - [ ] **Dados sensíveis:** os registros do bebê ficam sem criptografia no `localStorage`.
-- [ ] **Testes automatizados no repositório:** começar por `brazilTime.ts`, `reminders.ts`, `utils/` e a fila do `syncService`.
-- [ ] Renomear o pacote (`package.json` ainda usa `react-example`).
+- [x] **Testes automatizados no repositório:** Vitest (`npm test`), 53 testes em `brazilTime`, `reminders`, `utils/number`, `utils/activityHints`, fila do `syncService`, sessão ativa, rascunhos e contraste/paletas do tema.
+- [x] Renomear o pacote (`package.json` agora usa `baby-john`).
 - [ ] Validar teclado numérico e áreas de toque num Android real.
