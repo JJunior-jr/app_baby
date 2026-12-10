@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Heart, Droplets, Clock, ArrowLeftRight, Baby, Plus, Minus, Sparkles } from 'lucide-react';
-import { TextArea, Selector } from 'antd-mobile';
+import { ChoiceChips, TextArea } from '../ui';
 import { Button, IconButton } from '../ui';
 import { FeedingMode } from '../../types';
 import { BaseModal } from './BaseModal';
@@ -125,25 +125,16 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         </div>
       </section>
 
-      {/* Mode Selector via AntD Selector */}
+      {/* Mode Selector */}
       <section>
-        <Selector
+        <ChoiceChips<FeedingMode>
+          ariaLabel="Tipo de alimentação"
           options={[
             { label: 'Peito (Timer)', value: 'peito' },
             { label: 'Mamadeira / Fórmula', value: 'formula' },
           ]}
-          value={[mode]}
-          onChange={(v) => {
-            if (v.length > 0) setMode(v[0] as FeedingMode);
-          }}
-          style={{
-            '--color': 'var(--color-secondary)',
-            '--checked-color': 'var(--color-accent)',
-            '--checked-text-color': 'var(--color-accent-text)',
-            '--border-radius': 'var(--app-button-radius)',
-            '--border': '1px solid var(--color-border)',
-            '--padding': '8px 12px',
-          }}
+          value={mode}
+          onChange={setMode}
         />
       </section>
 
@@ -259,22 +250,14 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         /* Mode === 'formula': Mamadeira */
         <section className="space-y-3.5 pt-1">
           {/* Milk Type Selector */}
-          <Selector
+          <ChoiceChips<'formula' | 'leite_materno'>
+            ariaLabel="Tipo de leite"
             options={[
               { label: 'Fórmula infantil', value: 'formula' },
               { label: 'Leite materno', value: 'leite_materno' },
             ]}
-            value={[milkType]}
-            onChange={(v) => {
-              if (v.length > 0) setMilkType(v[0] as 'formula' | 'leite_materno');
-            }}
-            style={{
-              '--color': 'var(--color-secondary)',
-              '--checked-color': 'var(--color-accent)',
-              '--checked-text-color': 'var(--color-accent-text)',
-              '--border-radius': 'var(--app-button-radius)',
-              '--border': '1px solid var(--color-border)',
-            }}
+            value={milkType}
+            onChange={setMilkType}
           />
 
           {/* SECTION 1: Quanto você ofertou */}
@@ -419,44 +402,28 @@ export const BreastfeedingModal: React.FC<BreastfeedingModalProps> = ({
         </section>
       )}
 
-      {/* Observations via AntD TextArea */}
+      {/* Observations */}
       <section className="space-y-2.5 pt-1">
         <h4 className="text-sm font-semibold text-[var(--color-text-secondary)]">Observações (opcional)</h4>
         <div className="bg-[var(--color-secondary)]/80 border border-[var(--color-border)] rounded-[var(--app-card-radius)] p-2">
           <TextArea
+            aria-label="Observações"
             value={notes}
-            onChange={(val) => setNotes(val)}
+            onChange={setNotes}
             placeholder="Como foi a amamentação?"
-            rows={2}
-            autoSize={{ minRows: 2, maxRows: 4 }}
-            style={{
-              '--color': 'var(--color-text-primary)',
-              '--placeholder-color': 'var(--color-text-muted)',
-              '--font-size': '14px',
-              backgroundColor: 'transparent',
-            }}
           />
         </div>
 
-        {/* Feelings Selector via AntD Selector */}
-        <Selector
+        {/* Feelings Selector */}
+        <ChoiceChips
+          ariaLabel="Como foi"
           options={[
             { label: '❤️ Tranquila', value: 'Amamentação tranquila' },
             { label: '😵 Distraída', value: 'Distraída' },
             { label: '😢 Com dor', value: 'Com dor' },
           ]}
-          value={[feeling]}
-          onChange={(v) => {
-            if (v.length > 0) setFeeling(v[0]);
-          }}
-          style={{
-            '--color': 'var(--color-secondary)',
-            '--checked-color': 'var(--color-accent)',
-            '--checked-text-color': 'var(--color-accent-text)',
-            '--border-radius': 'var(--app-button-radius)',
-            '--border': '1px solid var(--color-border)',
-            '--padding': '6px 10px',
-          }}
+          value={feeling}
+          onChange={setFeeling}
         />
       </section>
     </BaseModal>
