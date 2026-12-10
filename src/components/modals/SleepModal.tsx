@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { DraftNotice } from '../ui';
+import { useDraftState, clearDraft } from '../../hooks/useDraftState';
 import {
   Sun,
   Moon,
@@ -89,7 +91,7 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
   const [isInProgress, setIsInProgress] = useState<boolean>(false);
   const [isRegisteredGreen, setIsRegisteredGreen] = useState<boolean>(false);
   const [quality, setQuality] = useState<'ruim' | 'regular' | 'bom' | 'excelente'>('bom');
-  const [notes, setNotes] = useState<string>('');
+  const [notes, setNotes, notesDraft] = useDraftState('sono', 'notes');
   const [isPlaylistModalOpen, setIsPlaylistModalOpen] = useState(false);
   const [isPlayingWhiteNoise, setIsPlayingWhiteNoise] = useState(() => whiteNoiseService.isPlaying());
   const [currentTrack, setCurrentTrack] = useState<WhiteNoiseTrack>(() =>
@@ -150,6 +152,8 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
         quality,
         notes,
       });
+      clearDraft('sono');
+      notesDraft.reset();
       onClose();
     }, 450);
   };
@@ -427,9 +431,10 @@ export const SleepModal: React.FC<SleepModalProps> = ({ isOpen, onClose, onSave 
             onChange={(e) => setNotes(e.target.value)}
             placeholder={`Como foi o sono ${baby.withArticleDe}?`}
             rows={2}
-            className="w-full h-full bg-transparent text-sm text-[var(--color-card-text)] placeholder-[var(--color-text-muted)] focus:outline-none resize-none"
+            className="w-full h-full bg-transparent text-sm text-[var(--color-card-text)] placeholder:text-[var(--color-card-text)]/60 focus:outline-none resize-none"
           />
         </div>
+        {notesDraft.restored && <DraftNotice onDiscard={notesDraft.reset} />}
       </section>
 
       {/* White Noise Playlist Modal */}

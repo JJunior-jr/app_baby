@@ -150,7 +150,7 @@ Plano de implementação:
 - [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
 - [x] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.
 - [x] Migrar `Selector` e `TextArea` restantes do `antd-mobile` para componentes próprios (`ui/ChoiceChips` e `ui/TextArea`; `antd-mobile` removido).
-- [ ] Indicador global de atividade em andamento e rascunhos (Zeigarnik).
+- [x] Indicador global de atividade em andamento e rascunhos (Zeigarnik): selo acima da barra inferior fora do Início; observações de Sono, Amamentação, Fralda e Refeição guardadas como rascunho, com selo "Rascunho" no seletor de atividade.
 
 ### Produto e infraestrutura
 - [ ] **Backend real:** integrar a API (FastAPI da branch `bd_feat`) atrás da interface de `services/api.ts`.

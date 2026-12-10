@@ -10,7 +10,8 @@ import {
   Utensils,
   X,
 } from 'lucide-react';
-import { Button } from '../ui';
+import { Button, DraftNotice } from '../ui';
+import { useDraftState, clearDraft } from '../../hooks/useDraftState';
 import {
   MEAL_LABELS,
   MEAL_ORDER,
@@ -72,7 +73,7 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
   const [foodName, setFoodName] = useState<string>('');
   const [amountUnit, setAmountUnit] = useState<'g' | 'cubos'>('g');
   const [amountInput, setAmountInput] = useState<string>('120');
-  const [notes, setNotes] = useState<string>('');
+  const [notes, setNotes, notesDraft] = useDraftState('refeicao', 'notes');
 
   const [savedFoods, setSavedFoods] = useState<SavedMealFood[]>([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
@@ -227,6 +228,8 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
       amountValue: numericAmount > 0 ? numericAmount : undefined,
       notes: notes.trim() || undefined,
     });
+    clearDraft('refeicao');
+    notesDraft.reset();
     onClose();
   };
 
@@ -668,9 +671,11 @@ export const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, onSave })
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Como foi a aceitação do alimento?"
+              aria-label="Observações"
               rows={3}
               className="w-full bg-[var(--color-secondary)] border border-[var(--color-border)] rounded-2xl p-4 text-sm text-[var(--color-card-text)] placeholder:text-[var(--color-card-text)]/50 focus:outline-none focus:border-[var(--color-accent)] resize-none"
             />
+            {notesDraft.restored && <DraftNotice onDiscard={notesDraft.reset} />}
           </section>
         </div>
 

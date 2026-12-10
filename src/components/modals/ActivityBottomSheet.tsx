@@ -1,6 +1,7 @@
 import React from 'react';
 import { Moon, Utensils, Baby, X } from 'lucide-react';
 import { ActivityType } from '../../types';
+import { hasDraft } from '../../hooks/useDraftState';
 
 interface ActivityBottomSheetProps {
   isOpen: boolean;
@@ -59,7 +60,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('sono');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-warning)]/35 hover:border-[var(--color-warning)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="relative flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-warning)]/35 hover:border-[var(--color-warning)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
             <div className="text-[var(--color-warning-fg)] group-hover:scale-105 transition-transform">
               <Moon className="w-8 h-8 fill-current drop-shadow-sm" />
@@ -67,6 +68,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Sono
             </span>
+              {hasDraft('sono') && <DraftBadge />}
           </button>
 
           {/* Card 2: Amamentação */}
@@ -75,7 +77,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('amamentacao');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="relative flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-accent)]/35 hover:border-[var(--color-accent)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
             <div className="text-[var(--color-accent-fg)] group-hover:scale-105 transition-transform">
               <Baby className="w-8 h-8 drop-shadow-sm" />
@@ -83,6 +85,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Amamentação
             </span>
+              {hasDraft('amamentacao') && <DraftBadge />}
           </button>
 
           {/* Card 3: Fralda — toque no topo abre os detalhes; a linha de baixo registra em 1 toque */}
@@ -91,7 +94,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
               type="button"
               onClick={() => onSelectActivity('fralda')}
               aria-label="Fralda: registrar com detalhes"
-              className="flex-1 flex flex-col justify-between items-start w-full px-4 pt-4 pb-1 text-left cursor-pointer"
+              className="relative flex-1 flex flex-col justify-between items-start w-full px-4 pt-4 pb-1 text-left cursor-pointer"
             >
               <div className="text-[var(--color-accent-fg)] group-hover:scale-105 transition-transform">
                 <svg className="w-7 h-7 drop-shadow-sm" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
@@ -106,6 +109,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
               <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
                 Fralda
               </span>
+                {hasDraft('fralda') && <DraftBadge />}
             </button>
             {onQuickDiaper && (
               <div className="grid grid-cols-3 gap-1 px-1.5 pb-1.5" role="group" aria-label="Registrar fralda em um toque">
@@ -133,7 +137,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             onClick={() => {
               onSelectActivity('comeu');
             }}
-            className="flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-danger)]/35 hover:border-[var(--color-danger)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
+            className="relative flex flex-col justify-between items-start h-[126px] p-4 rounded-2xl bg-[var(--color-secondary)] backdrop-blur-xl border border-[var(--color-danger)]/35 hover:border-[var(--color-danger)]/60 active:scale-[0.98] transition-all text-left group shadow-md cursor-pointer"
           >
             <div className="text-[var(--color-danger-fg)] group-hover:scale-105 transition-transform">
               <Utensils className="w-8 h-8 drop-shadow-sm" />
@@ -141,6 +145,7 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
             <span className="text-base font-bold text-[var(--color-card-text)] tracking-tight">
               Comeu
             </span>
+            {hasDraft('refeicao') && <DraftBadge />}
           </button>
         </div>
 
@@ -150,3 +155,10 @@ export const ActivityBottomSheet: React.FC<ActivityBottomSheetProps> = ({
     </div>
   );
 };
+
+/** Selo de rascunho guardado num tipo de atividade. */
+const DraftBadge: React.FC = () => (
+  <span className="absolute top-2 right-2 text-caption font-bold px-1.5 py-0.5 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-text)]">
+    Rascunho
+  </span>
+);
