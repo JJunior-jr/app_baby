@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, Edit3, Sparkles, Check, Droplets, Crown } from 'lucide-react';
-import { Selector, TextArea } from 'antd-mobile';
+import { ChoiceChips, TextArea } from '../ui';
 import { Button } from '../ui';
 import { BaseModal } from './BaseModal';
 
@@ -78,15 +78,18 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         </button>
       </section>
 
-      {/* Diaper Type via AntD Selector */}
+      {/* Diaper Type  */}
       <section>
         <h4 className="text-sm font-bold text-[var(--color-text-primary)] mb-2.5">Tipo de fralda</h4>
-        <Selector
+        <ChoiceChips
+          ariaLabel="Tipo de fralda"
+          tone="success"
+          size="md"
           options={[
             {
               label: (
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Droplets className={`w-4 h-4 shrink-0 ${diaperType === 'xixi' ? 'text-white' : 'text-cyan-400'}`} />
+                  <Droplets className={`w-4 h-4 shrink-0 ${diaperType === 'xixi' ? 'text-current' : 'text-cyan-400'}`} />
                   <span>Xixi</span>
                 </span>
               ),
@@ -95,7 +98,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             {
               label: (
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Sparkles className={`w-4 h-4 shrink-0 ${diaperType === 'coco' ? 'text-white' : 'text-[var(--color-warning-fg)]'}`} />
+                  <Sparkles className={`w-4 h-4 shrink-0 ${diaperType === 'coco' ? 'text-current' : 'text-[var(--color-warning-fg)]'}`} />
                   <span>Cocô</span>
                 </span>
               ),
@@ -104,26 +107,15 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
             {
               label: (
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Crown className={`w-4 h-4 shrink-0 ${diaperType === 'ambos' ? 'text-white' : 'text-[var(--color-accent-fg)]'}`} />
+                  <Crown className={`w-4 h-4 shrink-0 ${diaperType === 'ambos' ? 'text-current' : 'text-[var(--color-accent-fg)]'}`} />
                   <span>Ambos</span>
                 </span>
               ),
               value: 'ambos',
             },
           ]}
-          value={[diaperType]}
-          onChange={(v) => {
-            if (v.length > 0) setDiaperType(v[0] as 'xixi' | 'coco' | 'ambos');
-          }}
-          style={{
-            '--color': 'var(--color-secondary)',
-            '--text-color': 'var(--color-card-text)',
-            '--checked-color': 'var(--color-success)',
-            '--checked-text-color': '#ffffff',
-            '--border-radius': 'var(--app-button-radius)',
-            '--border': '1px solid var(--color-border)',
-            '--padding': '12px 14px',
-          }}
+          value={diaperType}
+          onChange={setDiaperType}
         />
       </section>
 
@@ -152,7 +144,7 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
         </section>
       )}
 
-      {/* Observations & Consistency via AntD Selector and TextArea */}
+      {/* Observations & Consistency  and TextArea */}
       <section className="space-y-2.5">
         <label htmlFor="fralda-obs" className="block text-sm font-bold text-[var(--color-text-primary)]">
           Observações (opcional)
@@ -161,43 +153,26 @@ export const DiaperModal: React.FC<DiaperModalProps> = ({ isOpen, onClose, onSav
           <TextArea
             id="fralda-obs"
             value={notes}
-            onChange={(val) => setNotes(val)}
+            onChange={setNotes}
             placeholder="Algum detalhe importante?"
-            rows={2}
-            autoSize={{ minRows: 2, maxRows: 4 }}
-            style={{
-              '--color': 'var(--color-card-text)',
-              '--placeholder-color': 'var(--color-text-secondary)',
-              '--font-size': '14px',
-              backgroundColor: 'transparent',
-            }}
           />
         </div>
 
-        {/* Consistency Options via AntD Selector */}
+        {/* Consistency Options  */}
         {diaperType !== 'xixi' && (
           <section className="pt-1">
             <h4 className="text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5">Consistência</h4>
-            <Selector
+            <ChoiceChips
+              ariaLabel="Consistência"
+              tone="success"
               options={[
                 { label: 'Normal', value: 'Normal' },
                 { label: 'Ressecado', value: 'Ressecado' },
                 { label: 'Líquido', value: 'Líquido' },
                 { label: 'Com muco', value: 'Com muco' },
               ]}
-              value={[consistency]}
-              onChange={(v) => {
-                if (v.length > 0) setConsistency(v[0] as any);
-              }}
-              style={{
-                '--color': 'var(--color-secondary)',
-                '--text-color': 'var(--color-card-text)',
-                '--checked-color': 'var(--color-success)',
-                '--checked-text-color': '#ffffff',
-                '--border-radius': 'var(--app-button-radius)',
-                '--border': '1px solid var(--color-border)',
-                '--padding': '6px 10px',
-              }}
+              value={consistency}
+              onChange={setConsistency}
             />
           </section>
         )}

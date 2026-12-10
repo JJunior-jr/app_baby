@@ -149,7 +149,7 @@ Plano de implementação:
 - [ ] **Código sem uso:** classes CSS `btn-*`, `card-*`, `input-base` e `badge-*`; funções de "minutos personalizados" em `BreastfeedingGaugeView` e `SleepGaugeView`; `DesignSystemAuditModal`, que nenhuma tela abre.
 - [ ] **Dependências não usadas:** `express`, `@google/genai`, `dotenv` e `tsx`.
 - [x] **Scripts de regressão visual:** pular o onboarding no primeiro acesso.
-- [ ] Migrar `Selector` e `TextArea` restantes do `antd-mobile` para componentes próprios.
+- [x] Migrar `Selector` e `TextArea` restantes do `antd-mobile` para componentes próprios (`ui/ChoiceChips` e `ui/TextArea`; `antd-mobile` removido).
 - [ ] Indicador global de atividade em andamento e rascunhos (Zeigarnik).
 
 ### Produto e infraestrutura
