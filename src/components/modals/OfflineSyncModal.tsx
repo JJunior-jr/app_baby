@@ -15,6 +15,7 @@ import {
   Zap,
   Info,
 } from 'lucide-react';
+import { Button } from '../ui';
 import { syncService } from '../../services/syncService';
 import { OfflineSyncQueueItem, SyncStatusState } from '../../types';
 
@@ -213,13 +214,9 @@ export const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
             <ShieldCheck className="w-4 h-4 text-[var(--color-success-fg)]" />
             <span>Dados protegidos e criptografados</span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn-primary text-xs py-2 px-4"
-          >
+          <Button variant="primary" size="sm" onClick={onClose}>
             Entendido
-          </button>
+          </Button>
         </footer>
       </section>
     </div>
