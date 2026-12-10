@@ -1,4 +1,5 @@
 import { ActivityItem } from '../types';
+import { KID_AVATARS } from '../config/kidAvatars';
 
 export type OnboardingStatus = 'pending' | 'completed' | 'skipped';
 export type ParentRelationship = 'mae' | 'pai' | 'avo' | 'tio' | 'cuidador';
@@ -47,7 +48,7 @@ const DEFAULT_STATE: OnboardingState = {
   currentStep: 0,
   userName: '',
   relationship: 'mae',
-  avatarId: 'av_urso',
+  avatarId: KID_AVATARS[0].id,
   babyName: '',
   babyBirthDate: '',
   babyGender: 'masculino',

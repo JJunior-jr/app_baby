@@ -1,0 +1,13 @@
+{
+  "_doc": "Recorte dos avatares 'kid'. cx/cy: centro do recorte (0 a 1, em relação à largura/altura da imagem original). size: lado do quadrado em fração da largura. Saída em public/avatars/kids/.",
+  "size_px": 512,
+  "items": [
+    { "source": "bird_kid.png",    "out": "passaro.webp",   "cx": 0.50, "cy": 0.46, "size": 0.74 },
+    { "source": "giraffe_kid.png", "out": "girafa.webp",    "cx": 0.47, "cy": 0.33, "size": 0.66 },
+    { "source": "habbit_kid.png",  "out": "coelho.webp",    "cx": 0.50, "cy": 0.38, "size": 0.70 },
+    { "source": "horse_kid.png",   "out": "cavalo.webp",    "cx": 0.50, "cy": 0.45, "size": 0.72 },
+    { "source": "owl_kid.png",     "out": "coruja.webp",    "cx": 0.50, "cy": 0.47, "size": 0.72 },
+    { "source": "pigg_kid.png",    "out": "porquinho.webp", "cx": 0.52, "cy": 0.45, "size": 0.66 },
+    { "source": "sheep_kid.png",   "out": "ovelha.webp",    "cx": 0.50, "cy": 0.40, "size": 0.72 }
+  ]
+}

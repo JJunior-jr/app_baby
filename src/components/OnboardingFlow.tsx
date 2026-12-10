@@ -15,7 +15,7 @@ import {
   User,
   Users,
 } from 'lucide-react';
-import { AVATAR_CATALOG, AvatarDisplay } from '../services/avatars';
+import { AVATAR_CATALOG, AvatarDisplay, DEFAULT_AVATAR_ID } from '../services/avatars';
 import {
   BabyGender,
   FocusAreaId,
@@ -138,7 +138,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       userName: saved.userName || currentUser?.name || '',
       babyName: getInitialBabyNameInput(saved.babyName, currentUser),
       babyBirthDate: saved.babyBirthDate || currentUser?.babyBirthDate || '',
-      avatarId: saved.avatarId || currentUser?.avatarId || 'av_urso',
+      avatarId: saved.avatarId || currentUser?.avatarId || DEFAULT_AVATAR_ID,
       avatarUrl: saved.avatarUrl || currentUser?.avatarUrl,
       relationship: saved.relationship || currentUser?.relationship || 'mae',
       babyGender: saved.babyGender || currentUser?.babyGender || 'masculino',
@@ -164,7 +164,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       userName: saved.userName || prev.userName || currentUser?.name || '',
       babyName: saved.babyName || prev.babyName || getInitialBabyNameInput('', currentUser),
       babyBirthDate: saved.babyBirthDate || prev.babyBirthDate || currentUser?.babyBirthDate || '',
-      avatarId: saved.avatarId || prev.avatarId || currentUser?.avatarId || 'av_urso',
+      avatarId: saved.avatarId || prev.avatarId || currentUser?.avatarId || DEFAULT_AVATAR_ID,
     }));
   }, [isOpen, currentUser]);
 
@@ -363,7 +363,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                     Escolha seu avatar
                   </span>
                   <span className="text-xs text-[var(--color-text-secondary)]">
-                    {AVATAR_CATALOG.find((a) => a.id === state.avatarId)?.label || 'Ursinho'}
+                    {AVATAR_CATALOG.find((a) => a.id === state.avatarId)?.label || AVATAR_CATALOG[0].label}
                   </span>
                 </div>
                 <div className="grid grid-cols-4 gap-2.5">
@@ -380,7 +380,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                         aria-label={`Selecionar avatar ${avatar.label}`}
                         className={`min-h-[64px] p-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition active:scale-95 cursor-pointer ${
                           isSelected
-                            ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)] ring-2 ring-[var(--color-accent)]/35'
+                            ? 'bg-[var(--color-secondary)] border-[var(--color-accent)] ring-2 ring-[var(--color-accent)]'
                             : 'bg-[var(--color-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)]'
                         }`}
                       >
@@ -388,9 +388,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                           avatarId={avatar.id}
                           avatarUrl={avatar.imageUrl}
                           alt={avatar.label}
-                          sizeClassName="w-10 h-10"
+                          sizeClassName="w-12 h-12"
                         />
-                        <span className="text-[11px] font-semibold text-[var(--color-card-text)] truncate max-w-full">
+                        <span className="text-caption font-semibold text-[var(--color-card-text)] truncate max-w-full">
                           {avatar.label}
                         </span>
                       </button>

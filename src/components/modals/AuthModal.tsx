@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Shield, Key, LogOut, CheckCircle2, Copy, Check, Sparkles } from 'lucide-react';
 import { authService, parseJwt } from '../../services/auth';
-import { AVATAR_CATALOG, AvatarDisplay } from '../../services/avatars';
+import { AVATAR_CATALOG, AvatarDisplay, DEFAULT_AVATAR_ID } from '../../services/avatars';
 import { resolveBabyProfile } from '../../utils/babyName';
 import { UserProfile } from '../../types';
 
@@ -177,7 +177,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </div>
                     <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
                       {AVATAR_CATALOG.map((av) => {
-                        const selected = (currentUser?.avatarId || 'av_urso') === av.id;
+                        const selected = (currentUser?.avatarId || DEFAULT_AVATAR_ID) === av.id;
                         return (
                           <button
                             key={av.id}
