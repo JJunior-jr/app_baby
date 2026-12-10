@@ -94,6 +94,12 @@ tools/
 
 - O header que simula as infos de um mobile estão mockados? verificar quais daquelas infos são necessárias para o app e quais foram criadas para simular um mobile
 
+### Vídeos dos mascotes mais imersivos
+
+- Hoje os vídeos abrem como algo à parte do app (tela cheia, fundo preto). A ideia é que aconteçam **dentro do ambiente do app**, com a identidade visual e a interface ao redor.
+- Exemplo: no vídeo da escolha, em vez da corujinha sorrir num fundo branco, ela deveria aparecer no fundo do próprio app e sorrir ali, como se estivesse dentro dele, e não um vídeo que rolou depois de um gatilho.
+- Caminho técnico provável: vídeos com fundo transparente (WebM VP9 com canal alfa; HEVC com alfa para iOS/Safari) ou gerados já com o fundo da paleta, exibidos sobre a tela do onboarding em vez de um modal preto.
+
 ### Layout em paisagem (rotação do celular)
 Fica para quando todas as telas estiverem prontas. Diagnóstico de 08/12/2026, em 844×390:
 
