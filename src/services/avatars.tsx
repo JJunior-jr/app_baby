@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { KID_AVATARS, KID_AVATARS_BASE } from '../config/kidAvatars';
 
 export interface AvatarOption {
   id: string;
@@ -16,7 +17,9 @@ export interface AvatarOption {
  * mantendo o mesmo `id` ou novos IDs — o componente <AvatarDisplay /> prioriza `imageUrl`
  * e usa a ilustração SVG como fallback automático.
  */
-export const AVATAR_CATALOG: AvatarOption[] = [
+/** Avatares antigos (ilustrações SVG). Não aparecem para escolha, mas continuam
+ * sendo exibidos para quem já tinha um deles salvo no perfil. */
+export const LEGACY_AVATARS: AvatarOption[] = [
   {
     id: 'av_urso',
     label: 'Ursinho',
@@ -75,8 +78,25 @@ export const AVATAR_CATALOG: AvatarOption[] = [
   },
 ];
 
+/** Avatares disponíveis para escolha: as imagens "kid" (ver src/config/kidAvatars.ts). */
+export const AVATAR_CATALOG: AvatarOption[] = KID_AVATARS.map((k) => ({
+  id: k.id,
+  label: k.label,
+  imageUrl: `${KID_AVATARS_BASE}${k.file}`,
+  bgTone: 'var(--color-secondary-elevated)',
+  fgTone: 'var(--color-card-text)',
+  accentTone: 'var(--color-accent)',
+}));
+
+/** Avatar usado quando o usuário ainda não escolheu. */
+export const DEFAULT_AVATAR_ID = AVATAR_CATALOG[0].id;
+
 export function getAvatarById(avatarId?: string): AvatarOption {
-  return AVATAR_CATALOG.find((a) => a.id === avatarId) || AVATAR_CATALOG[0];
+  return (
+    AVATAR_CATALOG.find((a) => a.id === avatarId) ||
+    LEGACY_AVATARS.find((a) => a.id === avatarId) ||
+    AVATAR_CATALOG[0]
+  );
 }
 
 const AvatarVectorIllustration: React.FC<{ option: AvatarOption; className?: string }> = ({
@@ -197,7 +217,10 @@ export const AvatarDisplay: React.FC<AvatarDisplayProps> = ({
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const option = getAvatarById(avatarId);
-  const resolvedUrl = avatarUrl || option.imageUrl;
+  // Avatar do catálogo: usa sempre o arquivo atual (a imagem pode ser trocada na pasta).
+  // URL salva só vale para avatares fora do catálogo (ex.: foto vinda do servidor).
+  const isCatalog = option.id === avatarId && !!option.imageUrl;
+  const resolvedUrl = isCatalog ? option.imageUrl : avatarUrl || option.imageUrl;
 
   if (resolvedUrl && !imgFailed) {
     return (
